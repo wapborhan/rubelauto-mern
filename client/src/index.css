@@ -6,8 +6,16 @@ h3,
 h4,
 h5,
 h6 {
-  color: #101010;
   font-family: "Dosis", sans-serif;
+}
+
+html:not(.dark) h1,
+html:not(.dark) h2,
+html:not(.dark) h3,
+html:not(.dark) h4,
+html:not(.dark) h5,
+html:not(.dark) h6 {
+  color: #101010;
 }
 
 h2 {
@@ -123,12 +131,12 @@ legend {
   border: 1px solid #8888;
 }
 
-input[type="text"],
-input[type="number"],
-input[type="time"],
-select,
-textarea,
-.p-dropdown {
+html:not(.dark) input[type="text"],
+html:not(.dark) input[type="number"],
+html:not(.dark) input[type="time"],
+html:not(.dark) select,
+html:not(.dark) textarea,
+html:not(.dark) .p-dropdown {
   color: #000 !important;
   box-shadow: 0 0 20px -2px #acacac69 !important;
   border: 1px solid #2d2d2d59 !important;
@@ -256,3 +264,286 @@ input.p-dropdown-filter.p-inputtext.p-component {
   }
 }
 
+/* ==========================================================================
+   Dark Mode Architecture & Global Bridge System
+   ========================================================================== */
+.dark {
+  color-scheme: dark;
+  --surface-0: #111827;
+  --surface-50: #1f2937;
+  --surface-100: #374151;
+  --surface-200: #4b5563;
+  --surface-ground: #030712;
+  --surface-section: #0b0f19;
+  --surface-card: #111827;
+  --surface-overlay: #1f2937;
+  --surface-border: #374151;
+  --surface-hover: #1f2937;
+  --text-color: #f3f4f6;
+  --text-color-secondary: #9ca3af;
+  --primary-color: #3b82f6;
+  --primary-color-text: #ffffff;
+}
+
+.dark body {
+  background-color: #030712;
+  color: #f3f4f6;
+}
+
+.dark #content-wrapper {
+  background: #030712 !important;
+}
+
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4,
+.dark h5,
+.dark h6 {
+  color: #f3f4f6 !important;
+}
+
+/* Sidebar Dark Mode */
+.dark .ps-sidebar-root {
+  border-right: 1px solid #1e293b !important;
+}
+
+.dark .ps-sidebar-container {
+  background-color: #0b0f19 !important;
+  scrollbar-color: #334155 transparent;
+}
+
+.dark .ps-sidebar-container::-webkit-scrollbar-thumb,
+.dark .sidebar-scroll::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+.dark .ps-sidebar-container::-webkit-scrollbar-thumb:hover,
+.dark .sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+.dark #content-wrapper::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+.dark #content-wrapper::-webkit-scrollbar-track {
+  background: #030712;
+}
+
+/* Automatic Dark Mode Bridge for standard background & surface classes */
+.dark .bg-white:not([class*="dark:bg-"]) {
+  background-color: #111827 !important;
+}
+
+.dark .surface-0 {
+  background-color: #111827 !important;
+}
+
+.dark .bg-gray-50:not([class*="dark:bg-"]),
+.dark .bg-gray-50\/50:not([class*="dark:bg-"]),
+.dark .bg-gray-50\/70:not([class*="dark:bg-"]),
+.dark .bg-slate-50:not([class*="dark:bg-"]) {
+  background-color: #0b0f19 !important;
+}
+
+.dark .bg-gray-100:not([class*="dark:bg-"]),
+.dark .bg-slate-100:not([class*="dark:bg-"]) {
+  background-color: #1f2937 !important;
+}
+
+.dark .border-gray-50:not([class*="dark:border-"]),
+.dark .border-gray-100:not([class*="dark:border-"]),
+.dark .border-gray-200:not([class*="dark:border-"]),
+.dark .border-gray-300:not([class*="dark:border-"]),
+.dark .border-slate-100:not([class*="dark:border-"]),
+.dark .border-slate-200:not([class*="dark:border-"]) {
+  border-color: #374151 !important;
+}
+
+.dark .text-gray-900:not([class*="dark:text-"]),
+.dark .text-gray-800:not([class*="dark:text-"]),
+.dark .text-slate-900:not([class*="dark:text-"]),
+.dark .text-slate-800:not([class*="dark:text-"]) {
+  color: #f3f4f6 !important;
+}
+
+.dark .text-gray-700:not([class*="dark:text-"]),
+.dark .text-slate-700:not([class*="dark:text-"]) {
+  color: #e5e7eb !important;
+}
+
+.dark .text-gray-600:not([class*="dark:text-"]),
+.dark .text-slate-600:not([class*="dark:text-"]) {
+  color: #d1d5db !important;
+}
+
+.dark .text-gray-500:not([class*="dark:text-"]),
+.dark .text-slate-500:not([class*="dark:text-"]) {
+  color: #9ca3af !important;
+}
+
+/* Light badge backgrounds in dark mode */
+.dark .bg-blue-50:not([class*="dark:bg-"]) {
+  background-color: rgba(30, 58, 138, 0.4) !important;
+  color: #93c5fd !important;
+}
+.dark .bg-emerald-50:not([class*="dark:bg-"]),
+.dark .bg-green-50:not([class*="dark:bg-"]) {
+  background-color: rgba(6, 78, 59, 0.4) !important;
+  color: #6ee7b7 !important;
+}
+.dark .bg-red-50:not([class*="dark:bg-"]),
+.dark .bg-rose-50:not([class*="dark:bg-"]) {
+  background-color: rgba(136, 19, 55, 0.4) !important;
+  color: #fca5a5 !important;
+}
+.dark .bg-amber-50:not([class*="dark:bg-"]),
+.dark .bg-yellow-50:not([class*="dark:bg-"]) {
+  background-color: rgba(120, 53, 15, 0.4) !important;
+  color: #fcd34d !important;
+}
+.dark .bg-purple-50:not([class*="dark:bg-"]) {
+  background-color: rgba(88, 28, 135, 0.4) !important;
+  color: #d8b4fe !important;
+}
+.dark .bg-orange-50:not([class*="dark:bg-"]) {
+  background-color: rgba(124, 45, 18, 0.4) !important;
+  color: #fdba74 !important;
+}
+
+/* Form Elements in Dark Mode */
+.dark fieldset {
+  background: #111827 !important;
+  border-color: #374151 !important;
+}
+
+.dark legend {
+  background: #111827 !important;
+  border-color: #374151 !important;
+  color: #f3f4f6 !important;
+}
+
+.dark input[type="text"],
+.dark input[type="number"],
+.dark input[type="time"],
+.dark input[type="tel"],
+.dark input[type="email"],
+.dark input[type="password"],
+.dark input[type="url"],
+.dark select,
+.dark textarea,
+.dark .p-inputtext,
+.dark .p-dropdown {
+  color: #f3f4f6 !important;
+  background-color: #1f2937 !important;
+  border-color: #374151 !important;
+  box-shadow: none !important;
+}
+
+.dark .p-dropdown-panel {
+  background-color: #1f2937 !important;
+  border-color: #374151 !important;
+  color: #f3f4f6 !important;
+}
+
+.dark .p-dropdown-items .p-dropdown-item {
+  color: #f3f4f6 !important;
+}
+
+.dark .p-dropdown-items .p-dropdown-item:hover,
+.dark .p-dropdown-items .p-dropdown-item.p-highlight {
+  background: #374151 !important;
+  color: #60a5fa !important;
+}
+
+/* PrimeReact DataTable Dark Mode Overrides */
+.dark .p-datatable .p-datatable-header {
+  background: #111827 !important;
+  color: #f3f4f6 !important;
+  border-color: #374151 !important;
+}
+
+.dark .p-datatable .p-datatable-thead > tr > th {
+  background: #111827 !important;
+  color: #f3f4f6 !important;
+  border-color: #374151 !important;
+}
+
+.dark .p-datatable .p-datatable-tbody > tr {
+  background: #111827 !important;
+  color: #e5e7eb !important;
+  border-color: #1f2937 !important;
+}
+
+.dark .p-datatable .p-datatable-tbody > tr:hover {
+  background: #1f2937 !important;
+}
+
+.dark .p-datatable-tfoot tr td {
+  background: #111827 !important;
+  color: #f3f4f6 !important;
+  border-color: #374151 !important;
+}
+
+/* PrimeReact Dialog / Modal Dark Mode */
+.dark .p-dialog {
+  background: #111827 !important;
+  color: #f3f4f6 !important;
+  border: 1px solid #374151 !important;
+}
+
+.dark .p-dialog .p-dialog-header,
+.dark .p-dialog .p-dialog-content,
+.dark .p-dialog .p-dialog-footer {
+  background: #111827 !important;
+  color: #f3f4f6 !important;
+}
+
+/* PrimeReact Paginator Dark Mode */
+.dark .p-paginator {
+  background: #111827 !important;
+  border-color: #374151 !important;
+  color: #9ca3af !important;
+}
+
+.dark .p-paginator .p-paginator-page,
+.dark .p-paginator .p-paginator-first,
+.dark .p-paginator .p-paginator-prev,
+.dark .p-paginator .p-paginator-next,
+.dark .p-paginator .p-paginator-last {
+  color: #e5e7eb !important;
+}
+
+.dark .p-paginator .p-paginator-page.p-highlight {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+
+/* Calendar DatePicker */
+.dark .react-datepicker,
+.dark .react-datepicker__header {
+  background-color: #111827 !important;
+  color: #f3f4f6 !important;
+  border-color: #374151 !important;
+}
+
+.dark .react-datepicker__day,
+.dark .react-datepicker__day-name {
+  color: #e5e7eb !important;
+}
+
+.dark .react-datepicker__day:hover {
+  background-color: #1f2937 !important;
+}
+
+.dark .p-calendar .p-datepicker {
+  background: #111827 !important;
+  border-color: #374151 !important;
+  color: #f3f4f6 !important;
+}
+
+.dark .p-card {
+  background: #111827 !important;
+  color: #f3f4f6 !important;
+}

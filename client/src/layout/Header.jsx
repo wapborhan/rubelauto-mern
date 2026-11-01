@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { logOutUser } from "../redux/feature/user/userSlice";
+import { useTheme } from "../provider/ThemeProvider";
 
 const Header = ({ collapsed, setCollapsed, broken, setToggled, toggled }) => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -9,6 +10,7 @@ const Header = ({ collapsed, setCollapsed, broken, setToggled, toggled }) => {
   const { name, photo, showRoom, designation, email, userType } = useSelector(
     (state) => state.userStore,
   );
+  const { isDark, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
@@ -50,7 +52,7 @@ const Header = ({ collapsed, setCollapsed, broken, setToggled, toggled }) => {
   }, [dropdownOpen]);
 
   return (
-    <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-gray-200 shadow-sm">
+    <header className="sticky top-0 z-30 bg-white/95 dark:bg-gray-900/95 backdrop-blur border-b border-gray-200 dark:border-gray-800 shadow-sm transition-colors">
       <div className="flex items-center justify-between px-4 py-2.5">
         {/* Left Side: Sidebar Toggle & Branding */}
         <div className="flex items-center gap-3">
@@ -63,7 +65,7 @@ const Header = ({ collapsed, setCollapsed, broken, setToggled, toggled }) => {
                 setCollapsed(!collapsed);
               }
             }}
-            className="p-2 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-100"
+            className="p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-gray-700"
             aria-label="Toggle navigation sidebar"
           >
             {broken ? (
@@ -117,21 +119,62 @@ const Header = ({ collapsed, setCollapsed, broken, setToggled, toggled }) => {
           <div className="flex items-center gap-2.5">
             <Link
               to="/dashboard"
-              className="text-base sm:text-lg font-bold text-gray-900 hover:text-blue-600 transition-colors tracking-tight flex items-center gap-2"
+              className="text-base sm:text-lg font-bold text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors tracking-tight flex items-center gap-2"
             >
               <span>রূবেল অটো</span>
             </Link>
 
             {showRoom && (
-              <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200">
+              <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                 {showRoom}
               </span>
             )}
           </div>
         </div>
 
-        {/* Right Side: Quick Action & User Dropdown */}
-        <div className="flex items-center gap-3">
+        {/* Right Side: Theme Switch, Quick Action & User Dropdown */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          {/* Theme Switch Button (Dark / Light Mode) */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="p-2 rounded-xl text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-amber-400 hover:bg-gray-100 dark:hover:bg-gray-800 border border-transparent hover:border-gray-200 dark:hover:border-gray-700 transition-all focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-gray-700 cursor-pointer"
+            title={isDark ? "লাইট মোড চালু করুন (Switch to Light Mode)" : "ডার্ক মোড চালু করুন (Switch to Dark Mode)"}
+            aria-label="Toggle dark mode"
+          >
+            {isDark ? (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="w-5 h-5 text-amber-400"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+                />
+              </svg>
+            ) : (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="w-5 h-5 text-gray-600 hover:text-indigo-600"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+                />
+              </svg>
+            )}
+          </button>
+
           {/* Quick Action: Parts Memo */}
           <NavLink
             to="/memo"
@@ -139,7 +182,7 @@ const Header = ({ collapsed, setCollapsed, broken, setToggled, toggled }) => {
               `inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all ${
                 isActive
                   ? "bg-blue-600 text-white border-blue-600 shadow-sm"
-                  : "bg-gray-50 text-gray-700 hover:text-blue-600 hover:bg-blue-50/60 border-gray-200"
+                  : "bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50/60 dark:hover:bg-gray-700/60 border-gray-200 dark:border-gray-700"
               }`
             }
           >
@@ -165,7 +208,7 @@ const Header = ({ collapsed, setCollapsed, broken, setToggled, toggled }) => {
             <button
               type="button"
               onClick={() => setDropdownOpen((prev) => !prev)}
-              className="flex items-center gap-2 p-1 rounded-full hover:bg-gray-100 transition-all focus:outline-none focus:ring-2 focus:ring-blue-200"
+              className="flex items-center gap-2 p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-all focus:outline-none focus:ring-2 focus:ring-blue-200 dark:focus:ring-gray-700 cursor-pointer"
               aria-expanded={dropdownOpen}
               aria-haspopup="true"
             >
@@ -173,19 +216,19 @@ const Header = ({ collapsed, setCollapsed, broken, setToggled, toggled }) => {
                 <img
                   src={photo}
                   alt={name || "User"}
-                  className="w-9 h-9 rounded-full object-cover border border-gray-200 shadow-sm"
+                  className="w-9 h-9 rounded-full object-cover border border-gray-200 dark:border-gray-700 shadow-sm"
                 />
               ) : (
-                <div className="w-9 h-9 rounded-full bg-blue-100 text-blue-700 font-bold text-sm flex items-center justify-center border border-blue-200 shadow-sm">
+                <div className="w-9 h-9 rounded-full bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 font-bold text-sm flex items-center justify-center border border-blue-200 dark:border-blue-700 shadow-sm">
                   {(name || "U")[0].toUpperCase()}
                 </div>
               )}
 
               <div className="hidden md:flex flex-col text-left pr-1">
-                <span className="text-xs font-semibold text-gray-800 leading-tight">
+                <span className="text-xs font-semibold text-gray-800 dark:text-gray-200 leading-tight">
                   {name || "User"}
                 </span>
-                <span className="text-[11px] text-gray-500 leading-none">
+                <span className="text-[11px] text-gray-500 dark:text-gray-400 leading-none">
                   {designation || showRoom || userType || "Staff"}
                 </span>
               </div>
@@ -210,31 +253,31 @@ const Header = ({ collapsed, setCollapsed, broken, setToggled, toggled }) => {
 
             {/* Dropdown Panel */}
             {dropdownOpen && (
-              <div className="absolute right-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-gray-100 py-1.5 z-50 transition-all origin-top-right">
+              <div className="absolute right-0 mt-2 w-64 bg-white dark:bg-gray-800 rounded-xl shadow-xl border border-gray-100 dark:border-gray-700 py-1.5 z-50 transition-all origin-top-right">
                 {/* Header User Preview */}
                 <Link
                   to="/profile/view"
                   onClick={() => setDropdownOpen(false)}
-                  className="flex items-center gap-3 px-4 py-3 border-b border-gray-100 hover:bg-gray-50/80 transition-colors"
+                  className="flex items-center gap-3 px-4 py-3 border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50/80 dark:hover:bg-gray-700/50 transition-colors"
                 >
                   {photo ? (
                     <img
                       src={photo}
                       alt={name || "User"}
-                      className="w-10 h-10 rounded-full object-cover border border-gray-200"
+                      className="w-10 h-10 rounded-full object-cover border border-gray-200 dark:border-gray-700"
                     />
                   ) : (
-                    <div className="w-10 h-10 rounded-full bg-blue-100 text-blue-700 font-bold text-base flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 font-bold text-base flex items-center justify-center">
                       {(name || "U")[0].toUpperCase()}
                     </div>
                   )}
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-gray-900 truncate">
+                    <p className="text-sm font-semibold text-gray-900 dark:text-gray-100 truncate">
                       {name || "User"}
                     </p>
-                    <p className="text-xs text-gray-500 truncate">{email}</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{email}</p>
                     {showRoom && (
-                      <span className="inline-block mt-0.5 text-[10px] font-medium text-blue-600 bg-blue-50 px-1.5 py-0.2 rounded">
+                      <span className="inline-block mt-0.5 text-[10px] font-medium text-blue-600 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.2 rounded">
                         {showRoom}
                       </span>
                     )}
@@ -246,7 +289,7 @@ const Header = ({ collapsed, setCollapsed, broken, setToggled, toggled }) => {
                   <Link
                     to="/profile/view"
                     onClick={() => setDropdownOpen(false)}
-                    className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors"
+                    className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/50 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -268,7 +311,7 @@ const Header = ({ collapsed, setCollapsed, broken, setToggled, toggled }) => {
                   <Link
                     to="/profile/edit"
                     onClick={() => setDropdownOpen(false)}
-                    className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors"
+                    className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/50 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -295,7 +338,7 @@ const Header = ({ collapsed, setCollapsed, broken, setToggled, toggled }) => {
                   <Link
                     to="/profile/details"
                     onClick={() => setDropdownOpen(false)}
-                    className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors"
+                    className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/50 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -315,13 +358,60 @@ const Header = ({ collapsed, setCollapsed, broken, setToggled, toggled }) => {
                   </Link>
                 </div>
 
-                <div className="border-t border-gray-100 my-1"></div>
+                <div className="border-t border-gray-100 dark:border-gray-700 my-1"></div>
+
+                {/* Quick Theme Toggle Option in Dropdown */}
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  className="w-full flex items-center justify-between px-4 py-2 text-xs font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center gap-2.5">
+                    {isDark ? (
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="w-4 h-4 text-amber-400"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+                        />
+                      </svg>
+                    ) : (
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="w-4 h-4 text-indigo-500"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+                        />
+                      </svg>
+                    )}
+                    <span>থিম মোড</span>
+                  </div>
+                  <span className="text-[11px] font-semibold text-gray-500 dark:text-gray-400">
+                    {isDark ? "ডার্ক" : "লাইট"}
+                  </span>
+                </button>
+
+                <div className="border-t border-gray-100 dark:border-gray-700 my-1"></div>
 
                 {/* Sign Out */}
                 <button
                   type="button"
                   onClick={handleSignOut}
-                  className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-semibold text-red-600 hover:bg-red-50 hover:text-red-700 transition-colors text-left"
+                  className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors text-left cursor-pointer"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"

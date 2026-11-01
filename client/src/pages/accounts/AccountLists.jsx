@@ -36,7 +36,7 @@ const AccountLists = () => {
   const summaryTotals = useMemo(() => {
     const totalBalance = filteredData.reduce(
       (sum, item) => sum + (Number(item.remainingBalance) || 0),
-      0
+      0,
     );
     return {
       count: filteredData.length,
@@ -98,11 +98,13 @@ const AccountLists = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs md:text-sm">
               <thead>
-                <tr className="bg-gray-50/80 border-b border-gray-200 text-gray-600 font-semibold uppercase text-xs tracking-wider">
+                <tr className="bg-gray-50/80 dark:bg-gray-800/80 border-b border-gray-200 text-gray-600 font-semibold uppercase text-xs tracking-wider">
                   <th className="py-3 px-3.5 text-center w-12">ক্রঃ</th>
                   <th className="py-3 px-3.5">অ্যাকাউন্ট নাম (Account Name)</th>
                   <th className="py-3 px-3.5">অ্যাকাউন্ট কোড (Code)</th>
-                  <th className="py-3 px-3.5 text-right">বর্তমান ব্যালান্স (৳)</th>
+                  <th className="py-3 px-3.5 text-right">
+                    বর্তমান ব্যালান্স (৳)
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">

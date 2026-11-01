@@ -9,7 +9,8 @@ import { useNavigate, Link } from "react-router-dom";
 const AddPurchase = () => {
   const toast = useRef(null);
   const { data: product, isLoading: isProductLoading } = useGetproductQuery();
-  const { data: allShowroom, isLoading: isShowroomLoading } = useGetShowroomQuery();
+  const { data: allShowroom, isLoading: isShowroomLoading } =
+    useGetShowroomQuery();
   const [setPurchase, { isLoading, isSuccess, isError, error }] =
     useSetPurchaseMutation();
   const navigate = useNavigate();
@@ -119,7 +120,7 @@ const AddPurchase = () => {
       </div>
 
       {/* Form Card */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div className="bg-white dark:bg-gray-900/95 rounded-xl shadow-sm border border-gray-200 dark:border-gray-900/95 overflow-hidden">
         <form onSubmit={handleSubmit} className="p-6 md:p-8 space-y-8">
           {/* Section 1: স্টকের সাধারণ বিবরণ */}
           <div>
@@ -148,7 +149,8 @@ const AddPurchase = () => {
 
               <div>
                 <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                  স্টক অবস্থা (Stock Status) <span className="text-red-500">*</span>
+                  স্টক অবস্থা (Stock Status){" "}
+                  <span className="text-red-500">*</span>
                 </label>
                 <select
                   value={stockStat?.name || "New"}
@@ -168,7 +170,9 @@ const AddPurchase = () => {
                 <select
                   value={showroom?.code || ""}
                   onChange={(e) => {
-                    const found = allShowroom?.find((s) => s.code === e.target.value);
+                    const found = allShowroom?.find(
+                      (s) => s.code === e.target.value,
+                    );
                     setShowroom(found || null);
                   }}
                   className="w-full px-3.5 py-2 text-sm bg-gray-50/50 border border-gray-300 rounded-lg focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none"
@@ -190,7 +194,9 @@ const AddPurchase = () => {
                 <select
                   value={stock?.code || "RA"}
                   onChange={(e) => {
-                    const found = stocks.find((item) => item.code === e.target.value);
+                    const found = stocks.find(
+                      (item) => item.code === e.target.value,
+                    );
                     setStock(found || { code: e.target.value });
                   }}
                   className="w-full px-3.5 py-2 text-sm bg-gray-50/50 border border-gray-300 rounded-lg focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none"
@@ -225,7 +231,9 @@ const AddPurchase = () => {
                 <select
                   value={productInfo?.sku || ""}
                   onChange={(e) => {
-                    const found = product?.data?.find((p) => p.sku === e.target.value);
+                    const found = product?.data?.find(
+                      (p) => p.sku === e.target.value,
+                    );
                     setProductInfo(found || null);
                   }}
                   className="w-full px-3.5 py-2 text-sm bg-gray-50/50 border border-gray-300 rounded-lg focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none"
@@ -255,7 +263,8 @@ const AddPurchase = () => {
 
               <div className="md:col-span-2">
                 <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                  ইঞ্জিন নম্বর (Engine No) <span className="text-red-500">*</span>
+                  ইঞ্জিন নম্বর (Engine No){" "}
+                  <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="text"
@@ -268,7 +277,8 @@ const AddPurchase = () => {
 
               <div className="md:col-span-2">
                 <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                  চেসিস নম্বর (Chassis No) <span className="text-red-500">*</span>
+                  চেসিস নম্বর (Chassis No){" "}
+                  <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="text"

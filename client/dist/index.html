@@ -5,8 +5,23 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rubel Auto</title>
-    <script type="module" crossorigin src="/assets/index-FHgAjRFX.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BIBh41wB.css">
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+            if (document.body) document.body.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+            if (document.body) document.body.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DbUj9zui.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-_Z9L_Xa4.css">
   </head>
   <body>
     <div id="root"></div>

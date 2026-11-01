@@ -77,10 +77,14 @@ const SaleForm = ({ status, postData, isSubmitting }) => {
     const agrefee = Number(form.agrefee?.value) || 0;
 
     const term = status === "cash" ? null : Number(form.term?.value) || 0;
-    const percentage = status === "cash" ? null : Number(form.percentage?.value) || 0;
-    const hirevalue = status === "cash" ? null : Number(form.hireprice?.value) || 0;
-    const insamount = status === "cash" ? null : Number(form.insamount?.value) || 0;
-    const condamount = status === "cash" ? null : Number(form.condamount?.value) || 0;
+    const percentage =
+      status === "cash" ? null : Number(form.percentage?.value) || 0;
+    const hirevalue =
+      status === "cash" ? null : Number(form.hireprice?.value) || 0;
+    const insamount =
+      status === "cash" ? null : Number(form.insamount?.value) || 0;
+    const condamount =
+      status === "cash" ? null : Number(form.condamount?.value) || 0;
 
     const cardSts = {
       type: status === "cash" ? "paid" : "running",
@@ -154,13 +158,16 @@ const SaleForm = ({ status, postData, isSubmitting }) => {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
-            <i className={`pi ${status === "cash" ? "pi-shopping-cart text-emerald-600" : "pi-percentage text-blue-600"} text-xl`}></i>
+            <i
+              className={`pi ${status === "cash" ? "pi-shopping-cart text-emerald-600" : "pi-percentage text-blue-600"} text-xl`}
+            ></i>
             {status === "cash"
               ? "নতুন নগদ বিক্রয় (Cash Sale)"
               : "কিস্তিতে বিক্রয় (Hire Purchase / Credit Sale)"}
           </h1>
           <p className="text-sm text-gray-500 mt-1">
-            গ্রাহক ও গাড়ির স্টক তথ্য মিলিয়ে বিক্রয় চালান ও অ্যাকাউন্ট এন্ট্রি করুন
+            গ্রাহক ও গাড়ির স্টক তথ্য মিলিয়ে বিক্রয় চালান ও অ্যাকাউন্ট এন্ট্রি
+            করুন
           </p>
         </div>
         <Link
@@ -173,7 +180,7 @@ const SaleForm = ({ status, postData, isSubmitting }) => {
       </div>
 
       {/* Form Card */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div className="bg-white dark:bg-gray-900/95 rounded-xl shadow-sm border border-gray-200 dark:border-gray-900/95 overflow-hidden">
         <form onSubmit={handleSubmit} className="p-6 md:p-8 space-y-8">
           {/* Section 1: বিক্রয় ও গ্রাহকের বিবরণ */}
           <div>
@@ -202,7 +209,8 @@ const SaleForm = ({ status, postData, isSubmitting }) => {
 
               <div>
                 <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                  গাড়ির অবস্থা (Condition) <span className="text-red-500">*</span>
+                  গাড়ির অবস্থা (Condition){" "}
+                  <span className="text-red-500">*</span>
                 </label>
                 <select
                   value={proCond?.cond || "New"}
@@ -245,7 +253,7 @@ const SaleForm = ({ status, postData, isSubmitting }) => {
               </div>
             </div>
 
-            <div className="p-4 bg-gray-50/60 rounded-xl border border-gray-200">
+            <div className="p-4 bg-gray-50/60 dark:bg-gray-900 rounded-xl border border-gray-200">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div className="lg:col-span-1">
                   <label className="block text-xs font-semibold text-gray-700 mb-1.5">
@@ -319,12 +327,15 @@ const SaleForm = ({ status, postData, isSubmitting }) => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
               <div>
                 <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                  পণ্যের ক্যাটাগরি / টাইপ <span className="text-red-500">*</span>
+                  পণ্যের ক্যাটাগরি / টাইপ{" "}
+                  <span className="text-red-500">*</span>
                 </label>
                 <select
                   value={productType?.sku || ""}
                   onChange={(e) => {
-                    const found = proTypeList?.find((item) => item.sku === e.target.value);
+                    const found = proTypeList?.find(
+                      (item) => item.sku === e.target.value,
+                    );
                     setProductType(found || null);
                     setModel(null);
                     setSelectedEnCn(null);
@@ -348,10 +359,13 @@ const SaleForm = ({ status, postData, isSubmitting }) => {
                 <select
                   value={model?.sku || ""}
                   onChange={(e) => {
-                    const found = filteredModel?.find((m) => m.sku === e.target.value);
+                    const found = filteredModel?.find(
+                      (m) => m.sku === e.target.value,
+                    );
                     setModel(found || null);
                     setSelectedEnCn(null);
-                    const defaultP = status === "cash" ? found?.cashPrice : found?.creditPrice;
+                    const defaultP =
+                      status === "cash" ? found?.cashPrice : found?.creditPrice;
                     setSaleprice(defaultP || "");
                   }}
                   disabled={!productType}
@@ -369,7 +383,8 @@ const SaleForm = ({ status, postData, isSubmitting }) => {
 
               <div>
                 <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                  ইঞ্জিন নম্বর (স্টক থেকে) <span className="text-red-500">*</span>
+                  ইঞ্জিন নম্বর (স্টক থেকে){" "}
+                  <span className="text-red-500">*</span>
                 </label>
                 <SearchAbleDropDown
                   state={selectedEnCn}
@@ -417,7 +432,8 @@ const SaleForm = ({ status, postData, isSubmitting }) => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
               <div>
                 <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                  বিক্রয় মূল্য (Sale Price ৳) <span className="text-red-500">*</span>
+                  বিক্রয় মূল্য (Sale Price ৳){" "}
+                  <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="number"
@@ -432,7 +448,8 @@ const SaleForm = ({ status, postData, isSubmitting }) => {
 
               <div>
                 <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                  ডাউন পেমেন্ট (Down Payment ৳) <span className="text-red-500">*</span>
+                  ডাউন পেমেন্ট (Down Payment ৳){" "}
+                  <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="number"
@@ -458,14 +475,15 @@ const SaleForm = ({ status, postData, isSubmitting }) => {
 
             {/* Credit / Hire Purchase Fields */}
             {status !== "cash" && (
-              <div className="p-5 bg-blue-50/40 rounded-xl border border-blue-100 space-y-4">
+              <div className="p-5 bg-blue-50/40 dark:bg-gray-900 rounded-xl border border-blue-100 dark:border-gray-800/80 space-y-4">
                 <h3 className="text-xs font-bold text-blue-800 uppercase tracking-wider">
                   কিস্তি ও ভাড়াক্রয় শর্তাবলী (Hire Purchase Details)
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                      কিস্তির সংখ্যা (Terms/Months) <span className="text-red-500">*</span>
+                      কিস্তির সংখ্যা (Terms/Months){" "}
+                      <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="number"
@@ -478,7 +496,8 @@ const SaleForm = ({ status, postData, isSubmitting }) => {
 
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                      লাভের হার (Percentage %) <span className="text-red-500">*</span>
+                      লাভের হার (Percentage %){" "}
+                      <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="number"
@@ -492,7 +511,8 @@ const SaleForm = ({ status, postData, isSubmitting }) => {
 
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                      হায়ার প্রাইস (Total Hire Price ৳) <span className="text-red-500">*</span>
+                      হায়ার প্রাইস (Total Hire Price ৳){" "}
+                      <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="number"
@@ -518,7 +538,8 @@ const SaleForm = ({ status, postData, isSubmitting }) => {
 
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                      মাসিক কিস্তির পরিমাণ (৳) <span className="text-red-500">*</span>
+                      মাসিক কিস্তির পরিমাণ (৳){" "}
+                      <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="number"
@@ -569,7 +590,9 @@ const SaleForm = ({ status, postData, isSubmitting }) => {
               type="submit"
               disabled={isSubmitting}
               className={`inline-flex items-center gap-2 px-6 py-2.5 text-sm font-medium text-white ${
-                status === "cash" ? "bg-emerald-600 hover:bg-emerald-700" : "bg-blue-600 hover:bg-blue-700"
+                status === "cash"
+                  ? "bg-emerald-600 hover:bg-emerald-700"
+                  : "bg-blue-600 hover:bg-blue-700"
               } rounded-lg shadow-sm hover:shadow transition-all disabled:opacity-50 disabled:cursor-not-allowed`}
             >
               {isSubmitting ? (

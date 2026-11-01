@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import ReactDOM from "react-dom/client";
 
 // ✅ PrimeReact theme and icons
@@ -20,6 +20,7 @@ import routes from "./routes/Routes";
 // ✅ App providers
 import { PrimeReactProvider } from "primereact/api";
 import AuthProvider from "./provider/AuthProvider";
+import ThemeProvider from "./provider/ThemeProvider";
 
 // ✅ App utilities
 import Loading from "./components/shared/Loading";
@@ -27,15 +28,17 @@ import Tailwind from "primereact/passthrough/tailwind";
 
 const RootApp = () => {
   return (
-    <PrimeReactProvider value={{ pt: Tailwind }}>
-      <Provider store={store}>
-        <PersistGate loading={<Loading />} persistor={persistor}>
-          <AuthProvider>
-            <RouterProvider router={routes} />
-          </AuthProvider>
-        </PersistGate>
-      </Provider>
-    </PrimeReactProvider>
+    <ThemeProvider>
+      <PrimeReactProvider value={{ pt: Tailwind }}>
+        <Provider store={store}>
+          <PersistGate loading={<Loading />} persistor={persistor}>
+            <AuthProvider>
+              <RouterProvider router={routes} />
+            </AuthProvider>
+          </PersistGate>
+        </Provider>
+      </PrimeReactProvider>
+    </ThemeProvider>
   );
 };
 

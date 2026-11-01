@@ -14,7 +14,7 @@ const Root = () => {
   const { isLoading } = useSelector((state) => state.userStore);
 
   return (
-    <div id="wrapper" className="flex min-h-screen bg-gray-50">
+    <div id="wrapper" className="flex min-h-screen bg-gray-50 dark:bg-gray-950 transition-colors">
       {/* Pinned Sticky Sidebar */}
       <div className="sidebars h-screen sticky top-0 shrink-0 z-40">
         <MySidebar
@@ -29,7 +29,7 @@ const Root = () => {
       {/* Main Content Area */}
       <div
         id="content-wrapper"
-        className="flex flex-col flex-1 min-w-0 h-screen overflow-y-auto"
+        className="flex flex-col flex-1 min-w-0 h-screen overflow-y-auto bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors"
       >
         <Header
           collapsed={collapsed}

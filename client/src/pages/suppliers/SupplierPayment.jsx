@@ -12,15 +12,16 @@ const SupplierPayment = () => {
   const toast = useRef(null);
   const [date, setDate] = useState(new Date());
   const [notes, setNotes] = useState("");
-  const [selectedMethod, setSelectedMethod] = useState({ name: "নগদ (Cash)", code: "cash" });
+  const [selectedMethod, setSelectedMethod] = useState({
+    name: "নগদ (Cash)",
+    code: "cash",
+  });
 
   const navigate = useNavigate();
   const { id } = useParams();
 
-  const {
-    data: supplierData,
-    isLoading: isSupplierLoading,
-  } = useGetSingleSupplierQuery(id);
+  const { data: supplierData, isLoading: isSupplierLoading } =
+    useGetSingleSupplierQuery(id);
   const [setPayment, { isLoading, isSuccess, isError, error: payError }] =
     useSetSupplierPaymentMutation();
 
@@ -76,7 +77,9 @@ const SupplierPayment = () => {
   useEffect(() => {
     if (isError) {
       const errorMsg =
-        payError?.data?.message || payError?.error || "পেমেন্ট সম্পন্ন করতে সমস্যা হয়েছে";
+        payError?.data?.message ||
+        payError?.error ||
+        "পেমেন্ট সম্পন্ন করতে সমস্যা হয়েছে";
       toast.current.show({
         severity: "error",
         summary: "ত্রুটি",
@@ -116,19 +119,33 @@ const SupplierPayment = () => {
       <div className="bg-gradient-to-r from-blue-50 via-indigo-50 to-white rounded-xl border border-blue-100 p-5 mb-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div>
-            <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">প্রতিষ্ঠানের নাম</span>
-            <p className="text-base font-semibold text-gray-900 mt-0.5">{supplier?.bssName || "N/A"}</p>
+            <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">
+              প্রতিষ্ঠানের নাম
+            </span>
+            <p className="text-base font-semibold text-gray-900 mt-0.5">
+              {supplier?.bssName || "N/A"}
+            </p>
           </div>
           <div>
-            <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">প্রতিনিধির নাম</span>
-            <p className="text-base font-semibold text-gray-900 mt-0.5">{supplier?.empName || "N/A"}</p>
+            <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">
+              প্রতিনিধির নাম
+            </span>
+            <p className="text-base font-semibold text-gray-900 mt-0.5">
+              {supplier?.empName || "N/A"}
+            </p>
           </div>
           <div>
-            <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">মোবাইল নম্বর</span>
-            <p className="text-base font-semibold text-gray-900 mt-0.5">{supplier?.mobile || "N/A"}</p>
+            <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">
+              মোবাইল নম্বর
+            </span>
+            <p className="text-base font-semibold text-gray-900 mt-0.5">
+              {supplier?.mobile || "N/A"}
+            </p>
           </div>
           <div>
-            <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">বর্তমান বাকী / স্থিতি</span>
+            <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">
+              বর্তমান বাকী / স্থিতি
+            </span>
             <p className="text-base font-bold text-red-600 mt-0.5">
               ৳ {supplier?.currentBalance?.toLocaleString() ?? "0"}
             </p>
@@ -137,7 +154,7 @@ const SupplierPayment = () => {
       </div>
 
       {/* Payment Form Card */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div className="bg-white dark:bg-gray-900/95 rounded-xl shadow-sm border border-gray-200 dark:border-gray-900/95 overflow-hidden">
         <form onSubmit={handleSubmit} className="p-6 md:p-8 space-y-6">
           <div className="flex items-center gap-2 pb-3 mb-2 border-b border-gray-100">
             <span className="flex items-center justify-center w-7 h-7 rounded-full bg-blue-50 text-blue-600 font-bold text-xs">
@@ -169,7 +186,9 @@ const SupplierPayment = () => {
               <select
                 value={selectedMethod?.code || "cash"}
                 onChange={(e) => {
-                  const found = paymentTypeList.find((m) => m.code === e.target.value);
+                  const found = paymentTypeList.find(
+                    (m) => m.code === e.target.value,
+                  );
                   setSelectedMethod(found || { code: e.target.value });
                 }}
                 className="w-full px-3.5 py-2 text-sm bg-gray-50/50 border border-gray-300 rounded-lg focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none"

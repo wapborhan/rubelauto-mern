@@ -10,9 +10,12 @@ import { useGetShowroomQuery } from "../../redux/feature/api/showroomApi";
 const Transfer = () => {
   const toast = useRef(null);
   const navigate = useNavigate();
-  const { data: allAccounts, isLoading: isAccountsLoading } = useGetAccountQuery();
-  const { data: allShowroom, isLoading: isShowroomsLoading } = useGetShowroomQuery();
-  const [setPost, { isLoading, isSuccess, isError, error }] = useSetTransferMutation();
+  const { data: allAccounts, isLoading: isAccountsLoading } =
+    useGetAccountQuery();
+  const { data: allShowroom, isLoading: isShowroomsLoading } =
+    useGetShowroomQuery();
+  const [setPost, { isLoading, isSuccess, isError, error }] =
+    useSetTransferMutation();
 
   const [sendMessage, setSendMessage] = useState("");
   const [recMessage, setRecMessage] = useState("");
@@ -91,7 +94,9 @@ const Transfer = () => {
   useEffect(() => {
     if (isError) {
       const errorMsg =
-        error?.data?.message || error?.error || "ট্রান্সফার সম্পন্ন করতে সমস্যা হয়েছে";
+        error?.data?.message ||
+        error?.error ||
+        "ট্রান্সফার সম্পন্ন করতে সমস্যা হয়েছে";
       toast.current.show({
         severity: "error",
         summary: "ত্রুটি",
@@ -126,12 +131,12 @@ const Transfer = () => {
       </div>
 
       {/* Form Card */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div className="bg-white dark:bg-gray-900/95 rounded-xl shadow-sm border border-gray-200 dark:border-gray-900/95 overflow-hidden">
         <form onSubmit={handleSubmit} className="p-6 md:p-8 space-y-8">
           {/* Transfer Source & Destination */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative">
             {/* Sender Box */}
-            <div className="p-5 bg-red-50/40 rounded-xl border border-red-100 flex flex-col justify-between">
+            <div className="p-5 bg-red-50/40 dark:bg-red-50/5 rounded-xl border border-red-100 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between pb-3 mb-4 border-b border-red-100">
                   <div className="flex items-center gap-2">
@@ -152,25 +157,34 @@ const Transfer = () => {
                 <div className="space-y-3">
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                      অ্যাকাউন্ট বা শোরুম নির্বাচন করুন <span className="text-red-500">*</span>
+                      অ্যাকাউন্ট বা শোরুম নির্বাচন করুন{" "}
+                      <span className="text-red-500">*</span>
                     </label>
                     <select
-                      value={sendType ? `${sendType.groupLabel || "accounts"}:${sendType.code}` : ""}
-                      onChange={(e) => handleSelectChange(e, setSendType, setSendMessage)}
+                      value={
+                        sendType
+                          ? `${sendType.groupLabel || "accounts"}:${sendType.code}`
+                          : ""
+                      }
+                      onChange={(e) =>
+                        handleSelectChange(e, setSendType, setSendMessage)
+                      }
                       className="w-full px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none"
                     >
                       <option value="">যেখান থেকে টাকা পাঠাবেন</option>
                       <optgroup label="ব্যাংক ও ক্যাশ অ্যাকাউন্ট (Accounts)">
                         {(allAccounts || []).map((acc) => (
                           <option key={acc.code} value={`accounts:${acc.code}`}>
-                            {acc.name} (স্থিতি: ৳{acc.remainingBalance?.toLocaleString() ?? 0})
+                            {acc.name} (স্থিতি: ৳
+                            {acc.remainingBalance?.toLocaleString() ?? 0})
                           </option>
                         ))}
                       </optgroup>
                       <optgroup label="শোরুম ব্যালেন্স (Showrooms)">
                         {(allShowroom || []).map((sr) => (
                           <option key={sr.code} value={`showroom:${sr.code}`}>
-                            {sr.name} (স্থিতি: ৳{sr.remainingBalance?.toLocaleString() ?? 0})
+                            {sr.name} (স্থিতি: ৳
+                            {sr.remainingBalance?.toLocaleString() ?? 0})
                           </option>
                         ))}
                       </optgroup>
@@ -181,11 +195,15 @@ const Transfer = () => {
                     <div className="bg-white p-3 rounded-lg border border-red-200/60 mt-3 text-xs space-y-1.5">
                       <div className="flex justify-between">
                         <span className="text-gray-500">নাম:</span>
-                        <span className="font-semibold text-gray-800">{sendType.name}</span>
+                        <span className="font-semibold text-gray-800">
+                          {sendType.name}
+                        </span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-500">কোড:</span>
-                        <span className="font-medium text-gray-700">{sendType.code}</span>
+                        <span className="font-medium text-gray-700">
+                          {sendType.code}
+                        </span>
                       </div>
                       <div className="flex justify-between border-t border-gray-100 pt-1.5">
                         <span className="text-gray-500">বর্তমান স্থিতি:</span>
@@ -200,7 +218,7 @@ const Transfer = () => {
             </div>
 
             {/* Receiver Box */}
-            <div className="p-5 bg-green-50/40 rounded-xl border border-green-100 flex flex-col justify-between">
+            <div className="p-5 bg-green-50/40 dark:bg-green-50/5 rounded-xl border border-green-100 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between pb-3 mb-4 border-b border-green-100">
                   <div className="flex items-center gap-2">
@@ -221,25 +239,34 @@ const Transfer = () => {
                 <div className="space-y-3">
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                      অ্যাকাউন্ট বা শোরুম নির্বাচন করুন <span className="text-red-500">*</span>
+                      অ্যাকাউন্ট বা শোরুম নির্বাচন করুন{" "}
+                      <span className="text-red-500">*</span>
                     </label>
                     <select
-                      value={receivedType ? `${receivedType.groupLabel || "accounts"}:${receivedType.code}` : ""}
-                      onChange={(e) => handleSelectChange(e, setReceivedType, setRecMessage)}
+                      value={
+                        receivedType
+                          ? `${receivedType.groupLabel || "accounts"}:${receivedType.code}`
+                          : ""
+                      }
+                      onChange={(e) =>
+                        handleSelectChange(e, setReceivedType, setRecMessage)
+                      }
                       className="w-full px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none"
                     >
                       <option value="">যেখানে টাকা জমা হবে</option>
                       <optgroup label="ব্যাংক ও ক্যাশ অ্যাকাউন্ট (Accounts)">
                         {(allAccounts || []).map((acc) => (
                           <option key={acc.code} value={`accounts:${acc.code}`}>
-                            {acc.name} (স্থিতি: ৳{acc.remainingBalance?.toLocaleString() ?? 0})
+                            {acc.name} (স্থিতি: ৳
+                            {acc.remainingBalance?.toLocaleString() ?? 0})
                           </option>
                         ))}
                       </optgroup>
                       <optgroup label="শোরুম ব্যালেন্স (Showrooms)">
                         {(allShowroom || []).map((sr) => (
                           <option key={sr.code} value={`showroom:${sr.code}`}>
-                            {sr.name} (স্থিতি: ৳{sr.remainingBalance?.toLocaleString() ?? 0})
+                            {sr.name} (স্থিতি: ৳
+                            {sr.remainingBalance?.toLocaleString() ?? 0})
                           </option>
                         ))}
                       </optgroup>
@@ -250,16 +277,21 @@ const Transfer = () => {
                     <div className="bg-white p-3 rounded-lg border border-green-200/60 mt-3 text-xs space-y-1.5">
                       <div className="flex justify-between">
                         <span className="text-gray-500">নাম:</span>
-                        <span className="font-semibold text-gray-800">{receivedType.name}</span>
+                        <span className="font-semibold text-gray-800">
+                          {receivedType.name}
+                        </span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-500">কোড:</span>
-                        <span className="font-medium text-gray-700">{receivedType.code}</span>
+                        <span className="font-medium text-gray-700">
+                          {receivedType.code}
+                        </span>
                       </div>
                       <div className="flex justify-between border-t border-gray-100 pt-1.5">
                         <span className="text-gray-500">বর্তমান স্থিতি:</span>
                         <span className="font-bold text-green-600">
-                          ৳ {receivedType.remainingBalance?.toLocaleString() ?? 0}
+                          ৳{" "}
+                          {receivedType.remainingBalance?.toLocaleString() ?? 0}
                         </span>
                       </div>
                     </div>
@@ -270,7 +302,7 @@ const Transfer = () => {
           </div>
 
           {/* Transfer Amount Section */}
-          <div className="p-5 bg-gray-50/60 rounded-xl border border-gray-200">
+          <div className="p-5 bg-gray-50/60 dark:bg-gray-800/80 rounded-xl border border-gray-200">
             <div className="max-w-md mx-auto space-y-2">
               <label className="block text-xs font-semibold text-gray-700">
                 স্থানান্তরের পরিমাণ (৳) <span className="text-red-500">*</span>

@@ -116,15 +116,23 @@ const ViewShowroom = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs md:text-sm">
               <thead>
-                <tr className="bg-gray-50/80 border-b border-gray-200 text-gray-600 font-semibold uppercase text-xs tracking-wider">
+                <tr className="bg-gray-50/80 dark:bg-gray-800/80 border-b border-gray-200 text-gray-600 font-semibold uppercase text-xs tracking-wider">
                   <th className="py-3 px-3.5 text-center w-12">ক্রঃ</th>
                   <th className="py-3 px-3.5">শোরুমের নাম</th>
                   <th className="py-3 px-3.5">কোড</th>
                   <th className="py-3 px-3.5">ঠিকানা</th>
-                  <th className="py-3 px-3.5 text-right">নগদ বকেয়া (Cash Due)</th>
-                  <th className="py-3 px-3.5 text-right">পার্সেন্ট বকেয়া (Percent Due)</th>
-                  <th className="py-3 px-3.5 text-right">সর্বমোট বকেয়া (Total Due)</th>
-                  <th className="py-3 px-3.5 text-right">ব্যালান্স (Balance)</th>
+                  <th className="py-3 px-3.5 text-right">
+                    নগদ বকেয়া (Cash Due)
+                  </th>
+                  <th className="py-3 px-3.5 text-right">
+                    পার্সেন্ট বকেয়া (Percent Due)
+                  </th>
+                  <th className="py-3 px-3.5 text-right">
+                    সর্বমোট বকেয়া (Total Due)
+                  </th>
+                  <th className="py-3 px-3.5 text-right">
+                    ব্যালান্স (Balance)
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">

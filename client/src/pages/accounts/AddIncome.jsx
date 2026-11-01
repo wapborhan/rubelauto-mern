@@ -21,7 +21,8 @@ const AddIncome = () => {
   const [incomeCat, setIncomeCat] = useState(null);
   const [incomeCatList] = useIncomeCatList();
   const { showRoom, email, name } = useSelector((state) => state.userStore);
-  const [setPost, { isLoading, isSuccess, isError, error }] = useSetIncomeMutation();
+  const [setPost, { isLoading, isSuccess, isError, error }] =
+    useSetIncomeMutation();
 
   const onSubmit = (data) => {
     if (!incomeCat) {
@@ -64,7 +65,9 @@ const AddIncome = () => {
   useEffect(() => {
     if (isError) {
       const errorMsg =
-        error?.data?.message || error?.error || "আয়ের হিসাব যোগ করতে সমস্যা হয়েছে";
+        error?.data?.message ||
+        error?.error ||
+        "আয়ের হিসাব যোগ করতে সমস্যা হয়েছে";
       toast.current.show({
         severity: "error",
         summary: "ত্রুটি",
@@ -99,8 +102,11 @@ const AddIncome = () => {
       </div>
 
       {/* Form Card */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-        <form onSubmit={handleSubmit(onSubmit)} className="p-6 md:p-8 space-y-6">
+      <div className="bg-white dark:bg-gray-900/95 rounded-xl shadow-sm border border-gray-200 dark:border-gray-900/95 overflow-hidden">
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="p-6 md:p-8 space-y-6"
+        >
           <div className="flex items-center gap-2 pb-3 mb-2 border-b border-gray-100">
             <span className="flex items-center justify-center w-7 h-7 rounded-full bg-emerald-50 text-emerald-600 font-bold text-xs">
               <i className="pi pi-dollar text-xs"></i>
@@ -131,8 +137,15 @@ const AddIncome = () => {
               <select
                 value={incomeCat?.code || ""}
                 onChange={(e) => {
-                  const found = incomeCatList?.find((item) => item.code === e.target.value);
-                  setIncomeCat(found || (e.target.value ? { code: e.target.value, name: e.target.value } : null));
+                  const found = incomeCatList?.find(
+                    (item) => item.code === e.target.value,
+                  );
+                  setIncomeCat(
+                    found ||
+                      (e.target.value
+                        ? { code: e.target.value, name: e.target.value }
+                        : null),
+                  );
                 }}
                 className="w-full px-3.5 py-2 text-sm bg-gray-50/50 border border-gray-300 rounded-lg focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none"
                 required

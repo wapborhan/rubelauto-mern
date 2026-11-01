@@ -59,31 +59,16 @@ const Permission = () => {
     if (!email) return;
     setIsChecking(true);
     try {
-      const res = await refetchUser();
-      const latestUser = res?.data?.data;
+      const result = await refetchUser();
+      const freshUser = result?.data?.data;
 
-      if (latestUser?.userType && latestUser.userType !== "user") {
-        dispatch(
-          setUser({
-            name: latestUser.name || name,
-            photo: latestUser.photo || photo,
-            email: latestUser.email || email,
-            joinDate: latestUser.joinDate || "",
-            mobile: latestUser.mobile || "",
-            showRoom: latestUser.showRoom || "",
-            designation: latestUser.designation || "",
-            bloodGroup: latestUser.bloodGroup || "",
-            address: latestUser.address || "",
-            userType: latestUser.userType,
-            isUpdated: latestUser.isUpdated || false,
-          }),
-        );
+      if (freshUser && freshUser.userType && freshUser.userType !== "user") {
+        dispatch(setUser(freshUser));
         toast.current?.show({
           severity: "success",
-          summary: "অভিনন্দন!",
-          detail:
-            "আপনার অ্যাকাউন্ট সক্রিয় হয়েছে! ড্যাশবোর্ডে প্রবেশ করা হচ্ছে...",
-          life: 2500,
+          summary: "অনুমোদিত!",
+          detail: "আপনার অ্যাকাউন্ট সক্রিয় করা হয়েছে! ড্যাশবোর্ডে নেওয়া হচ্ছে...",
+          life: 2000,
         });
         setTimeout(() => {
           navigate("/dashboard", { replace: true });
@@ -92,9 +77,8 @@ const Permission = () => {
         toast.current?.show({
           severity: "info",
           summary: "অপেক্ষমান",
-          detail:
-            "আপনার অ্যাকাউন্টটি এখনও সক্রিয় করা হয়নি। অ্যাডমিনের সাথে যোগাযোগ করুন।",
-          life: 3500,
+          detail: "আপনার অ্যাকাউন্ট এখনও সক্রিয় হয়নি। অ্যাডমিনের অনুমোদনের জন্য অপেক্ষা করুন।",
+          life: 3000,
         });
       }
     } catch (error) {
@@ -112,7 +96,7 @@ const Permission = () => {
 
   if (isLoading) {
     return (
-      <div className="flex w-screen h-screen justify-center items-center bg-gray-50">
+      <div className="flex w-screen h-screen justify-center items-center bg-gray-50 dark:bg-gray-950">
         <Loading />
       </div>
     );
@@ -124,11 +108,11 @@ const Permission = () => {
   const whatsappUrl = `https://api.whatsapp.com/send?phone=8801907093959&text=${whatsappMessage}`;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-gray-50 to-blue-50/40 text-gray-800 flex flex-col justify-between">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-gray-50 to-blue-50/40 dark:from-gray-950 dark:via-gray-900 dark:to-slate-950 text-gray-800 dark:text-gray-200 flex flex-col justify-between transition-colors">
       <Toast ref={toast} />
 
       {/* Top Navigation Bar */}
-      <header className="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-30 shadow-sm">
+      <header className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 sticky top-0 z-30 shadow-sm transition-colors">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link to="/" className="flex items-center gap-2">
@@ -138,10 +122,10 @@ const Permission = () => {
                 className="h-10 w-auto object-contain rounded"
               />
               <div>
-                <h1 className="font-bold text-lg text-gray-900 leading-tight">
+                <h1 className="font-bold text-lg text-gray-900 dark:text-gray-100 leading-tight">
                   রূবেল অটো
                 </h1>
-                <p className="text-xs text-gray-500 hidden sm:block">
+                <p className="text-xs text-gray-500 dark:text-gray-400 hidden sm:block">
                   Authorized Dealer • Runner Automobiles PLC
                 </p>
               </div>
@@ -149,12 +133,12 @@ const Permission = () => {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="hidden sm:flex items-center gap-2 pr-3 border-r border-gray-200 text-right">
+            <div className="hidden sm:flex items-center gap-2 pr-3 border-r border-gray-200 dark:border-gray-800 text-right">
               <div>
-                <p className="text-xs font-semibold text-gray-700 leading-none">
+                <p className="text-xs font-semibold text-gray-700 dark:text-gray-200 leading-none">
                   {name || "ইউজার প্রোফাইল"}
                 </p>
-                <p className="text-[11px] text-gray-400 leading-tight">
+                <p className="text-[11px] text-gray-400 dark:text-gray-500 leading-tight">
                   {email}
                 </p>
               </div>
@@ -162,10 +146,10 @@ const Permission = () => {
                 <img
                   src={photo}
                   alt={name || "user"}
-                  className="w-8 h-8 rounded-full border border-gray-200 object-cover"
+                  className="w-8 h-8 rounded-full border border-gray-200 dark:border-gray-700 object-cover"
                 />
               ) : (
-                <div className="w-8 h-8 rounded-full bg-blue-100 text-blue-600 font-bold text-xs flex items-center justify-center">
+                <div className="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/60 text-blue-600 dark:text-blue-300 font-bold text-xs flex items-center justify-center">
                   {(name || "U")[0].toUpperCase()}
                 </div>
               )}
@@ -173,7 +157,7 @@ const Permission = () => {
 
             <button
               onClick={handleSignOut}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-red-600 hover:text-red-700 hover:bg-red-50 border border-red-200 rounded-lg transition-all"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-red-600 dark:text-red-400 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/40 border border-red-200 dark:border-red-900/60 rounded-lg transition-all cursor-pointer"
               title="লগআউট করুন"
             >
               <svg
@@ -199,8 +183,8 @@ const Permission = () => {
       {/* Main Content Area */}
       <main className="max-w-5xl mx-auto px-4 py-8 w-full flex-1 flex flex-col justify-center">
         {/* Banner Alert Card */}
-        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 mb-8 shadow-sm flex flex-col sm:flex-row items-center sm:items-start gap-4">
-          <div className="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center shrink-0">
+        <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-2xl p-5 mb-8 shadow-sm flex flex-col sm:flex-row items-center sm:items-start gap-4 transition-colors">
+          <div className="w-12 h-12 rounded-xl bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               className="w-7 h-7"
@@ -218,15 +202,15 @@ const Permission = () => {
           </div>
           <div className="text-center sm:text-left flex-1">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
-              <h2 className="text-lg font-bold text-amber-900">
+              <h2 className="text-lg font-bold text-amber-900 dark:text-amber-200">
                 অ্যাকাউন্ট ভেরিফিকেশন ও সক্রিয়করণ অপেক্ষমান
               </h2>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-200/70 text-amber-900">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-200/70 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200">
                 <span className="w-2 h-2 rounded-full bg-amber-600 animate-pulse"></span>
                 Inactive / Unapproved
               </span>
             </div>
-            <p className="text-sm text-amber-800 leading-relaxed">
+            <p className="text-sm text-amber-800 dark:text-amber-300/90 leading-relaxed">
               আপনার অ্যাকাউন্টটি সফলভাবে তৈরি হয়েছে, তবে নিরাপত্তা ও
               ব্যবস্থাপনার স্বার্থে অ্যাডমিন কর্তৃক অনুমোদন না দেওয়া পর্যন্ত
               ড্যাশবোর্ড ও অভ্যন্তরীণ ফিচারসমূহ ব্যবহারের অনুমতি দেওয়া যাচ্ছে
@@ -239,7 +223,7 @@ const Permission = () => {
         {/* Two-Column Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: User Profile & Actions */}
-          <div className="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+          <div className="lg:col-span-7 bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800 overflow-hidden transition-colors">
             {/* Profile Cover & Header */}
             <div className="bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-600 h-28 relative">
               <div className="absolute -bottom-10 left-6">
@@ -247,10 +231,10 @@ const Permission = () => {
                   <img
                     src={photo}
                     alt={name || "user"}
-                    className="w-20 h-20 rounded-2xl border-4 border-white shadow-md object-cover bg-white"
+                    className="w-20 h-20 rounded-2xl border-4 border-white dark:border-gray-800 shadow-md object-cover bg-white dark:bg-gray-800"
                   />
                 ) : (
-                  <div className="w-20 h-20 rounded-2xl border-4 border-white shadow-md bg-blue-100 text-blue-700 font-bold text-2xl flex items-center justify-center">
+                  <div className="w-20 h-20 rounded-2xl border-4 border-white dark:border-gray-800 shadow-md bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 font-bold text-2xl flex items-center justify-center">
                     {(name || "U")[0].toUpperCase()}
                   </div>
                 )}
@@ -260,47 +244,47 @@ const Permission = () => {
             <div className="pt-12 px-6 pb-6">
               <div className="flex flex-wrap items-start justify-between gap-2 mb-4">
                 <div>
-                  <h3 className="text-xl font-bold text-gray-900">
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100">
                     {name || "নাম পাওয়া যায়নি"}
                   </h3>
-                  <p className="text-sm text-gray-500">{email}</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">{email}</p>
                 </div>
-                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-yellow-50 text-yellow-800 border border-yellow-200">
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-yellow-50 dark:bg-yellow-950/50 text-yellow-800 dark:text-yellow-300 border border-yellow-200 dark:border-yellow-800">
                   রোল: ব্যবহারকারী (অননুমোদিত)
                 </span>
               </div>
 
               {/* Profile Details Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 py-4 border-y border-gray-100 text-xs">
-                <div className="bg-gray-50 p-3 rounded-xl border border-gray-100">
-                  <span className="text-gray-400 block mb-0.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 py-4 border-y border-gray-100 dark:border-gray-800 text-xs">
+                <div className="bg-gray-50 dark:bg-gray-800/60 p-3 rounded-xl border border-gray-100 dark:border-gray-800">
+                  <span className="text-gray-400 dark:text-gray-500 block mb-0.5">
                     মোবাইল নম্বর
                   </span>
-                  <span className="font-semibold text-gray-800">
+                  <span className="font-semibold text-gray-800 dark:text-gray-200">
                     {mobile || "দেওয়া হয়নি"}
                   </span>
                 </div>
-                <div className="bg-gray-50 p-3 rounded-xl border border-gray-100">
-                  <span className="text-gray-400 block mb-0.5">
+                <div className="bg-gray-50 dark:bg-gray-800/60 p-3 rounded-xl border border-gray-100 dark:border-gray-800">
+                  <span className="text-gray-400 dark:text-gray-500 block mb-0.5">
                     নিযুক্ত শোরুম
                   </span>
-                  <span className="font-semibold text-gray-800">
+                  <span className="font-semibold text-gray-800 dark:text-gray-200">
                     {showRoom || "এখনও নির্ধারিত হয়নি"}
                   </span>
                 </div>
-                <div className="bg-gray-50 p-3 rounded-xl border border-gray-100">
-                  <span className="text-gray-400 block mb-0.5">
+                <div className="bg-gray-50 dark:bg-gray-800/60 p-3 rounded-xl border border-gray-100 dark:border-gray-800">
+                  <span className="text-gray-400 dark:text-gray-500 block mb-0.5">
                     পদবী (Designation)
                   </span>
-                  <span className="font-semibold text-gray-800">
+                  <span className="font-semibold text-gray-800 dark:text-gray-200">
                     {designation || "স্টাফ / ব্যবহারকারী"}
                   </span>
                 </div>
-                <div className="bg-gray-50 p-3 rounded-xl border border-gray-100">
-                  <span className="text-gray-400 block mb-0.5">
+                <div className="bg-gray-50 dark:bg-gray-800/60 p-3 rounded-xl border border-gray-100 dark:border-gray-800">
+                  <span className="text-gray-400 dark:text-gray-500 block mb-0.5">
                     রক্তের গ্রুপ
                   </span>
-                  <span className="font-semibold text-gray-800">
+                  <span className="font-semibold text-gray-800 dark:text-gray-200">
                     {bloodGroup || "দেওয়া হয়নি"}
                   </span>
                 </div>
@@ -340,7 +324,7 @@ const Permission = () => {
                   type="button"
                   onClick={handleCheckStatus}
                   disabled={isChecking}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-semibold text-sm transition-all disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 font-semibold text-sm transition-all disabled:opacity-60 cursor-pointer"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -365,11 +349,11 @@ const Permission = () => {
               </div>
 
               {/* Direct Call Option */}
-              <div className="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+              <div className="mt-4 pt-4 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
                 <span>সরাসরি কল করতে পারেন:</span>
                 <a
                   href="tel:01907093959"
-                  className="font-semibold text-blue-600 hover:text-blue-700 hover:underline flex items-center gap-1"
+                  className="font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 hover:underline flex items-center gap-1"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -394,22 +378,22 @@ const Permission = () => {
           {/* Right Column: Steps to Activate & Team Preview */}
           <div className="lg:col-span-5 flex flex-col gap-5">
             {/* Steps Guide */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-              <h4 className="font-bold text-gray-900 text-base mb-4 flex items-center gap-2">
+            <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800 p-6 transition-colors">
+              <h4 className="font-bold text-gray-900 dark:text-gray-100 text-base mb-4 flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
                 অ্যাকাউন্ট সক্রিয় করার ৩টি সহজ ধাপ
               </h4>
 
               <ol className="space-y-4">
                 <li className="flex items-start gap-3">
-                  <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                     ১
                   </span>
                   <div>
-                    <h5 className="text-sm font-semibold text-gray-800">
+                    <h5 className="text-sm font-semibold text-gray-800 dark:text-gray-200">
                       অ্যাডমিনের সাথে যোগাযোগ করুন
                     </h5>
-                    <p className="text-xs text-gray-500 mt-0.5">
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                       হোয়াটসঅ্যাপ বাটনে ক্লিক করে বা সরাসরি কল দিয়ে আপনার নাম ও
                       রেজিস্ট্রেশন ইমেইল জানান।
                     </p>
@@ -417,14 +401,14 @@ const Permission = () => {
                 </li>
 
                 <li className="flex items-start gap-3">
-                  <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                     ২
                   </span>
                   <div>
-                    <h5 className="text-sm font-semibold text-gray-800">
+                    <h5 className="text-sm font-semibold text-gray-800 dark:text-gray-200">
                       পদবী ও শোরুম নির্ধারণ
                     </h5>
-                    <p className="text-xs text-gray-500 mt-0.5">
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                       অ্যাডমিন আপনার তথ্য যাচাই করে পদবী, শোরুম শাখা ও অনুমোদনের
                       অনুমতি প্রদান করবেন।
                     </p>
@@ -432,14 +416,14 @@ const Permission = () => {
                 </li>
 
                 <li className="flex items-start gap-3">
-                  <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                     ৩
                   </span>
                   <div>
-                    <h5 className="text-sm font-semibold text-gray-800">
+                    <h5 className="text-sm font-semibold text-gray-800 dark:text-gray-200">
                       স্ট্যাটাস রিফ্রেশ করুন
                     </h5>
-                    <p className="text-xs text-gray-500 mt-0.5">
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                       অনুমোদন পাওয়ার পর "স্ট্যাটাস রিফ্রেশ করুন" বাটনে ক্লিক
                       করলে স্বয়ংক্রিয়ভাবে মূল ড্যাশবোর্ডে প্রবেশ করবেন।
                     </p>
@@ -449,12 +433,12 @@ const Permission = () => {
             </div>
 
             {/* Social Proof / Active Users Section */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-5">
+            <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800 p-5 transition-colors">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
                   সিস্টেমের সক্রিয় সদস্যবৃন্দ
                 </span>
-                <span className="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">
+                <span className="text-xs font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-2 py-0.5 rounded-full">
                   {users?.data?.length || 0} জন কর্মকর্তা
                 </span>
               </div>
@@ -469,27 +453,27 @@ const Permission = () => {
                           src={u.photo}
                           alt={u.name || "Member"}
                           title={u.name}
-                          className="inline-block h-8 w-8 rounded-full ring-2 ring-white object-cover"
+                          className="inline-block h-8 w-8 rounded-full ring-2 ring-white dark:ring-gray-800 object-cover"
                         />
                       ) : (
                         <div
                           key={u.email || i}
                           title={u.name}
-                          className="inline-flex items-center justify-center h-8 w-8 rounded-full ring-2 ring-white bg-slate-200 text-slate-700 font-bold text-[11px]"
+                          className="inline-flex items-center justify-center h-8 w-8 rounded-full ring-2 ring-white dark:ring-gray-800 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-[11px]"
                         >
                           {(u.name || "U")[0]}
                         </div>
                       ),
                     )
                   ) : (
-                    <span className="text-xs text-gray-400">
+                    <span className="text-xs text-gray-400 dark:text-gray-500">
                       সদস্য তালিকা লোড হচ্ছে...
                     </span>
                   )}
                 </div>
 
                 {users?.data && users.data.length > 7 && (
-                  <span className="text-xs font-semibold text-gray-500 bg-gray-100 px-2 py-1 rounded-full">
+                  <span className="text-xs font-semibold text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded-full">
                     +{users.data.length - 7} জন
                   </span>
                 )}
@@ -500,7 +484,7 @@ const Permission = () => {
       </main>
 
       {/* Footer */}
-      <footer className="py-4 border-t border-gray-200 bg-white/50 text-center text-xs text-gray-500">
+      <footer className="py-4 border-t border-gray-200 dark:border-gray-800 bg-white/50 dark:bg-gray-900/50 text-center text-xs text-gray-500 dark:text-gray-400 transition-colors">
         <p>
           © {new Date().getFullYear()} রূবেল অটো (Rubel Auto). সর্বস্বত্ব
           সংরক্ষিত।

@@ -26,9 +26,9 @@ const TablePagination = ({
     pageSize === "all" ? totalItems : Math.min(activePage * pageSize, totalItems);
 
   return (
-    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 border-t border-gray-100 bg-gray-50/50 text-xs">
+    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 border-t border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-900/80 text-xs transition-colors">
       {/* Page size selector & info */}
-      <div className="flex items-center gap-2 text-gray-600">
+      <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
         <span>প্রতি পৃষ্ঠায়:</span>
         <select
           value={pageSize}
@@ -38,7 +38,7 @@ const TablePagination = ({
             setPageSize(val);
             setCurrentPage(1);
           }}
-          className="bg-white border border-gray-300 rounded px-2 py-1 text-xs outline-none focus:border-blue-500"
+          className="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 rounded px-2 py-1 text-xs outline-none focus:border-blue-500"
         >
           {pageSizeOptions.map((opt) => (
             <option key={opt} value={opt}>
@@ -46,9 +46,9 @@ const TablePagination = ({
             </option>
           ))}
         </select>
-        <span className="text-gray-400">|</span>
+        <span className="text-gray-400 dark:text-gray-600">|</span>
         <span>
-          মোট <b>{totalItems}</b> টির মধ্যে <b>{startRecord} - {endRecord}</b> দেখাচ্ছে
+          মোট <b className="text-gray-800 dark:text-gray-100">{totalItems}</b> টির মধ্যে <b className="text-gray-800 dark:text-gray-100">{startRecord} - {endRecord}</b> দেখাচ্ছে
         </span>
       </div>
 
@@ -59,7 +59,7 @@ const TablePagination = ({
             type="button"
             onClick={() => handlePageChange(activePage - 1)}
             disabled={activePage === 1}
-            className="px-2.5 py-1 text-xs font-medium text-gray-700 bg-white border border-gray-300 rounded hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            className="px-2.5 py-1 text-xs font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded hover:bg-gray-100 dark:hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
             আগের পৃষ্ঠা
           </button>
@@ -77,14 +77,14 @@ const TablePagination = ({
 
                 return (
                   <span key={p} className="flex items-center">
-                    {hasGap && <span className="px-1 text-gray-400">...</span>}
+                    {hasGap && <span className="px-1 text-gray-400 dark:text-gray-600">...</span>}
                     <button
                       type="button"
                       onClick={() => handlePageChange(p)}
-                      className={`w-7 h-7 text-xs font-semibold rounded transition-colors ${
+                      className={`w-7 h-7 text-xs font-semibold rounded transition-colors cursor-pointer ${
                         activePage === p
                           ? "bg-blue-600 text-white shadow-sm"
-                          : "text-gray-700 bg-white border border-gray-300 hover:bg-gray-100"
+                          : "text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700"
                       }`}
                     >
                       {p}
@@ -98,7 +98,7 @@ const TablePagination = ({
             type="button"
             onClick={() => handlePageChange(activePage + 1)}
             disabled={activePage === totalPages}
-            className="px-2.5 py-1 text-xs font-medium text-gray-700 bg-white border border-gray-300 rounded hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            className="px-2.5 py-1 text-xs font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded hover:bg-gray-100 dark:hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
             পরের পৃষ্ঠা
           </button>
@@ -109,4 +109,3 @@ const TablePagination = ({
 };
 
 export default TablePagination;
-

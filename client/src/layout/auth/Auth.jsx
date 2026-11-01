@@ -57,10 +57,10 @@ const Auth = () => {
       }}
     >
       <div className="min-h-screen flex items-center justify-center p-4">
-        <div className="w-full max-w-md bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
+        <div className="w-full max-w-md bg-white dark:bg-gray-900 rounded-3xl shadow-xl border border-gray-100 dark:border-gray-900 overflow-hidden">
           {/* Brand Banner */}
           <div className="bg-gradient-to-r from-blue-700 via-indigo-700 to-sky-600 p-8 text-white text-center relative">
-            <div className="w-20 h-20 bg-white rounded-2xl shadow-md p-2 mx-auto mb-4 flex items-center justify-center">
+            <div className="w-20 h-20 bg-white dark:bg-gray-900 rounded-2xl shadow-md p-2 mx-auto mb-4 flex items-center justify-center">
               <img
                 src="/images/logo/logo-squire.png"
                 alt="Rubel Auto"
@@ -113,7 +113,7 @@ const Auth = () => {
                 type="button"
                 onClick={handleGoogleSignIn}
                 disabled={isSigningIn}
-                className="w-full flex items-center justify-center gap-3 px-5 py-3.5 rounded-xl border border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 active:scale-[0.99] text-gray-700 font-semibold text-sm shadow-sm hover:shadow transition-all disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+                className="w-full flex items-center justify-center gap-3 px-5 py-3.5 rounded-xl border border-gray-300 dark:border-gray-500 hover:border-gray-100 bg-white dark:bg-gray-800/80 hover:bg-gray-50 active:scale-[0.99] text-gray-700 dark:text-white font-semibold text-sm shadow-sm hover:shadow transition-all disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
               >
                 {isSigningIn ? (
                   <>
@@ -170,7 +170,7 @@ const Auth = () => {
             </div>
 
             {/* Access Policy Note */}
-            <div className="bg-blue-50/60 border border-blue-100 rounded-2xl p-4 text-xs text-gray-600 space-y-1.5">
+            <div className="bg-blue-50/60 dark:bg-blue-100/80 border border-blue-100 rounded-2xl p-4 text-xs text-gray-600 space-y-1.5">
               <div className="flex items-center gap-1.5 font-bold text-blue-900">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"

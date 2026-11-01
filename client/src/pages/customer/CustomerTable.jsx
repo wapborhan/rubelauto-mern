@@ -52,7 +52,7 @@ const CustomerTable = ({ data = [], path = "running", isLoading = false }) => {
         <table className="w-full text-left border-collapse text-xs md:text-sm">
           {/* Table Header */}
           <thead>
-            <tr className="bg-gray-50/80 border-b border-gray-200 text-gray-600 font-semibold uppercase text-xs tracking-wider">
+            <tr className="bg-gray-50/80 dark:bg-gray-800/80 border-b border-gray-200 text-gray-600 font-semibold uppercase text-xs tracking-wider">
               <th className="py-3 px-3.5 text-center w-12">ক্রঃ</th>
               <th className="py-3 px-3.5">বিক্রি তারিখ</th>
               <th className="py-3 px-3.5">কার্ড নং</th>
@@ -119,12 +119,14 @@ const CustomerTable = ({ data = [], path = "running", isLoading = false }) => {
 
                     {/* Model */}
                     <td className="py-3 px-3.5 text-gray-800 font-medium whitespace-nowrap">
-                      {row.productInfo?.models || row.productInfo?.type || "N/A"}
+                      {row.productInfo?.models ||
+                        row.productInfo?.type ||
+                        "N/A"}
                     </td>
 
                     {/* Contract Due (চুক্তির বকেয়া) */}
                     <td className="py-3 px-3.5 text-right whitespace-nowrap">
-                       {dues.totalPrice > 0 && (
+                      {dues.totalPrice > 0 && (
                         <div className="text-[11px] text-gray-400">
                           মোট চুক্তি: ৳ {dues.totalPrice.toLocaleString()}
                         </div>
@@ -132,7 +134,6 @@ const CustomerTable = ({ data = [], path = "running", isLoading = false }) => {
                       <div className="font-semibold text-gray-800">
                         ৳ {dues.totalContractDue.toLocaleString()}
                       </div>
-                     
                     </td>
 
                     {/* Term & Paid Installments (চুক্তি কিস্তি ও জমা) */}
@@ -140,7 +141,7 @@ const CustomerTable = ({ data = [], path = "running", isLoading = false }) => {
                       <div className="text-[15px] font-semibold text-emerald-700">
                         {dues.paidCount} বার এ
                       </div>
-                      
+
                       <div className="text-[11px] text-blue-600 font-medium">
                         মোট জমা: ৳ {dues.totalInstallmentPaid.toLocaleString()}
                       </div>
@@ -150,7 +151,7 @@ const CustomerTable = ({ data = [], path = "running", isLoading = false }) => {
                     <td className="py-3 px-3.5 text-center whitespace-nowrap">
                       <div className="text-[11px] text-gray-500 mt-0.5">
                         চুক্তি: {dues.term ? `${dues.term} কিস্তি` : "—"}
-                      </div>  
+                      </div>
                       <span
                         className={`inline-block px-2 py-0.5 rounded text-xs font-semibold ${
                           dues.isTermExpired
@@ -170,7 +171,8 @@ const CustomerTable = ({ data = [], path = "running", isLoading = false }) => {
                     {/* Installment Due / Dawa (দাবি / কিস্তি বকেয়া) */}
                     <td className="py-3 px-3.5 text-right whitespace-nowrap">
                       {dues.installmentDue > 0 ? (
-                        <div>{dues.dueInstallmentCount > 0 && (
+                        <div>
+                          {dues.dueInstallmentCount > 0 && (
                             <div className="text-[11px] text-red-500 font-medium">
                               {dues.dueInstallmentCount} কিস্তি বকেয়া
                             </div>
@@ -178,7 +180,6 @@ const CustomerTable = ({ data = [], path = "running", isLoading = false }) => {
                           <span className="font-bold text-red-600 text-sm">
                             ৳ {dues.installmentDue.toLocaleString()}
                           </span>
-                          
                         </div>
                       ) : (
                         <div>
@@ -272,7 +273,8 @@ const CustomerTable = ({ data = [], path = "running", isLoading = false }) => {
                   ৳ {summaryTotals.totalContractDueSum.toLocaleString()}
                 </td>
                 <td className="py-3 px-3.5 text-center text-blue-700 font-bold whitespace-nowrap">
-                  মোট জমা: ৳ {summaryTotals.totalInstallmentPaidSum.toLocaleString()}
+                  মোট জমা: ৳{" "}
+                  {summaryTotals.totalInstallmentPaidSum.toLocaleString()}
                 </td>
                 <td className="py-3 px-3.5 text-center text-gray-400 font-normal">
                   -
@@ -322,7 +324,7 @@ const CustomerTable = ({ data = [], path = "running", isLoading = false }) => {
                   ? totalItems
                   : `${(activePage - 1) * pageSize + 1} - ${Math.min(
                       activePage * pageSize,
-                      totalItems
+                      totalItems,
                     )}`}
               </b>{" "}
               দেখাচ্ছে

@@ -46,7 +46,7 @@ const PartsDashboard = () => {
   const metrics = useMemo(() => {
     const totalPurchaseAmount = partsMemos.reduce(
       (sum, item) => sum + (Number(item.amount) || 0),
-      0
+      0,
     );
 
     let totalOpeningBalance = 0;
@@ -63,11 +63,11 @@ const PartsDashboard = () => {
 
     const totalIncome = incomes.reduce(
       (sum, item) => sum + (Number(item.amount) || 0),
-      0
+      0,
     );
     const totalCost = costs.reduce(
       (sum, item) => sum + (Number(item.amount) || 0),
-      0
+      0,
     );
 
     return {
@@ -100,7 +100,7 @@ const PartsDashboard = () => {
       .filter((s) => Number(s.currentBalance) > 0)
       .sort(
         (a, b) =>
-          (Number(b.currentBalance) || 0) - (Number(a.currentBalance) || 0)
+          (Number(b.currentBalance) || 0) - (Number(a.currentBalance) || 0),
       )
       .slice(0, 5);
   }, [partsSuppliers]);
@@ -117,11 +117,9 @@ const PartsDashboard = () => {
                 মোট পার্টস ক্রয় (Value)
               </p>
               <h3 className="text-2xl font-extrabold text-indigo-700 mt-1">
-                {isMemosLoading ? (
-                  "..."
-                ) : (
-                  `৳ ${metrics.totalPurchaseAmount.toLocaleString()}`
-                )}
+                {isMemosLoading
+                  ? "..."
+                  : `৳ ${metrics.totalPurchaseAmount.toLocaleString()}`}
               </h3>
             </div>
             <div className="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
@@ -173,7 +171,9 @@ const PartsDashboard = () => {
                 পার্টস সরবরাহকারী
               </p>
               <h3 className="text-2xl font-extrabold text-emerald-600 mt-1">
-                {isSuppliersLoading ? "..." : `${metrics.partsSuppliersCount} জন`}
+                {isSuppliersLoading
+                  ? "..."
+                  : `${metrics.partsSuppliersCount} জন`}
               </h3>
             </div>
             <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
@@ -199,11 +199,9 @@ const PartsDashboard = () => {
                 সাপ্লায়ার দেনা / বকেয়া
               </p>
               <h3 className="text-2xl font-extrabold text-red-600 mt-1">
-                {isSuppliersLoading ? (
-                  "..."
-                ) : (
-                  `৳ ${metrics.totalSupplierDue.toLocaleString()}`
-                )}
+                {isSuppliersLoading
+                  ? "..."
+                  : `৳ ${metrics.totalSupplierDue.toLocaleString()}`}
               </h3>
             </div>
             <div className="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-xl">
@@ -432,7 +430,7 @@ const PartsDashboard = () => {
           <div className="overflow-x-auto flex-1">
             <table className="w-full text-left border-collapse text-xs md:text-sm">
               <thead>
-                <tr className="bg-gray-50/80 border-b border-gray-200 text-gray-600 font-semibold uppercase text-xs">
+                <tr className="bg-gray-50/80 dark:bg-gray-800/80 border-b border-gray-200 text-gray-600 font-semibold uppercase text-xs">
                   <th className="py-2.5 px-3 text-center w-10">ক্রঃ</th>
                   <th className="py-2.5 px-3">তারিখ</th>
                   <th className="py-2.5 px-3">মেমো নং</th>
@@ -499,9 +497,7 @@ const PartsDashboard = () => {
               <h3 className="font-bold text-gray-800 text-sm md:text-base">
                 সরবরাহকারী বকেয়া দেনা
               </h3>
-              <p className="text-xs text-gray-500">
-                শীর্ষ বকেয়া পরিশোধ তালিকা
-              </p>
+              <p className="text-xs text-gray-500">শীর্ষ বকেয়া পরিশোধ তালিকা</p>
             </div>
             <Link
               to="/contact/supplier/parts/view"
@@ -514,7 +510,7 @@ const PartsDashboard = () => {
           <div className="overflow-x-auto flex-1">
             <table className="w-full text-left border-collapse text-xs md:text-sm">
               <thead>
-                <tr className="bg-gray-50/80 border-b border-gray-200 text-gray-600 font-semibold uppercase text-xs">
+                <tr className="bg-gray-50/80 dark:bg-gray-800/80 border-b border-gray-200 text-gray-600 font-semibold uppercase text-xs">
                   <th className="py-2.5 px-3">প্রতিষ্ঠান</th>
                   <th className="py-2.5 px-3 text-right">মোট ক্রয়</th>
                   <th className="py-2.5 px-3 text-right">বকেয়া দেনা</th>
@@ -548,7 +544,8 @@ const PartsDashboard = () => {
                         ৳ {Number(supplier.totalPurchase || 0).toLocaleString()}
                       </td>
                       <td className="py-2.5 px-3 text-right font-bold text-red-600 whitespace-nowrap">
-                        ৳ {Number(supplier.currentBalance || 0).toLocaleString()}
+                        ৳{" "}
+                        {Number(supplier.currentBalance || 0).toLocaleString()}
                       </td>
                       <td className="py-2.5 px-3 text-center whitespace-nowrap">
                         <Link

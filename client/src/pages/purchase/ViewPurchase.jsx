@@ -56,7 +56,7 @@ const ViewPurchase = () => {
   }, [rawList, showroomFilter, statusFilter, searchTerm]);
 
   const hasActiveFilters = Boolean(
-    searchTerm || showroomFilter || statusFilter
+    searchTerm || showroomFilter || statusFilter,
   );
 
   const handleReset = () => {
@@ -157,7 +157,7 @@ const ViewPurchase = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs md:text-sm">
               <thead>
-                <tr className="bg-gray-50/80 border-b border-gray-200 text-gray-600 font-semibold uppercase text-xs tracking-wider">
+                <tr className="bg-gray-50/80 dark:bg-gray-800/80 border-b border-gray-200 text-gray-600 font-semibold uppercase text-xs tracking-wider">
                   <th className="py-3 px-3.5 text-center w-12">ক্রঃ</th>
                   <th className="py-3 px-3.5">রিসিভ তারিখ</th>
                   <th className="py-3 px-3.5">ক্যাটেগরি</th>
@@ -173,7 +173,10 @@ const ViewPurchase = () => {
               <tbody className="divide-y divide-gray-100">
                 {paginatedData.length === 0 ? (
                   <tr>
-                    <td colSpan={10} className="py-12 text-center text-gray-400">
+                    <td
+                      colSpan={10}
+                      className="py-12 text-center text-gray-400"
+                    >
                       <i className="pi pi-inbox text-3xl mb-2 block"></i>
                       কোনো স্টক তথ্য পাওয়া যায়নি
                     </td>
@@ -181,7 +184,7 @@ const ViewPurchase = () => {
                 ) : (
                   paginatedData.map((row, index) => {
                     const categoryObj = proTypeList?.find(
-                      (item) => item?.sku === row?.categories
+                      (item) => item?.sku === row?.categories,
                     );
                     const absoluteIndex =
                       pageSize === "all"

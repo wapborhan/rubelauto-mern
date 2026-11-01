@@ -7,7 +7,8 @@ const AddLead = () => {
   const toast = useRef(null);
   const navigate = useNavigate();
   const [status, setStatus] = useState("Warm");
-  const [setPost, { isLoading, isSuccess, isError, error }] = useSetLeadMutation();
+  const [setPost, { isLoading, isSuccess, isError, error }] =
+    useSetLeadMutation();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -45,7 +46,9 @@ const AddLead = () => {
   useEffect(() => {
     if (isError) {
       const errorMsg =
-        error?.data?.message || error?.error || "তথ্য সংরক্ষণ করতে ব্যর্থ হয়েছে";
+        error?.data?.message ||
+        error?.error ||
+        "তথ্য সংরক্ষণ করতে ব্যর্থ হয়েছে";
       toast.current.show({
         severity: "error",
         summary: "ত্রুটি",
@@ -80,7 +83,7 @@ const AddLead = () => {
       </div>
 
       {/* Form Card */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div className="bg-white dark:bg-gray-900/95 rounded-xl shadow-sm border border-gray-200 dark:border-gray-900/95 overflow-hidden">
         <form onSubmit={handleSubmit} className="p-6 md:p-8 space-y-8">
           {/* Section 1: প্রাথমিক ও যোগাযোগের তথ্য */}
           <div>

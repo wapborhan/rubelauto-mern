@@ -13,8 +13,7 @@ import ExportButtons from "../../components/shared/exportButton/ExportButtons";
 export default function ViewProduct() {
   const toast = useRef(null);
   const { data: product, isLoading, refetch } = useGetproductQuery();
-  const [deleteProduct, { isSuccess, isError }] =
-    useSetDeleteProductMutation();
+  const [deleteProduct, { isSuccess, isError }] = useSetDeleteProductMutation();
 
   const [searchTerm, setSearchTerm] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
@@ -151,13 +150,15 @@ export default function ViewProduct() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs md:text-sm">
               <thead>
-                <tr className="bg-gray-50/80 border-b border-gray-200 text-gray-600 font-semibold uppercase text-xs tracking-wider">
+                <tr className="bg-gray-50/80 dark:bg-gray-800/80 border-b border-gray-200 text-gray-600 font-semibold uppercase text-xs tracking-wider">
                   <th className="py-3 px-3.5 text-center w-12">ক্রঃ</th>
                   <th className="py-3 px-3.5">ছবি</th>
                   <th className="py-3 px-3.5">সাপ্লায়ার / ব্র্যান্ড</th>
                   <th className="py-3 px-3.5">মডেল নাম</th>
                   <th className="py-3 px-3.5 text-right">নগদ মূল্য (Cash)</th>
-                  <th className="py-3 px-3.5 text-right">কিস্তি মূল্য (Credit)</th>
+                  <th className="py-3 px-3.5 text-right">
+                    কিস্তি মূল্য (Credit)
+                  </th>
                   <th className="py-3 px-3.5 text-center w-28">অ্যাকশন</th>
                 </tr>
               </thead>

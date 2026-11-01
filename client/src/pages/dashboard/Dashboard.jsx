@@ -7,12 +7,12 @@ import PartsDashboard from "./parts/PartsDashboard";
 
 const Dashboard = () => {
   const { showRoom, name, designation } = useSelector(
-    (state) => state.userStore
+    (state) => state.userStore,
   );
 
   // If user belongs to Parts showroom, default to parts tab; otherwise showroom
   const [activeTab, setActiveTab] = useState(
-    showRoom === "Parts" ? "parts" : "showroom"
+    showRoom === "Parts" ? "parts" : "showroom",
   );
 
   useEffect(() => {
@@ -44,12 +44,12 @@ const Dashboard = () => {
                 </span>
               )}
             </div>
-            <h1 className="text-xl md:text-2xl font-black tracking-tight text-white flex items-center gap-2">
+            <h1 className="text-xl md:text-2xl tracking-tight !text-white  flex items-center gap-2">
               স্বাগতম, {name || "ব্যবহারকারী"}! 👋
             </h1>
             <p className="text-xs md:text-sm text-slate-300 mt-1 max-w-2xl leading-relaxed">
-              রুবেল অটোমোবাইলস সেন্ট্রাল ইআরপি — মোটরসাইকেল বিক্রি, কিস্তি বকেয়া,
-              পার্টস স্টক ও আর্থিক সারসংক্ষেপ
+              রুবেল অটোমোবাইলস সেন্ট্রাল ইআরপি — মোটরসাইকেল বিক্রি, কিস্তি
+              বকেয়া, পার্টস স্টক ও আর্থিক সারসংক্ষেপ
             </p>
           </div>
 
@@ -71,52 +71,52 @@ const Dashboard = () => {
       </div>
 
       {/* 2. Dashboard View Switcher Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-200 pb-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-200 dark:border-gray-800 pb-3 transition-colors">
         {/* Segmented Switcher Tabs */}
-        <div className="inline-flex p-1 bg-gray-100 rounded-xl border border-gray-200 shadow-2xs">
+        <div className="inline-flex p-1 bg-gray-100 dark:bg-gray-800/80 rounded-xl border border-gray-200 dark:border-gray-700 shadow-2xs">
           <button
             type="button"
             onClick={() => setActiveTab("showroom")}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs md:text-sm font-bold transition-all ${
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs md:text-sm font-bold transition-all cursor-pointer ${
               activeTab === "showroom"
-                ? "bg-white text-blue-700 shadow-xs border border-gray-200"
-                : "text-gray-600 hover:text-gray-900 hover:bg-white/60"
+                ? "bg-white dark:bg-gray-900 text-blue-700 dark:text-blue-400 shadow-xs border border-gray-200 dark:border-gray-700"
+                : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-gray-700/60"
             }`}
           >
             <i className="pi pi-building text-xs"></i>
             <span>মোটরসাইকেল শোরুম ড্যাশবোর্ড</span>
             {activeTab === "showroom" && (
-              <span className="w-2 h-2 rounded-full bg-blue-600"></span>
+              <span className="w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
             )}
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab("parts")}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs md:text-sm font-bold transition-all ${
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs md:text-sm font-bold transition-all cursor-pointer ${
               activeTab === "parts"
-                ? "bg-white text-indigo-700 shadow-xs border border-gray-200"
-                : "text-gray-600 hover:text-gray-900 hover:bg-white/60"
+                ? "bg-white dark:bg-gray-900 text-indigo-700 dark:text-indigo-400 shadow-xs border border-gray-200 dark:border-gray-700"
+                : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-gray-700/60"
             }`}
           >
             <i className="pi pi-cog text-xs"></i>
             <span>যন্ত্রাংশ ও পার্টস ড্যাশবোর্ড</span>
             {activeTab === "parts" && (
-              <span className="w-2 h-2 rounded-full bg-indigo-600"></span>
+              <span className="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
             )}
           </button>
         </div>
 
         {/* View Indicator */}
-        <div className="flex items-center gap-3 text-xs text-gray-500 font-medium">
+        <div className="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400 font-medium">
           <span className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
             লাইভ রিয়েল-টাইম তথ্য
           </span>
-          <span className="text-gray-300">|</span>
-          <span className="text-gray-600">
+          <span className="text-gray-300 dark:text-gray-700">|</span>
+          <span className="text-gray-600 dark:text-gray-300">
             ভিউ:{" "}
-            <strong className="text-gray-800">
+            <strong className="text-gray-800 dark:text-gray-100">
               {activeTab === "showroom"
                 ? "মোটরসাইকেল শোরুম"
                 : "যন্ত্রাংশ ও পার্টস"}

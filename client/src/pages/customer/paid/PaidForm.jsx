@@ -20,7 +20,7 @@ const PaidForm = ({ postData, isSubmitting, cardNo }) => {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+    <div className="bg-white dark:bg-gray-900/95 rounded-xl shadow-sm border border-gray-200 dark:border-gray-900/95 overflow-hidden">
       <form onSubmit={handleSubmit} className="p-6 md:p-8 space-y-6">
         <div className="flex items-center gap-2 pb-3 mb-2 border-b border-gray-100">
           <span className="flex items-center justify-center w-7 h-7 rounded-full bg-emerald-50 text-emerald-600 font-bold text-xs">

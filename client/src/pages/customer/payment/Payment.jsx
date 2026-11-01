@@ -12,17 +12,24 @@ import {
 
 const Payment = () => {
   const toast = useRef(null);
-  const [selectedType, setSelectedType] = useState({ name: "নগদ (Cash)", code: "cash" });
+  const [selectedType, setSelectedType] = useState({
+    name: "নগদ (Cash)",
+    code: "cash",
+  });
   const [date, setDate] = useState(new Date());
   const [coments, setComents] = useState("");
   const navigate = useNavigate();
   const { cardNo } = useParams();
 
-  const { data: singleCustomer, isLoading: isCustomerLoading } = useGetSingleCustomerQuery(cardNo);
+  const { data: singleCustomer, isLoading: isCustomerLoading } =
+    useGetSingleCustomerQuery(cardNo);
   const { name } = useSelector((state) => state.userStore);
-  const { data: allAccounts, isLoading: isAccountLoading } = useGetAccountQuery();
-  const [setInstallment, { isLoading: isSubmitting, isSuccess, isError, error: insError }] =
-    useSetInstallmentMutation();
+  const { data: allAccounts, isLoading: isAccountLoading } =
+    useGetAccountQuery();
+  const [
+    setInstallment,
+    { isLoading: isSubmitting, isSuccess, isError, error: insError },
+  ] = useSetInstallmentMutation();
 
   const customer = singleCustomer?.data;
 
@@ -45,7 +52,10 @@ const Payment = () => {
       toast.current.show({
         severity: "error",
         summary: "ত্রুটি",
-        detail: insError?.data?.message || insError?.error || "কিস্তি জমা করতে সমস্যা হয়েছে",
+        detail:
+          insError?.data?.message ||
+          insError?.error ||
+          "কিস্তি জমা করতে সমস্যা হয়েছে",
         life: 3000,
       });
     }
@@ -119,26 +129,44 @@ const Payment = () => {
       <div className="bg-gradient-to-r from-blue-50 via-indigo-50 to-white rounded-xl border border-blue-100 p-5 mb-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div>
-            <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">কার্ড নম্বর</span>
-            <p className="text-base font-bold text-blue-700 mt-0.5">{customer?.cardno || cardNo}</p>
+            <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">
+              কার্ড নম্বর
+            </span>
+            <p className="text-base font-bold text-blue-700 mt-0.5">
+              {customer?.cardno || cardNo}
+            </p>
           </div>
           <div>
-            <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">গ্রাহকের নাম</span>
-            <p className="text-base font-semibold text-gray-900 mt-0.5">{customer?.customerInfo?.name || "N/A"}</p>
+            <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">
+              গ্রাহকের নাম
+            </span>
+            <p className="text-base font-semibold text-gray-900 mt-0.5">
+              {customer?.customerInfo?.name || "N/A"}
+            </p>
           </div>
           <div>
-            <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">গাড়ির মডেল</span>
-            <p className="text-base font-semibold text-gray-900 mt-0.5">{customer?.productInfo?.models || customer?.productInfo?.type || "N/A"}</p>
+            <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">
+              গাড়ির মডেল
+            </span>
+            <p className="text-base font-semibold text-gray-900 mt-0.5">
+              {customer?.productInfo?.models ||
+                customer?.productInfo?.type ||
+                "N/A"}
+            </p>
           </div>
           <div>
-            <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">চেসিস নম্বর</span>
-            <p className="text-base font-mono font-medium text-gray-700 mt-0.5">{customer?.productInfo?.chassis || "N/A"}</p>
+            <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">
+              চেসিস নম্বর
+            </span>
+            <p className="text-base font-mono font-medium text-gray-700 mt-0.5">
+              {customer?.productInfo?.chassis || "N/A"}
+            </p>
           </div>
         </div>
       </div>
 
       {/* Form Card */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div className="bg-white dark:bg-gray-900/95 rounded-xl shadow-sm border border-gray-200 dark:border-gray-900/95 overflow-hidden">
         <form onSubmit={handleSubmit} className="p-6 md:p-8 space-y-6">
           <div className="flex items-center gap-2 pb-3 mb-2 border-b border-gray-100">
             <span className="flex items-center justify-center w-7 h-7 rounded-full bg-blue-50 text-blue-600 font-bold text-xs">
@@ -182,8 +210,12 @@ const Payment = () => {
               <select
                 value={selectedType?.code || "cash"}
                 onChange={(e) => {
-                  const found = paymentTypeList.find((item) => item.code === e.target.value);
-                  setSelectedType(found || { code: e.target.value, name: e.target.value });
+                  const found = paymentTypeList.find(
+                    (item) => item.code === e.target.value,
+                  );
+                  setSelectedType(
+                    found || { code: e.target.value, name: e.target.value },
+                  );
                 }}
                 className="w-full px-3.5 py-2 text-sm bg-gray-50/50 border border-gray-300 rounded-lg focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none"
                 required

@@ -221,7 +221,7 @@ const ViewStaff = () => {
                 setShowroomFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="px-3.5 py-2 text-sm bg-gray-50/50 border border-gray-300 rounded-lg focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none"
+              className="px-3.5 py-2 text-sm bg-gray-50/50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 rounded-lg focus:bg-white dark:focus:bg-gray-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-900/40 transition-all outline-none"
             >
               <option value="">সকল শোরুম</option>
               {uniqueShowrooms.map((sr) => (
@@ -237,7 +237,7 @@ const ViewStaff = () => {
                 setRoleFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="px-3.5 py-2 text-sm bg-gray-50/50 border border-gray-300 rounded-lg focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none"
+              className="px-3.5 py-2 text-sm bg-gray-50/50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 rounded-lg focus:bg-white dark:focus:bg-gray-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-900/40 transition-all outline-none"
             >
               <option value="">সকল স্ট্যাটাস</option>
               <option value="pending">অননুমোদিত (Pending)</option>
@@ -270,16 +270,16 @@ const ViewStaff = () => {
       />
 
       {/* Table Container */}
-      <div className="bg-white border-x border-b border-gray-200 rounded-b-xl shadow-sm overflow-hidden">
+      <div className="bg-white dark:bg-gray-900 border-x border-b border-gray-200 dark:border-gray-800 rounded-b-xl shadow-sm overflow-hidden transition-colors">
         {isLoading ? (
-          <div className="p-8 text-center text-gray-500 text-sm">
+          <div className="p-8 text-center text-gray-500 dark:text-gray-400 text-sm">
             <i className="pi pi-spin pi-spinner mr-2"></i>
             স্টাফ তথ্য লোড হচ্ছে...
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm text-gray-600">
-              <thead className="bg-gray-50/75 text-xs text-gray-700 uppercase tracking-wider border-b border-gray-200">
+            <table className="w-full text-left text-sm text-gray-600 dark:text-gray-300">
+              <thead className="bg-gray-50/75 dark:bg-gray-800/80 text-xs text-gray-700 dark:text-gray-300 uppercase tracking-wider border-b border-gray-200 dark:border-gray-800">
                 <tr>
                   <th scope="col" className="py-3 px-3.5 text-center w-12 font-bold">
                     #
@@ -310,12 +310,12 @@ const ViewStaff = () => {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200 text-xs">
+              <tbody className="divide-y divide-gray-200 dark:divide-gray-800 text-xs">
                 {paginatedData.length === 0 ? (
                   <tr>
                     <td
                       colSpan="9"
-                      className="py-8 text-center text-gray-400 font-medium"
+                      className="py-8 text-center text-gray-400 dark:text-gray-500 font-medium"
                     >
                       কোনো কর্মকর্তার তথ্য পাওয়া যায়নি
                     </td>
@@ -340,60 +340,60 @@ const ViewStaff = () => {
                         key={row._id || row.email || index}
                         className={`transition-colors ${
                           isUserRole
-                            ? "bg-amber-50/30 hover:bg-amber-50/60"
-                            : "hover:bg-blue-50/40 odd:bg-white even:bg-gray-50/30"
+                            ? "bg-amber-50/40 dark:bg-amber-950/20 hover:bg-amber-50/70 dark:hover:bg-amber-950/30"
+                            : "hover:bg-blue-50/40 dark:hover:bg-gray-800/50 odd:bg-white dark:odd:bg-gray-900 even:bg-gray-50/40 dark:even:bg-gray-850/50"
                         }`}
                       >
-                        <td className="py-3 px-3.5 text-center text-gray-500 font-mono text-xs">
+                        <td className="py-3 px-3.5 text-center text-gray-500 dark:text-gray-400 font-mono text-xs">
                           {absoluteIndex}
                         </td>
-                        <td className="py-3 px-3.5 text-gray-700 font-medium text-xs whitespace-nowrap">
+                        <td className="py-3 px-3.5 text-gray-700 dark:text-gray-300 font-medium text-xs whitespace-nowrap">
                           {row.joinDate
                             ? moment(row.joinDate).format("DD-MMM-YYYY")
                             : "—"}
                         </td>
-                        <td className="py-3 px-3.5 font-bold text-gray-900 whitespace-nowrap">
+                        <td className="py-3 px-3.5 font-bold text-gray-900 dark:text-gray-100 whitespace-nowrap">
                           <div className="flex items-center gap-2">
                             {row.photo ? (
                               <img
                                 src={row.photo}
                                 alt={row.name || "avatar"}
-                                className="w-6 h-6 rounded-full object-cover border border-gray-200"
+                                className="w-6 h-6 rounded-full object-cover border border-gray-200 dark:border-gray-700"
                               />
                             ) : (
-                              <div className="w-6 h-6 rounded-full bg-blue-100 text-blue-700 font-bold text-[10px] flex items-center justify-center">
+                              <div className="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 font-bold text-[10px] flex items-center justify-center">
                                 {(row.name || "U")[0].toUpperCase()}
                               </div>
                             )}
                             <span>{row.name}</span>
                           </div>
                         </td>
-                        <td className="py-3 px-3.5 font-mono text-gray-700 whitespace-nowrap">
+                        <td className="py-3 px-3.5 font-mono text-gray-700 dark:text-gray-300 whitespace-nowrap">
                           {row.mobile || "—"}
                         </td>
-                        <td className="py-3 px-3.5 text-gray-600 text-xs whitespace-nowrap">
+                        <td className="py-3 px-3.5 text-gray-600 dark:text-gray-400 text-xs whitespace-nowrap">
                           {row.email || "—"}
                         </td>
                         <td className="py-3 px-3.5 whitespace-nowrap">
-                          <span className="bg-gray-100 text-gray-700 px-2.5 py-0.5 rounded text-xs font-semibold">
+                          <span className="bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-2.5 py-0.5 rounded text-xs font-semibold">
                             {row.showRoom || "—"}
                           </span>
                         </td>
-                        <td className="py-3 px-3.5 text-gray-800 font-medium whitespace-nowrap">
+                        <td className="py-3 px-3.5 text-gray-800 dark:text-gray-200 font-medium whitespace-nowrap">
                           {row.designation || "—"}
                         </td>
                         <td className="py-3 px-3.5 text-center whitespace-nowrap">
                           {isUserRole ? (
-                            <span className="inline-flex items-center gap-1 bg-amber-100 text-amber-800 border border-amber-300 px-2.5 py-0.5 rounded-full text-xs font-bold">
+                            <span className="inline-flex items-center gap-1 bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 px-2.5 py-0.5 rounded-full text-xs font-bold">
                               <span className="w-1.5 h-1.5 rounded-full bg-amber-600 animate-pulse"></span>
                               অননুমোদিত
                             </span>
                           ) : isAdminRole ? (
-                            <span className="bg-purple-50 text-purple-700 border border-purple-200 px-2.5 py-0.5 rounded-full text-xs font-semibold">
+                            <span className="bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 px-2.5 py-0.5 rounded-full text-xs font-semibold">
                               অ্যাডমিন
                             </span>
                           ) : (
-                            <span className="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full text-xs font-semibold">
+                            <span className="bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 px-2.5 py-0.5 rounded-full text-xs font-semibold">
                               স্টাফ (সক্রিয়)
                             </span>
                           )}
@@ -403,7 +403,7 @@ const ViewStaff = () => {
                             {/* Profile View */}
                             <NavLink
                               to={`/profile/details?email=${row?.email}`}
-                              className="p-1.5 text-blue-600 hover:text-white hover:bg-blue-600 rounded-lg border border-blue-200 transition-colors"
+                              className="p-1.5 text-blue-600 dark:text-blue-400 hover:text-white dark:hover:text-white hover:bg-blue-600 dark:hover:bg-blue-600 rounded-lg border border-blue-200 dark:border-blue-800 transition-colors"
                               title="প্রোফাইল দেখুন"
                             >
                               <i className="pi pi-eye text-xs"></i>
@@ -444,8 +444,8 @@ const ViewStaff = () => {
                                 disabled={isUpdatingUser || isSelf}
                                 className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border transition-all ${
                                   isSelf
-                                    ? "text-gray-400 bg-gray-100 border-gray-200 cursor-not-allowed opacity-60"
-                                    : "text-rose-700 bg-rose-50 border-rose-200 hover:bg-rose-600 hover:text-white active:scale-[0.98] cursor-pointer"
+                                    ? "text-gray-400 bg-gray-100 dark:bg-gray-800 border-gray-200 dark:border-gray-700 cursor-not-allowed opacity-60"
+                                    : "text-rose-700 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-900/60 hover:bg-rose-600 hover:text-white dark:hover:bg-rose-600 active:scale-[0.98] cursor-pointer"
                                 }`}
                                 title={
                                   isSelf
@@ -475,7 +475,7 @@ const ViewStaff = () => {
                             {currentUserType === "admin" && (
                               <NavLink
                                 to={`/staff/edit/${row?.email}`}
-                                className="p-1.5 text-gray-500 hover:text-gray-900 hover:bg-gray-100 rounded-lg border border-gray-200 transition-colors"
+                                className="p-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 transition-colors"
                                 title="সম্পাদনা করুন"
                               >
                                 <i className="pi pi-pencil text-xs"></i>
@@ -502,10 +502,10 @@ const ViewStaff = () => {
         />
       </div>
 
-      {/* QUICK APPROVE MODAL (Opens right on this page without navigating) */}
+      {/* QUICK APPROVE MODAL */}
       {approveModalUser && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+          <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-800 w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             {/* Modal Header */}
             <div className="bg-gradient-to-r from-emerald-600 to-teal-700 p-5 text-white flex items-center justify-between">
               <div className="flex items-center gap-2.5">
@@ -547,26 +547,26 @@ const ViewStaff = () => {
             {/* Modal Body */}
             <div className="p-6 space-y-4">
               {/* User preview */}
-              <div className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 border border-gray-200">
+              <div className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
                 {approveModalUser.photo ? (
                   <img
                     src={approveModalUser.photo}
                     alt={approveModalUser.name}
-                    className="w-12 h-12 rounded-full object-cover border border-white shadow-xs"
+                    className="w-12 h-12 rounded-full object-cover border border-white dark:border-gray-700 shadow-xs"
                   />
                 ) : (
-                  <div className="w-12 h-12 rounded-full bg-blue-100 text-blue-700 font-bold text-base flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-full bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 font-bold text-base flex items-center justify-center">
                     {(approveModalUser.name || "U")[0].toUpperCase()}
                   </div>
                 )}
                 <div className="flex-1 min-w-0">
-                  <h4 className="font-bold text-gray-900 text-sm truncate">
+                  <h4 className="font-bold text-gray-900 dark:text-gray-100 text-sm truncate">
                     {approveModalUser.name || "User"}
                   </h4>
-                  <p className="text-xs text-gray-500 truncate">
+                  <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
                     {approveModalUser.email}
                   </p>
-                  <span className="inline-block mt-0.5 text-[10px] font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">
+                  <span className="inline-block mt-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 px-2 py-0.5 rounded-full">
                     অননুমোদিত (Pending)
                   </span>
                 </div>
@@ -574,13 +574,13 @@ const ViewStaff = () => {
 
               {/* Role Selection */}
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1">
+                <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
                   রোল নির্ধারণ করুন (Role)
                 </label>
                 <select
                   value={modalRole}
                   onChange={(e) => setModalRole(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-gray-300 rounded-lg focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 outline-none"
+                  className="w-full px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 rounded-lg focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 dark:focus:ring-emerald-950 outline-none"
                 >
                   <option value="staff">স্টাফ (Staff — শোরুম ও অপারেশনাল অ্যাক্সেস)</option>
                   <option value="admin">সিস্টেম অ্যাডমিন (Admin — পূর্ণ পারমিশন)</option>
@@ -589,13 +589,13 @@ const ViewStaff = () => {
 
               {/* Showroom Selection */}
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1">
+                <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
                   নিযুক্ত শোরুম শাখা (Showroom)
                 </label>
                 <select
                   value={modalShowroom}
                   onChange={(e) => setModalShowroom(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-gray-300 rounded-lg focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 outline-none"
+                  className="w-full px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 rounded-lg focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 dark:focus:ring-emerald-950 outline-none"
                 >
                   <option value="">শোরুম নির্বাচন করুন (ঐচ্ছিক)</option>
                   {(showRooms || []).map((sr) => (
@@ -608,13 +608,13 @@ const ViewStaff = () => {
 
               {/* Designation Selection */}
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1">
+                <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
                   পদবী (Designation)
                 </label>
                 <select
                   value={modalDesignation}
                   onChange={(e) => setModalDesignation(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-gray-300 rounded-lg focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 outline-none"
+                  className="w-full px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 rounded-lg focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 dark:focus:ring-emerald-950 outline-none"
                 >
                   <option value="">পদবী নির্বাচন করুন (ঐচ্ছিক)</option>
                   {(designationList || []).map((des) => (
@@ -648,7 +648,7 @@ const ViewStaff = () => {
                       setApproveModalUser(null);
                     }}
                     disabled={isUpdatingUser}
-                    className="flex-1 py-2 px-3 text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-colors cursor-pointer"
+                    className="flex-1 py-2 px-3 text-xs font-semibold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800 rounded-lg transition-colors cursor-pointer"
                   >
                     ডিফল্ট স্টাফ হিসেবে ১-ক্লিক অনুমোদন
                   </button>
@@ -656,7 +656,7 @@ const ViewStaff = () => {
                   <button
                     type="button"
                     onClick={() => setApproveModalUser(null)}
-                    className="py-2 px-4 text-xs font-semibold text-gray-600 hover:text-gray-800 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors cursor-pointer"
+                    className="py-2 px-4 text-xs font-semibold text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg transition-colors cursor-pointer"
                   >
                     বাতিল
                   </button>
@@ -669,8 +669,8 @@ const ViewStaff = () => {
 
       {/* QUICK UNAPPROVE CONFIRMATION MODAL */}
       {unapproveModalUser && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+          <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-800 w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             {/* Modal Header */}
             <div className="bg-gradient-to-r from-rose-600 to-red-700 p-5 text-white flex items-center justify-between">
               <div className="flex items-center gap-2.5">
@@ -711,32 +711,32 @@ const ViewStaff = () => {
 
             {/* Modal Body */}
             <div className="p-6 space-y-4">
-              <div className="flex items-center gap-3 p-3 rounded-xl bg-rose-50/60 border border-rose-200">
+              <div className="flex items-center gap-3 p-3 rounded-xl bg-rose-50/60 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/60">
                 {unapproveModalUser.photo ? (
                   <img
                     src={unapproveModalUser.photo}
                     alt={unapproveModalUser.name}
-                    className="w-12 h-12 rounded-full object-cover border border-white shadow-xs"
+                    className="w-12 h-12 rounded-full object-cover border border-white dark:border-gray-700 shadow-xs"
                   />
                 ) : (
-                  <div className="w-12 h-12 rounded-full bg-rose-100 text-rose-700 font-bold text-base flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-full bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-bold text-base flex items-center justify-center">
                     {(unapproveModalUser.name || "U")[0].toUpperCase()}
                   </div>
                 )}
                 <div className="flex-1 min-w-0">
-                  <h4 className="font-bold text-gray-900 text-sm truncate">
+                  <h4 className="font-bold text-gray-900 dark:text-gray-100 text-sm truncate">
                     {unapproveModalUser.name || "User"}
                   </h4>
-                  <p className="text-xs text-gray-500 truncate">
+                  <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
                     {unapproveModalUser.email}
                   </p>
-                  <span className="inline-block mt-0.5 text-[10px] font-semibold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full">
+                  <span className="inline-block mt-0.5 text-[10px] font-semibold text-rose-700 dark:text-rose-300 bg-rose-100 dark:bg-rose-950/60 px-2 py-0.5 rounded-full">
                     বর্তমান রোল: {unapproveModalUser.userType === "admin" ? "অ্যাডমিন" : "স্টাফ"}
                   </span>
                 </div>
               </div>
 
-              <p className="text-xs text-gray-600 leading-relaxed">
+              <p className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
                 আপনি কি নিশ্চিত যে আপনি এই ব্যবহারকারীর অনুমোদন বাতিল করতে চান? অনুমোদন বাতিল করলে তিনি আর ড্যাশবোর্ডে প্রবেশ করতে পারবেন না এবং সরাসরি এক্টিভেশন পেন্ডিং (Permission) পেজে রিডাইরেক্ট হবেন।
               </p>
 
@@ -745,7 +745,7 @@ const ViewStaff = () => {
                   type="button"
                   onClick={() => setUnapproveModalUser(null)}
                   disabled={isUpdatingUser}
-                  className="px-4 py-2 text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl transition-colors cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-xl transition-colors cursor-pointer"
                 >
                   না, রাখুন
                 </button>

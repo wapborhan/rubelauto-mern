@@ -4,10 +4,12 @@ import { menuData } from "./menuData";
 import { Menu, MenuItem, Sidebar, SubMenu } from "react-pro-sidebar";
 import Logo from "../assets/images/logo/logo-squire.png";
 import { useSelector } from "react-redux";
+import { useTheme } from "../provider/ThemeProvider";
 
 const MySidebar = ({ collapsed, setBroken, setToggled, toggled, broken }) => {
   const [openSubMenu, setOpenSubMenu] = useState(null);
   const { showRoom, userType } = useSelector((state) => state.userStore);
+  const { isDark } = useTheme();
   const location = useLocation();
 
   // Filter menu items by permissions / showroom
@@ -45,7 +47,7 @@ const MySidebar = ({ collapsed, setBroken, setToggled, toggled, broken }) => {
       margin: "2px 0",
     },
     icon: ({ active }) => ({
-      color: active ? "#2563eb" : "#64748b",
+      color: active ? "#3b82f6" : isDark ? "#94a3b8" : "#64748b",
       fontSize: "16px",
       minWidth: "24px",
       display: "flex",
@@ -53,12 +55,12 @@ const MySidebar = ({ collapsed, setBroken, setToggled, toggled, broken }) => {
       justifyContent: "center",
     }),
     SubMenuExpandIcon: {
-      color: "#94a3b8",
+      color: isDark ? "#64748b" : "#94a3b8",
       fontSize: "12px",
     },
     subMenuContent: {
-      backgroundColor: "#f8fafc",
-      borderLeft: "2px solid #e2e8f0",
+      backgroundColor: isDark ? "#0f172a" : "#f8fafc",
+      borderLeft: isDark ? "2px solid #334155" : "2px solid #e2e8f0",
       marginLeft: "18px",
       paddingLeft: "4px",
       marginTop: "2px",
@@ -66,9 +68,19 @@ const MySidebar = ({ collapsed, setBroken, setToggled, toggled, broken }) => {
       borderRadius: "0 6px 6px 0",
     },
     button: ({ active, level }) => ({
-      color: active ? "#1d4ed8" : "#334155",
+      color: active
+        ? isDark
+          ? "#60a5fa"
+          : "#1d4ed8"
+        : isDark
+        ? "#cbd5e1"
+        : "#334155",
       backgroundColor: active
-        ? level === 0
+        ? isDark
+          ? level === 0
+            ? "#1e293b"
+            : "#334155"
+          : level === 0
           ? "#eff6ff"
           : "#dbeafe"
         : "transparent",
@@ -79,13 +91,15 @@ const MySidebar = ({ collapsed, setBroken, setToggled, toggled, broken }) => {
       fontWeight: active ? 600 : 500,
       "&:hover": {
         backgroundColor: active
-          ? level === 0
-            ? "#dbeafe"
-            : "#bfdbfe"
+          ? isDark
+            ? "#334155"
+            : "#dbeafe"
+          : isDark
+          ? "#1e293b"
           : "#f1f5f9",
-        color: "#0f172a",
+        color: isDark ? "#f8fafc" : "#0f172a",
         "& .ps-menu-icon": {
-          color: "#2563eb",
+          color: "#3b82f6",
         },
       },
     }),
@@ -106,20 +120,30 @@ const MySidebar = ({ collapsed, setBroken, setToggled, toggled, broken }) => {
         position: "sticky",
         top: 0,
         zIndex: 40,
-        backgroundColor: "#ffffff",
-        borderRight: "1px solid #e2e8f0",
+        backgroundColor: isDark ? "#0b0f19" : "#ffffff",
+        borderRight: isDark ? "1px solid #1e293b" : "1px solid #e2e8f0",
         "& .ps-sidebar-container": {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          backgroundColor: "#ffffff",
+          backgroundColor: isDark ? "#0b0f19" : "#ffffff",
           overflow: "hidden",
         },
       }}
     >
-      <div className="flex flex-col h-full overflow-hidden bg-white">
+      <div
+        className={`flex flex-col h-full overflow-hidden transition-colors ${
+          isDark ? "bg-[#0b0f19] text-gray-200" : "bg-white text-gray-800"
+        }`}
+      >
         {/* Top Header / Logo */}
-        <div className="h-16 px-4 flex items-center justify-center border-b border-gray-100 shrink-0 bg-white shadow-2xs">
+        <div
+          className={`h-16 px-4 flex items-center justify-center border-b shrink-0 shadow-2xs transition-colors ${
+            isDark
+              ? "bg-[#0b0f19] border-gray-800/80"
+              : "bg-white border-gray-100"
+          }`}
+        >
           <NavLink to="/dashboard" className="flex items-center gap-2">
             <img
               src={Logo}
@@ -127,14 +151,18 @@ const MySidebar = ({ collapsed, setBroken, setToggled, toggled, broken }) => {
               className="h-10 w-auto object-contain transition-transform hover:scale-105"
             />
             {!collapsed && (
-              <span className="font-extrabold text-gray-800 text-base tracking-tight">
+              <span
+                className={`font-extrabold text-base tracking-tight ${
+                  isDark ? "text-gray-100" : "text-gray-800"
+                }`}
+              >
                 Rubel Auto
               </span>
             )}
           </NavLink>
         </div>
 
-        {/* Scrollable Navigation Area (Scrolls vertically when long) */}
+        {/* Scrollable Navigation Area */}
         <div className="flex-1 overflow-y-auto sidebar-scroll py-3 px-2">
           <Menu menuItemStyles={menuItemStyles}>
             {filteredMenu.map((item, index) => {
@@ -186,17 +214,27 @@ const MySidebar = ({ collapsed, setBroken, setToggled, toggled, broken }) => {
         </div>
 
         {/* Bottom Showroom & Role Status */}
-        <div className="p-3 border-t border-gray-100 shrink-0 bg-gray-50/70">
+        <div
+          className={`p-3 border-t shrink-0 transition-colors ${
+            isDark
+              ? "border-gray-800 bg-[#0f172a]/70"
+              : "border-gray-100 bg-gray-50/70"
+          }`}
+        >
           <div className="flex items-center gap-2.5 px-2 py-1">
             <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
               <i className="pi pi-building text-xs"></i>
             </div>
             {!collapsed && (
               <div className="overflow-hidden min-w-0">
-                <p className="text-xs font-semibold text-gray-800 truncate">
+                <p
+                  className={`text-xs font-semibold truncate ${
+                    isDark ? "text-gray-200" : "text-gray-800"
+                  }`}
+                >
                   {showRoom || "প্রধান কার্যালয়"}
                 </p>
-                <p className="text-[10px] text-gray-500 capitalize truncate">
+                <p className="text-[10px] text-gray-400 capitalize truncate">
                   {userType ? `স্ট্যাটাস: ${userType}` : "স্টাফ"}
                 </p>
               </div>

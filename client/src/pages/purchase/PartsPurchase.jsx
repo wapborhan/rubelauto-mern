@@ -8,7 +8,8 @@ import DatePick from "../../components/shared/DatePick";
 const PartsPurchase = () => {
   const toast = useRef(null);
   const navigate = useNavigate();
-  const { data: allSupplier, isLoading: isSupplierLoading } = useGetSupplierQuery();
+  const { data: allSupplier, isLoading: isSupplierLoading } =
+    useGetSupplierQuery();
   const [setPartsPurchase, { isLoading, isSuccess, isError, error }] =
     useSetpartsPurchaseMutation();
 
@@ -17,7 +18,8 @@ const PartsPurchase = () => {
   const [supplier, setSupplier] = useState(null);
 
   const partsSuppliers = (allSupplier?.data || []).filter(
-    (item) => item?.prodType === "Parts" || item?.prodType === "All" || !item?.prodType
+    (item) =>
+      item?.prodType === "Parts" || item?.prodType === "All" || !item?.prodType,
   );
 
   const handleSubmit = (e) => {
@@ -76,7 +78,9 @@ const PartsPurchase = () => {
   useEffect(() => {
     if (isError) {
       const errorMsg =
-        error?.data?.message || error?.error || "পার্টস ক্রয় সংরক্ষণ করতে সমস্যা হয়েছে";
+        error?.data?.message ||
+        error?.error ||
+        "পার্টস ক্রয় সংরক্ষণ করতে সমস্যা হয়েছে";
       toast.current.show({
         severity: "error",
         summary: "ত্রুটি",
@@ -111,7 +115,7 @@ const PartsPurchase = () => {
       </div>
 
       {/* Form Card */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div className="bg-white dark:bg-gray-900/95 rounded-xl shadow-sm border border-gray-200 dark:border-gray-900/95 overflow-hidden">
         <form onSubmit={handleSubmit} className="p-6 md:p-8 space-y-8">
           {/* Section 1: মেমো ও সরবরাহকারী বিবরণী */}
           <div>
@@ -127,13 +131,14 @@ const PartsPurchase = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               <div>
                 <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                  সরবরাহকারী নির্বাচন করুন <span className="text-red-500">*</span>
+                  সরবরাহকারী নির্বাচন করুন{" "}
+                  <span className="text-red-500">*</span>
                 </label>
                 <select
                   value={supplier?._id || ""}
                   onChange={(e) => {
                     const found = partsSuppliers.find(
-                      (item) => item._id === e.target.value
+                      (item) => item._id === e.target.value,
                     );
                     setSupplier(found || null);
                   }}

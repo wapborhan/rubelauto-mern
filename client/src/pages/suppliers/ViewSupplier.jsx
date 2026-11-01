@@ -177,7 +177,7 @@ export default function ViewSupplier() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs md:text-sm">
               <thead>
-                <tr className="bg-gray-50/80 border-b border-gray-200 text-gray-600 font-semibold uppercase text-xs tracking-wider">
+                <tr className="bg-gray-50/80 dark:bg-gray-800/80 border-b border-gray-200 text-gray-600 font-semibold uppercase text-xs tracking-wider">
                   <th className="py-3 px-3.5 text-center w-12">ক্রঃ</th>
                   {!isParts && <th className="py-3 px-3.5">পণ্য ধরন</th>}
                   <th className="py-3 px-3.5">সরবরাহকারী</th>
@@ -220,7 +220,7 @@ export default function ViewSupplier() {
                           <td className="py-3 px-3.5 whitespace-nowrap">
                             <span
                               className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getProductTypeBadge(
-                                row.prodType
+                                row.prodType,
                               )}`}
                             >
                               {row.prodType || "—"}

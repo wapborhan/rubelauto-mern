@@ -22,7 +22,7 @@ const SeizedForm = ({ postData, isSubmitting, cardNo }) => {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+    <div className="bg-white dark:bg-gray-900/95 rounded-xl shadow-sm border border-gray-200 dark:border-gray-900/95 overflow-hidden">
       <form onSubmit={handleSubmit} className="p-6 md:p-8 space-y-6">
         <div className="flex items-center gap-2 pb-3 mb-2 border-b border-gray-100">
           <span className="flex items-center justify-center w-7 h-7 rounded-full bg-amber-50 text-amber-600 font-bold text-xs">
@@ -75,7 +75,8 @@ const SeizedForm = ({ postData, isSubmitting, cardNo }) => {
 
           <div className="md:col-span-2 lg:col-span-3">
             <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-              মন্তব্য / জব্দের কারণ ও বিবরণ <span className="text-red-500">*</span>
+              মন্তব্য / জব্দের কারণ ও বিবরণ{" "}
+              <span className="text-red-500">*</span>
             </label>
             <textarea
               rows={3}

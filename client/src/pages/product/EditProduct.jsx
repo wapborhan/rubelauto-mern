@@ -47,7 +47,9 @@ const EditProduct = () => {
       setCreditPrice(singleProduct.data.creditPrice || "");
       if (proTypeList && singleProduct.data.typeCode) {
         setProdType(
-          proTypeList.find((type) => type.sku === singleProduct.data.typeCode) || null
+          proTypeList.find(
+            (type) => type.sku === singleProduct.data.typeCode,
+          ) || null,
         );
       }
     }
@@ -126,7 +128,7 @@ const EditProduct = () => {
       </div>
 
       {/* Form Card */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div className="bg-white dark:bg-gray-900/95 rounded-xl shadow-sm border border-gray-200 dark:border-gray-900/95 overflow-hidden">
         <form onSubmit={handleSubmit} className="p-6 md:p-8 space-y-8">
           {/* Section 1: ব্র্যান্ড ও ধরন */}
           <div>
@@ -157,13 +159,14 @@ const EditProduct = () => {
               {/* পণ্যের ধরন */}
               <div>
                 <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-2">
-                  পণ্যের ধরন (Product Type) <span className="text-red-500">*</span>
+                  পণ্যের ধরন (Product Type){" "}
+                  <span className="text-red-500">*</span>
                 </label>
                 <select
                   value={prodType?.sku || ""}
                   onChange={(e) => {
                     const found = proTypeList?.find(
-                      (item) => item.sku === e.target.value
+                      (item) => item.sku === e.target.value,
                     );
                     setProdType(found || null);
                   }}
@@ -226,7 +229,8 @@ const EditProduct = () => {
               {/* নগদ মূল্য */}
               <div>
                 <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-2">
-                  নগদ মূল্য (Cash Price ৳) <span className="text-red-500">*</span>
+                  নগদ মূল্য (Cash Price ৳){" "}
+                  <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="number"
@@ -241,7 +245,8 @@ const EditProduct = () => {
               {/* কিস্তি মূল্য */}
               <div>
                 <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-2">
-                  কিস্তি মূল্য (Credit Price ৳) <span className="text-red-500">*</span>
+                  কিস্তি মূল্য (Credit Price ৳){" "}
+                  <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="number"

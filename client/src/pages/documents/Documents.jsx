@@ -142,7 +142,7 @@ const Documents = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs md:text-sm">
               <thead>
-                <tr className="bg-gray-50/80 border-b border-gray-200 text-gray-600 font-semibold uppercase text-xs tracking-wider">
+                <tr className="bg-gray-50/80 dark:bg-gray-800/80 border-b border-gray-200 text-gray-600 font-semibold uppercase text-xs tracking-wider">
                   <th className="py-3 px-3.5 text-center w-12">ক্রঃ</th>
                   <th className="py-3 px-3.5">বিক্রি তারিখ</th>
                   <th className="py-3 px-3.5">কার্ড নং</th>
@@ -150,7 +150,9 @@ const Documents = () => {
                   <th className="py-3 px-3.5">মডেল</th>
                   <th className="py-3 px-3.5">ইঞ্জিন নং</th>
                   <th className="py-3 px-3.5">শোরুম</th>
-                  <th className="py-3 px-3.5 text-center">ডকুমেন্ট স্ট্যাটাস</th>
+                  <th className="py-3 px-3.5 text-center">
+                    ডকুমেন্ট স্ট্যাটাস
+                  </th>
                   <th className="py-3 px-3.5">স্ট্যাটাস তারিখ</th>
                   <th className="py-3 px-3.5 text-center w-28">অ্যাকশন</th>
                 </tr>
@@ -158,7 +160,10 @@ const Documents = () => {
               <tbody className="divide-y divide-gray-100">
                 {paginatedData.length === 0 ? (
                   <tr>
-                    <td colSpan={10} className="py-12 text-center text-gray-400">
+                    <td
+                      colSpan={10}
+                      className="py-12 text-center text-gray-400"
+                    >
                       <i className="pi pi-inbox text-3xl mb-2 block"></i>
                       কোনো ডকুমেন্টস তথ্য পাওয়া যায়নি
                     </td>
@@ -204,7 +209,7 @@ const Documents = () => {
                         <td className="py-3 px-3.5 text-center whitespace-nowrap">
                           <span
                             className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize border ${getDocStatusBadge(
-                              docStatus
+                              docStatus,
                             )}`}
                           >
                             {docStatus}

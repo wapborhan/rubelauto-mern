@@ -38,7 +38,7 @@ const ShowroomDashboard = () => {
   // Live calculation of summary dues (Contract Due & Installment Dawa)
   const duesSummary = useMemo(
     () => calculateSummaryTotals(runningCustomers),
-    [runningCustomers]
+    [runningCustomers],
   );
 
   // Filter stocks by showroom if not Head Office
@@ -52,16 +52,16 @@ const ShowroomDashboard = () => {
   // Total Income & Expense calculations
   const totalIncome = useMemo(
     () => incomes.reduce((sum, item) => sum + (Number(item.amount) || 0), 0),
-    [incomes]
+    [incomes],
   );
   const totalCost = useMemo(
     () => costs.reduce((sum, item) => sum + (Number(item.amount) || 0), 0),
-    [costs]
+    [costs],
   );
 
   // Stock status counts
   const stockNewCount = filteredStocks.filter(
-    (s) => s.stockStatus === "New"
+    (s) => s.stockStatus === "New",
   ).length;
 
   return (
@@ -137,7 +137,8 @@ const ShowroomDashboard = () => {
           </div>
           <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
             <span className="text-gray-500">
-              জমা পড়েছে: ৳ {duesSummary.totalInstallmentPaidSum.toLocaleString()}
+              জমা পড়েছে: ৳{" "}
+              {duesSummary.totalInstallmentPaidSum.toLocaleString()}
             </span>
             <Link
               to="/customer/running"
@@ -164,9 +165,7 @@ const ShowroomDashboard = () => {
             </div>
           </div>
           <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
-            <span className="text-gray-500">
-              নতুন: {stockNewCount} টি
-            </span>
+            <span className="text-gray-500">নতুন: {stockNewCount} টি</span>
             <Link
               to="/purchase/view"
               className="font-semibold text-emerald-600 hover:text-emerald-800 flex items-center gap-1"
@@ -182,8 +181,12 @@ const ShowroomDashboard = () => {
         {/* Total Leads */}
         <div className="bg-white rounded-xl border border-gray-200 p-4 flex items-center justify-between shadow-2xs">
           <div>
-            <p className="text-xs text-gray-500 font-medium">সম্ভাব্য লিড (Leads)</p>
-            <p className="text-xl font-bold text-gray-800 mt-0.5">{leads.length}</p>
+            <p className="text-xs text-gray-500 font-medium">
+              সম্ভাব্য লিড (Leads)
+            </p>
+            <p className="text-xl font-bold text-gray-800 mt-0.5">
+              {leads.length}
+            </p>
           </div>
           <Link
             to="/contact/lead/view"
@@ -197,8 +200,12 @@ const ShowroomDashboard = () => {
         {/* Seized Vehicles */}
         <div className="bg-white rounded-xl border border-gray-200 p-4 flex items-center justify-between shadow-2xs">
           <div>
-            <p className="text-xs text-gray-500 font-medium">জব্দকৃত গাড়ি (Seized)</p>
-            <p className="text-xl font-bold text-gray-800 mt-0.5">{seizedCustomers.length}</p>
+            <p className="text-xs text-gray-500 font-medium">
+              জব্দকৃত গাড়ি (Seized)
+            </p>
+            <p className="text-xl font-bold text-gray-800 mt-0.5">
+              {seizedCustomers.length}
+            </p>
           </div>
           <Link
             to="/customer/seized"
@@ -213,7 +220,9 @@ const ShowroomDashboard = () => {
         <div className="bg-white rounded-xl border border-gray-200 p-4 flex items-center justify-between shadow-2xs">
           <div>
             <p className="text-xs text-gray-500 font-medium">মোট আয় (Income)</p>
-            <p className="text-xl font-bold text-emerald-600 mt-0.5">৳ {totalIncome.toLocaleString()}</p>
+            <p className="text-xl font-bold text-emerald-600 mt-0.5">
+              ৳ {totalIncome.toLocaleString()}
+            </p>
           </div>
           <Link
             to="/account/income/view"
@@ -228,7 +237,9 @@ const ShowroomDashboard = () => {
         <div className="bg-white rounded-xl border border-gray-200 p-4 flex items-center justify-between shadow-2xs">
           <div>
             <p className="text-xs text-gray-500 font-medium">মোট খরচ (Cost)</p>
-            <p className="text-xl font-bold text-red-600 mt-0.5">৳ {totalCost.toLocaleString()}</p>
+            <p className="text-xl font-bold text-red-600 mt-0.5">
+              ৳ {totalCost.toLocaleString()}
+            </p>
           </div>
           <Link
             to="/account/cost/view"
@@ -253,7 +264,9 @@ const ShowroomDashboard = () => {
             <div className="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
               <i className="pi pi-shopping-cart text-sm"></i>
             </div>
-            <span className="text-xs font-semibold text-gray-800">নতুন বিক্রি</span>
+            <span className="text-xs font-semibold text-gray-800">
+              নতুন বিক্রি
+            </span>
           </Link>
 
           <Link
@@ -263,7 +276,9 @@ const ShowroomDashboard = () => {
             <div className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
               <i className="pi pi-credit-card text-sm"></i>
             </div>
-            <span className="text-xs font-semibold text-gray-800">কিস্তি জমা গ্রহণ</span>
+            <span className="text-xs font-semibold text-gray-800">
+              কিস্তি জমা গ্রহণ
+            </span>
           </Link>
 
           <Link
@@ -273,7 +288,9 @@ const ShowroomDashboard = () => {
             <div className="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
               <i className="pi pi-user-plus text-sm"></i>
             </div>
-            <span className="text-xs font-semibold text-gray-800">নতুন লিড</span>
+            <span className="text-xs font-semibold text-gray-800">
+              নতুন লিড
+            </span>
           </Link>
 
           <Link
@@ -283,7 +300,9 @@ const ShowroomDashboard = () => {
             <div className="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
               <i className="pi pi-arrow-circle-up text-sm"></i>
             </div>
-            <span className="text-xs font-semibold text-gray-800">গাড়ি ক্রয় এন্ট্রি</span>
+            <span className="text-xs font-semibold text-gray-800">
+              গাড়ি ক্রয় এন্ট্রি
+            </span>
           </Link>
 
           <Link
@@ -293,7 +312,9 @@ const ShowroomDashboard = () => {
             <div className="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
               <i className="pi pi-minus-circle text-sm"></i>
             </div>
-            <span className="text-xs font-semibold text-gray-800">খরচ এন্ট্রি</span>
+            <span className="text-xs font-semibold text-gray-800">
+              খরচ এন্ট্রি
+            </span>
           </Link>
 
           <Link
@@ -303,7 +324,9 @@ const ShowroomDashboard = () => {
             <div className="w-10 h-10 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
               <i className="pi pi-plus-circle text-sm"></i>
             </div>
-            <span className="text-xs font-semibold text-gray-800">আয় এন্ট্রি</span>
+            <span className="text-xs font-semibold text-gray-800">
+              আয় এন্ট্রি
+            </span>
           </Link>
         </div>
       </div>
@@ -331,7 +354,7 @@ const ShowroomDashboard = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs md:text-sm">
             <thead>
-              <tr className="bg-gray-50/80 border-b border-gray-200 text-gray-600 font-semibold uppercase text-xs">
+              <tr className="bg-gray-50/80 dark:bg-gray-800/80 border-b border-gray-200 text-gray-600 font-semibold uppercase text-xs">
                 <th className="py-3 px-3.5 text-center w-12">ক্রঃ</th>
                 <th className="py-3 px-3.5">বিক্রি তারিখ</th>
                 <th className="py-3 px-3.5">কার্ড নং</th>
