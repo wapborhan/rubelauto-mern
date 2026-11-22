@@ -1,5 +1,45 @@
-/client/node_modules
-/client/dist
-node_modules
+# Dependencies
+node_modules/
+*/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Environment & Secrets
 .env
-old
+.env.local
+.env.*.local
+*.env
+server/.env
+client/.env.local
+
+# Production Build Outputs
+dist/
+/dist
+client/dist/
+build/
+dist-ssr/
+
+# Logs
+logs/
+*.log
+
+# Editor & OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Temporary & Archive
+tmp/
+temp/
+.cache/
+old/

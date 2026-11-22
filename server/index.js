@@ -10,7 +10,7 @@ const errorHandler = require("./middlewares/errorHandler");
 
 //serve client side file path
 app.use(express.static(path.join(__dirname, "public")));
-app.use(express.static(path.join(__dirname, "./client/dist/")));
+app.use(express.static(path.join(__dirname, "./views")));
 app.use(
   helmet.contentSecurityPolicy({
     directives: {
@@ -29,7 +29,7 @@ app.use(
       ],
       imgSrc: ["*"],
     },
-  })
+  }),
 );
 
 //apply midflewares
@@ -45,7 +45,7 @@ dbConnection();
 errorHandler(app);
 
 app.get("*", (req, res) => {
-  res.sendFile(path.join(__dirname, "./client/dist/index.html"));
+  res.sendFile(path.join(__dirname, "/views/index.html"));
 });
 
 app.listen(process.env.PORT || 3300, () => {

@@ -10,74 +10,66 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4+-38bdf8.svg?logo=tailwindcss)](https://tailwindcss.com/)
 [![PrimeReact](https://img.shields.io/badge/PrimeReact-10.9+-06b6d4.svg?logo=primereact)](https://primereact.org/)
 
-**Rubel Auto** is a full-stack MERN automobile dealership and showroom management system. Designed specifically for vehicle dealerships, distributors, and spare parts centers (such as authorized dealers of Runner Automobiles PLC), it provides end-to-end management for leads, vehicle inventory, purchases, credit/cash sales, installment collections, customer documentation, multi-showroom accounting, and staff management.
+**Rubel Auto** is an enterprise-grade full-stack MERN automobile dealership and multi-showroom management software. Specially tailored for authorized motorcycle dealers, distributors, and spare parts centers (such as authorized dealers of Runner Automobiles PLC), it provides seamless management for inventory, sales, installments, customers, suppliers, multi-branch accounts, documents, and staff permissions.
 
 ---
 
 ## Table of Contents
 
-- [Features](#features)
+- [Key Features](#key-features)
 - [System Architecture](#system-architecture)
 - [Tech Stack](#tech-stack)
-- [Directory Structure](#directory-structure)
+- [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
   - [Prerequisites](#prerequisites)
   - [Installation](#installation)
   - [Environment Variables](#environment-variables)
 - [Running the Application](#running-the-application)
-- [API Overview](#api-overview)
-- [Authentication Workflow](#authentication-workflow)
+- [Authentication & Access Control](#authentication--access-control)
+- [API Architecture](#api-architecture)
 - [Scripts Reference](#scripts-reference)
-- [Deployment](#deployment)
 - [License](#license)
 
 ---
 
-## Features
+## Key Features
 
-### 1. Dashboard & Analytics
+### 1. Multi-Showroom Dashboard & Live Metrics
+- Real-time sales, inventory, and cash-flow KPIs.
+- Segmented views for **Motorcycle Showrooms** and **Spare Parts Departments**.
+- Dynamic calculation of active running customer dues, installment claims (Dawa), and vehicle stock counts.
 
-- Multi-showroom KPIs, sales metrics, and stock overview.
-- Specialized dashboards for vehicle showrooms and spare parts departments.
+### 2. Vehicle Sales & Flexible Installments
+- **Cash & Credit Sales**: Instant billing and ledger updates.
+- **Installment Management**: Automated monthly installment generation, installment tracking cards, payment collections, and receipt records.
+- **Contract Tracking**: Real-time tracking of active running contracts and seized/repossessed vehicle management.
+- **Customer Returns**: Streamlined return processing with ledger balance updates.
 
-### 2. Lead & Contact Management
+### 3. Spare Parts POS & Parts Memo
+- High-performance Point of Sale (POS) Cash Memo system for motorcycle spare parts.
+- Multi-item calculations, customer billing, and live stock adjustments.
+- Instant export to **PDF**, **Excel (XLSX)**, and **CSV** plus print-optimized layouts.
 
-- Lead intake with demographic and guarantor details.
-- Status tracking from prospective buyer to customer conversion.
-- Complete supplier directories for vehicles and spare parts.
+### 4. Inventory, Purchasing & Supplier Ledger
+- Complete vehicle models, chassis, engine numbers, and color variants tracking.
+- Spare parts catalog with categories and showroom branch allocations.
+- Supplier purchase logs, dues records, and installment payment tracking.
 
-### 3. Product & Stock Inventory
+### 5. Multi-Branch Accounts & Financial Control
+- Multi-showroom income and expense tracking categorized by heads.
+- Inter-account and inter-showroom fund transfer workflows.
+- Financial reconciliation and balance reporting.
 
-- Motorcycle, vehicle, and spare parts catalog.
-- Stock distribution and quantity tracking across showroom branches.
+### 6. Staff & Permission Governance
+- Role-based access control (`admin`, `staff`, `user`).
+- **Direct 1-Click Inline Approval & Unapproval**: Admins can approve pending users or revoke access directly from the staff table without navigating away.
+- Unapproved user protection: Pending users are automatically gated and redirected to the activation status page.
+- Staff ID card view with printable design.
 
-### 4. Sales & Installment Management
-
-- **Cash Sales & Credit Sales**: Flexible billing and customer ledger integration.
-- **Installment Tracking**: Automated monthly installment generation, installment cards, and payment logs.
-- **Vehicle Status Tracking**: Active running contracts and seized/repossessed vehicle management.
-- **Return Handling**: Customer return processing with balance updates.
-
-### 5. Purchases & Suppliers
-
-- Vehicle and spare parts purchase orders.
-- Supplier ledger and installment/due payment logs.
-
-### 6. Accounts & Financial Control
-
-- Income & expense/cost tracking tagged by showroom and category.
-- Fund transfers between accounts and showrooms.
-- Daily/monthly financial reports and account balance reconciliation.
-
-### 7. Documentation & Memos
-
-- Vehicle registration, transfer, and customer document archival.
-- Printable memos and invoices with instant export to **PDF**, **Excel (XLSX)**, and **CSV**.
-
-### 8. Staff & Permissions
-
-- Staff directory with designations, blood groups, and showroom assignments.
-- Role-based permissions (`admin`, `user`) and account activation verification.
+### 7. Modern UI & Dark Mode System
+- Full **Dark Mode** support with zero-flicker pre-hydration and seamless header toggle.
+- Clean Tailwind CSS & PrimeReact layout with responsive sidebar and table pagination.
+- Interactive error page with stack trace viewer and quick recovery actions.
 
 ---
 
@@ -86,26 +78,28 @@
 ```
 ┌────────────────────────────────────────────────────────┐
 │                   Client (React + Vite)                │
-│  - PrimeReact UI & Tailwind CSS                        │
-│  - Redux Toolkit + RTK Query (State & Caching)         │
-│  - Redux Persist (Offline & Session Rehydration)       │
-│  - Firebase Auth SDK (Client Authentication)           │
+│  - Tailwind CSS 3.4 & PrimeReact 10                    │
+│  - Redux Toolkit + RTK Query (State & Cache Management)│
+│  - Redux Persist (Session & Offline Hydration)         │
+│  - Firebase Authentication (Google Single Sign-On)     │
+│  - Dark Mode Provider (with LocalStorage persistence)  │
 └──────────────┬────────────────────────▲────────────────┘
                │ HTTP / REST            │
                ▼                        │ JSON Responses
 ┌───────────────────────────────────────┴────────────────┐
 │                   Server (Node + Express)              │
 │  - Helmet (CSP & Security Headers)                     │
-│  - Centralized Error Handling & Morgan Logging         │
-│  - Modular Route Architecture                          │
-└──────────────┬─────────────────────────────────────────┘
-               │ Mongoose ODM
-               ▼
-┌────────────────────────────────────────────────────────┐
+│  - Morgan HTTP Request Logger                          │
+│  - Express RESTful API Endpoints                       │
+│  - Centralized Error Handling & Validation             │
+└──────────────┬────────────────────────▲────────────────┘
+               │ Mongoose ODM           │
+               ▼                        │ Data Documents
+┌───────────────────────────────────────┴────────────────┐
 │                   MongoDB Database                     │
-│  - Users, Customers, Leads, Installments               │
-│  - Products, Stocks, Showrooms                         │
-│  - Incomes, Costs, Accounts, Suppliers                 │
+│  - Users, Customers, Installments, Leads               │
+│  - Products, Stocks, Parts, Purchases                  │
+│  - Accounts, Incomes, Costs, Showrooms, Documents      │
 └────────────────────────────────────────────────────────┘
 ```
 
@@ -113,67 +107,55 @@
 
 ## Tech Stack
 
-### Frontend
+### Frontend (Client)
+- **Framework**: [React 18](https://react.dev/) + [Vite 5](https://vitejs.dev/)
+- **Styling**: [Tailwind CSS 3.4](https://tailwindcss.com/) + [PrimeReact 10](https://primereact.org/) + [PrimeIcons](https://primereact.org/icons/)
+- **State Management**: [Redux Toolkit](https://redux-toolkit.js.org/) & [RTK Query](https://redux-toolkit.js.org/rtk-query/overview)
+- **Authentication**: [Firebase Authentication](https://firebase.google.com/) (Google OAuth Provider)
+- **Forms & Validation**: [React Hook Form](https://react-hook-form.com/)
+- **Document Exporting**: [jspdf](https://github.com/parallax/jsPDF), [jspdf-autotable](https://github.com/simonbengtsson/jsPDF-AutoTable), [xlsx](https://sheetjs.com/), [file-saver](https://github.com/eligrey/FileSaver.js/)
+- **Date Utilities**: [Moment.js](https://momentjs.com/), [React Datepicker](https://reactdatepicker.com/)
 
-- **Framework**: React 18 with Vite
-- **State Management**: Redux Toolkit (RTK) & RTK Query
-- **State Persistence**: `redux-persist`
-- **UI & Components**: PrimeReact UI library, PrimeIcons, Tailwind CSS
-- **Forms**: React Hook Form
-- **Navigation**: React Router v6
-- **Exports & Printing**: `jspdf`, `jspdf-autotable`, `xlsx`, `file-saver`
-- **Authentication**: Firebase Authentication (Email/Password)
-
-### Backend
-
-- **Runtime**: Node.js
-- **Framework**: Express.js
-- **Database**: MongoDB with Mongoose ODM
-- **Security & Utilities**: Helmet, CORS, Dotenv, Morgan
+### Backend (Server)
+- **Runtime**: [Node.js](https://nodejs.org/) (v18+)
+- **Framework**: [Express.js 4](https://expressjs.com/)
+- **Database**: [MongoDB](https://www.mongodb.com/) via [Mongoose 6](https://mongoosejs.com/)
+- **Security & Logging**: [Helmet](https://helmetjs.github.io/), [CORS](https://github.com/expressjs/cors), [Morgan](https://github.com/expressjs/morgan)
+- **Environment**: [dotenv](https://github.com/motdotla/dotenv)
 
 ---
 
-## Directory Structure
+## Project Structure
 
-```text
+```
 rubelauto-mern/
-├── config/                  # Server configuration
-│   └── dbConnection.js      # MongoDB Mongoose connection
-├── controllers/             # Express route controllers
-│   ├── accounts.js          # Accounts & transfers
-│   ├── cost.js              # Expense management
-│   ├── customer.js          # Customer profiles & dues
-│   ├── income.js            # Income tracking
-│   ├── installment.js       # Installment schedules & payments
-│   ├── lead.js              # Customer leads & guarantors
-│   ├── parts.js             # Spare parts operations
-│   ├── product.js           # Vehicle & parts product catalog
-│   ├── showroom.js          # Showrooms and branches
-│   ├── stock.js             # Inventory stock levels
-│   ├── supplier.js          # Suppliers & supplier payments
-│   └── user.js              # User profiles & permissions
-├── middlewares/             # Express middlewares (CORS, Helmet, Error handler)
-├── models/                  # Mongoose data schemas
-├── routers/                 # Modular API route definitions
-│   └── routes.js            # Route aggregator
-├── client/                  # Frontend Vite + React application
-│   ├── public/              # Static public assets
+├── package.json              # Root project manager (orchestrates dev, client, server)
+├── .gitignore                # Root Git ignore rules
+├── README.md                 # Project documentation
+│
+├── client/                   # Frontend React + Vite application
+│   ├── index.html            # Entry HTML with dark-mode pre-loader
+│   ├── package.json          # Frontend dependencies & scripts
+│   ├── vite.config.js        # Vite build & plugin configuration
+│   ├── tailwind.config.js    # Tailwind configuration (darkMode: 'class')
 │   ├── src/
-│   │   ├── assets/          # Stylesheets and images
-│   │   ├── components/      # Shared buttons, dropdowns, exports, spinner
-│   │   ├── hooks/           # Custom reusable data hooks
-│   │   ├── layout/          # App layout, Header, Sidebar, Auth wrappers
-│   │   ├── pages/           # Views (Dashboard, Accounts, Sales, Products, etc.)
-│   │   ├── provider/        # AuthProvider & PrivateRoute guards
-│   │   ├── redux/           # Redux store & RTK Query API slices
-│   │   └── routes/          # Client-side router configuration
-│   ├── .env.local           # Client environment variables
-│   ├── package.json         # Client dependencies
-│   └── vite.config.js       # Vite configuration
-├── index.js                 # Server entry point
-├── package.json             # Root backend dependencies & scripts
-├── vercel.json              # Vercel deployment configuration
-└── README.md                # Project documentation
+│   │   ├── components/       # Reusable UI, TableHeader, TablePagination, ExportButtons, Loading, ErrorPage
+│   │   ├── hooks/            # Custom reusable hooks (BloodGroup, Designation, etc.)
+│   │   ├── layout/           # Root layout, Header, MySidebar, Footer, Auth, Permission
+│   │   ├── pages/            # Feature modules (Dashboard, Customer, Staff, Lead, Product, Purchase, Accounts, etc.)
+│   │   ├── provider/         # AuthProvider, ThemeProvider, PrivateRoute, Firebase config
+│   │   ├── redux/            # Store configuration, userSlice, RTK Query API slices
+│   │   └── routes/           # React Router DOM configuration
+│
+└── server/                   # Backend Express.js REST API
+    ├── index.js              # Server entry point
+    ├── package.json          # Backend dependencies & scripts
+    ├── vercel.json           # Serverless deployment configuration
+    ├── config/               # Database connection (Mongoose)
+    ├── controllers/          # Business logic handlers
+    ├── middlewares/          # Express middlewares, Morgan logging & error handlers
+    ├── models/               # Mongoose schemas & data models
+    └── routers/              # Modular Express routing definitions
 ```
 
 ---
@@ -181,193 +163,143 @@ rubelauto-mern/
 ## Getting Started
 
 ### Prerequisites
-
-- [Node.js](https://nodejs.org/) (version 18.x or higher)
-- [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
-- [MongoDB](https://www.mongodb.com/) (local instance or MongoDB Atlas cluster)
-- [Firebase Project](https://console.firebase.google.com/) for authentication credentials
+- **Node.js**: v18.0.0 or higher
+- **npm** or **yarn**
+- **MongoDB**: A running local instance or [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) connection URI
+- **Firebase Project**: A Firebase web application with Google Sign-In enabled
 
 ### Installation
 
 1. **Clone the repository:**
-
    ```bash
-   git clone https://github.com/your-username/rubelauto-mern.git
+   git clone https://github.com/wapborhan/rubelauto-server.git
    cd rubelauto-mern
    ```
 
-2. **Install backend dependencies:**
-
+2. **Install Root dependencies:**
    ```bash
    npm install
    ```
 
-3. **Install frontend dependencies:**
+3. **Install Client dependencies:**
    ```bash
-   cd client
-   npm install
-   cd ..
+   npm install --prefix client
+   ```
+
+4. **Install Server dependencies:**
+   ```bash
+   npm install --prefix server
    ```
 
 ---
 
-## Environment Variables
+### Environment Variables
 
-### 1. Backend (`.env` in the root folder)
-
-Create a `.env` file in the root directory:
+#### 1. Server Configuration (`server/.env`)
+Create a `.env` file inside the `server/` directory:
 
 ```env
 PORT=3300
-NODE_ENV=development
-
-# Database URIs
-DATABASE_LOCAL=mongodb://localhost:27017
-DATABASE_PROD=mongodb+srv://<username>:<password>@cluster.mongodb.net/
-DB_NAME=db_name
-
-# Database credentials (if applicable)
-DATABASE_LOCAL_USERNAME=
-DATABASE_LOCAL_PASSWORD=
-
-# Client URLs (CORS)
+DATABASE_URL=mongodb+srv://<username>:<password>@cluster0.mongodb.net/rubelauto?retryWrites=true&w=majority
 CLIENT=http://localhost:3000
-LOCAL_CLIENT=http://localhost:3000
-
-# Security Tokens
-ACCESS_TOKEN_SECRET=your_jwt_secret_token
-STRIPE_SECRET_KEY=your_stripe_secret_key
+SECRET_KEY=your_jwt_or_app_secret
 ```
 
-### 2. Frontend (`client/.env.local`)
-
+#### 2. Client Configuration (`client/.env.local`)
 Create a `.env.local` file inside the `client/` directory:
 
 ```env
-# Backend API Base URL
 VITE_BASE_URL=http://localhost:3300
-
-# Firebase Configuration
 VITE_apiKey=your_firebase_api_key
-VITE_authDomain=your-app.firebaseapp.com
-VITE_projectId=your-project-id
-VITE_storageBucket=your-app.firebasestorage.app
-VITE_messagingSenderId=your_messaging_sender_id
-VITE_appId=your_firebase_app_id
+VITE_authDomain=your_project.firebaseapp.com
+VITE_projectId=your_project_id
+VITE_storageBucket=your_project.appspot.com
+VITE_messagingSenderId=your_sender_id
+VITE_appId=your_app_id
 ```
 
 ---
 
 ## Running the Application
 
-### Development Mode (Both Frontend & Backend)
+From the root directory, you can control both client and server:
 
-Run the server and the Vite dev server concurrently from the root directory:
-
+### Development Mode (Both Frontend + Backend)
 ```bash
 npm run dev
 ```
+- Frontend starts at: `http://localhost:3000` (or Vite host port)
+- Backend API starts at: `http://localhost:3300`
 
-- **Backend API**: Runs at [http://localhost:3300](http://localhost:3300)
-- **Frontend Client**: Runs at [http://localhost:3000](http://localhost:3000) (or the port specified by Vite)
+### Run Backend Server Only
+```bash
+npm run server
+```
+Runs `nodemon index.js` inside the `server/` directory with live reloading.
 
-### Running Separately
+### Run Frontend Client Only
+```bash
+npm run client
+```
+Runs Vite dev server inside the `client/` directory.
 
-- **Run Backend Only**:
-  ```bash
-  npm run server
-  ```
-- **Run Frontend Only**:
-  ```bash
-  npm run client
-  ```
+### Production Build
+```bash
+npm run build
+```
+Builds the client into `client/dist/` for production deployment.
 
 ---
 
-## API Overview
+## Authentication & Access Control
 
-All backend routes are prefixed with `/api`:
-
-| Resource Endpoint  | Description                                                    |
-| :----------------- | :------------------------------------------------------------- |
-| `/api/user`        | User profiles, role assignments, and email lookups             |
-| `/api/lead`        | Customer leads and guarantor records                           |
-| `/api/customer`    | Customer accounts, installment cards, and active/seized status |
-| `/api/installment` | Installment payments and schedule records                      |
-| `/api/product`     | Vehicle and product catalog operations                         |
-| `/api/stock`       | Showroom inventory quantities                                  |
-| `/api/parts`       | Spare parts purchases and sales                                |
-| `/api/supplier`    | Vehicle and parts supplier profiles and balances               |
-| `/api/showroom`    | Showrooms and dealership branches                              |
-| `/api/account`     | Financial accounts and inter-account fund transfers            |
-| `/api/income`      | Income transactions                                            |
-| `/api/cost`        | Operational expenses and costs                                 |
-| `/api/document`    | Customer paperwork and registration archives                   |
+- **Google Provider Single Sign-On**: Streamlined, secure authentication eliminating password vulnerabilities.
+- **Duplicate Account Protection**: Case-insensitive email indexing in MongoDB prevents accidental duplicate accounts during Google sign-in.
+- **Account Activation Gate**:
+  - Newly registered users default to `userType: "user"`.
+  - Unapproved accounts are blocked by `PrivateRoute` and redirected to `/permission`.
+  - System Admins can activate users directly from the **Staff Directory** (`/staff`) by clicking **"অনুমোদন করুন (Approve)"** and specifying a showroom & designation.
+  - If necessary, an approved staff can be deactivated with **"অনুমোদন বাতিল (Unapprove)"** with confirmation dialog safeguards.
+- **Auto-Logout Security**: User sessions automatically terminate after 1 hour of active session time for terminal security.
 
 ---
 
-## Authentication Workflow
+## API Architecture
 
-```
-[User Login] ──► Firebase Auth (Email/Password)
-                       │
-                       ▼ Success
-         [AuthProvider] Captures Firebase User
-                       │
-                       ▼
-        [RTK Query] useGetUserByEmailQuery(email)
-                       │
-                       ▼ Fetches profile & showroom roles
-            [Redux Store] Dispatches setUser
-                       │
-                       ▼
-         [PrivateRoute] Grants Access to Protected App
-```
-
-- **Token Persistence**: Firebase securely preserves session tokens across page reloads.
-- **Profile Synchronization**: [`AuthProvider`](client/src/provider/AuthProvider.jsx) synchronizes Firebase auth state with MongoDB user profiles and privileges in Redux.
-- **Route Guard**: [`PrivateRoute`](client/src/provider/PrivateRoute.jsx) ensures unauthenticated or unauthorized users are safely redirected to `/auth`.
+| Module | Route Prefix | Primary Operations |
+|---|---|---|
+| **Users / Staff** | `/api/v1/user`, `/api/v1/users` | Profile retrieval, user registration, role update, staff listing |
+| **Customers** | `/api/v1/customer`, `/api/v1/customers` | Customer registration, running accounts, seized accounts |
+| **Installments** | `/api/v1/installment`, `/api/v1/installments` | Installment generation, collection log, dues reconciliation |
+| **Products & Stock** | `/api/v1/product`, `/api/v1/stock` | Vehicles, spare parts, stock allocation by showroom |
+| **Parts Memo (POS)** | `/api/v1/parts` | Point-of-sale memo generation, parts inventory adjustments |
+| **Purchases** | `/api/v1/purchase` | Vehicle & parts purchase orders, supplier stock receipts |
+| **Suppliers** | `/api/v1/supplier`, `/api/v1/supplier-payment` | Supplier directories, payable ledgers, installment payments |
+| **Accounts** | `/api/v1/account`, `/api/v1/accounts` | Banking/cash ledgers, balance tracking |
+| **Income & Cost** | `/api/v1/income`, `/api/v1/cost` | Revenue recording, expense logging, branch-level reporting |
+| **Showrooms** | `/api/v1/showroom` | Branch showroom directory & assignments |
+| **Documents** | `/api/v1/document` | Customer identity, registration, and vehicle file archives |
 
 ---
 
 ## Scripts Reference
 
-### Root Directory
-
-- `npm run dev`: Runs both backend server and client frontend concurrently.
-- `npm run server`: Starts the Express server with `nodemon` for auto-restart.
-- `npm run client`: Starts the Vite client dev server.
-- `npm run build`: Builds the production bundle of the React client into `client/dist`.
-- `npm start`: Runs the Node.js production server.
-
-### Client Directory (`/client`)
-
-- `npm run dev`: Starts Vite local dev server.
-- `npm run build`: Compiles production assets into `/dist`.
-- `npm run preview`: Previews the production build locally.
-- `npm run lint`: Runs ESLint over JSX/JS source files.
-
----
-
-## Deployment
-
-### Vercel Deployment
-
-The repository includes a [`vercel.json`](vercel.json) configuration for seamless serverless deployment. Configure the environment variables directly in the Vercel project dashboard.
-
-### Single-Host Production (Node Server)
-
-Build the frontend and run the Express server:
-
-```bash
-npm run build
-npm start
-```
-
-The server serves static files from `client/dist` and handles API requests under `/api/*`.
+| Directory | Command | Description |
+|---|---|---|
+| **Root** | `npm run dev` | Runs both client and server concurrently |
+| **Root** | `npm run server` | Runs backend server with nodemon (`npm run dev --prefix server`) |
+| **Root** | `npm run client` | Runs frontend client with vite (`npm run dev --prefix client`) |
+| **Root** | `npm run build` | Compiles frontend client for production (`client/dist`) |
+| **Client** | `npm run dev` | Starts Vite dev server with host flag |
+| **Client** | `npm run build` | Runs `vite build` |
+| **Client** | `npm run preview` | Previews production build locally |
+| **Server** | `npm run dev` | Starts Express server with nodemon |
+| **Server** | `npm start` | Runs Express server with standard Node runtime |
 
 ---
 
 ## License
 
-This project is licensed under the [ISC License](LICENSE).
+This project is licensed under the [MIT License](LICENSE).
+
+Developed with ❤️ by **Md. Borhan Uddin** ([wapborhan.com](https://www.wapborhan.com)).

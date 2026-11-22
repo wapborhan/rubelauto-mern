@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "name": "ihadith",
+  "name": "rubelauto",
   "builds": [
     {
       "src": "./index.js",
