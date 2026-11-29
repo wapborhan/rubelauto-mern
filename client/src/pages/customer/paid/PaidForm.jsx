@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
+import AppIcon from "../../../components/shared/AppIcon";
 
 const PaidForm = ({ postData, isSubmitting, cardNo }) => {
   const { name } = useSelector((state) => state.userStore);
@@ -24,7 +25,7 @@ const PaidForm = ({ postData, isSubmitting, cardNo }) => {
       <form onSubmit={handleSubmit} className="p-6 md:p-8 space-y-6">
         <div className="flex items-center gap-2 pb-3 mb-2 border-b border-gray-100">
           <span className="flex items-center justify-center w-7 h-7 rounded-full bg-emerald-50 text-emerald-600 font-bold text-xs">
-            <i className="pi pi-check text-xs"></i>
+            <AppIcon className="check text-xs" />
           </span>
           <h2 className="text-base font-semibold text-gray-800">
             পরিশোধ সম্পন্নকরণ বিবরণ (Paid Confirmation)
@@ -85,12 +86,12 @@ const PaidForm = ({ postData, isSubmitting, cardNo }) => {
           >
             {isSubmitting ? (
               <>
-                <i className="pi pi-spin pi-spinner text-sm"></i>
+                <AppIcon className="animate-spin spinner text-sm" />
                 প্রক্রিয়াধীন...
               </>
             ) : (
               <>
-                <i className="pi pi-check text-sm"></i>
+                <AppIcon className="check text-sm" />
                 পরিশোধিত তালিকায় যুক্ত করুন
               </>
             )}

@@ -1,31 +1,34 @@
-import { BreadCrumb } from "primereact/breadcrumb";
 import { Link, NavLink } from "react-router-dom";
+import AppIcon from "./AppIcon";
 
 const BackPage = ({ linkFirst, textFirst, textSecond }) => {
-  const items = [
-    {
-      template: () => <Link to={linkFirst}>{textFirst}</Link>,
-    },
-    {
-      template: () => (
-        <span className="text-primary font-semibold">{textSecond}</span>
-      ),
-    },
-  ];
-  const home = {
-    template: () => (
-      <NavLink to="/dashboard" icon="pi pi-home">
-        <i className="text-primary font-semibold pi pi-home"></i>
-      </NavLink>
-    ),
-  };
-
   return (
-    <>
-      <div className="breadcamps mb-8">
-        <BreadCrumb model={items} home={home} />
-      </div>
-    </>
+    <nav
+      aria-label="Breadcrumb"
+      className="mb-6 flex items-center gap-2 text-xs sm:text-sm text-gray-500 bg-white px-4 py-2.5 rounded-lg border border-gray-200 shadow-2xs"
+    >
+      <NavLink
+        to="/dashboard"
+        className="text-blue-600 hover:text-blue-700 flex items-center"
+        aria-label="Dashboard"
+      >
+        <AppIcon className="home text-sm" />
+      </NavLink>
+      {textFirst && (
+        <>
+          <AppIcon className="chevron-right text-[10px] text-gray-400" />
+          <Link to={linkFirst} className="hover:text-gray-800 transition-colors">
+            {textFirst}
+          </Link>
+        </>
+      )}
+      {textSecond && (
+        <>
+          <AppIcon className="chevron-right text-[10px] text-gray-400" />
+          <span className="text-gray-800 font-semibold">{textSecond}</span>
+        </>
+      )}
+    </nav>
   );
 };
 

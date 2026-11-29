@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useMemo } from "react";
 import { NavLink } from "react-router-dom";
-import { Toast } from "primereact/toast";
-import { ConfirmDialog, confirmDialog } from "primereact/confirmdialog";
+import Toast from "../../components/shared/Toast";
+import { ConfirmDialog, confirmDialog } from "../../components/shared/ConfirmDialog";
 import {
   useGetproductQuery,
   useSetDeleteProductMutation,
@@ -9,6 +9,7 @@ import {
 import TableHeader from "../../components/shared/table/TableHeader";
 import TablePagination from "../../components/shared/table/TablePagination";
 import ExportButtons from "../../components/shared/exportButton/ExportButtons";
+import AppIcon from "../../components/shared/AppIcon";
 
 export default function ViewProduct() {
   const toast = useRef(null);
@@ -101,7 +102,7 @@ export default function ViewProduct() {
   }, [filteredData, currentPage, pageSize]);
 
   return (
-    <div className="w-full mx-auto p-4 md:p-6 space-y-0">
+    <div className="w-full mx-auto space-y-0">
       <Toast ref={toast} />
       <ConfirmDialog />
 
@@ -125,7 +126,7 @@ export default function ViewProduct() {
               to="/products/add"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition-colors"
             >
-              <i className="pi pi-plus text-xs"></i>
+              <AppIcon className="plus text-xs" />
               নতুন মডেল যুক্ত করুন
             </NavLink>
             <ExportButtons
@@ -141,7 +142,7 @@ export default function ViewProduct() {
       <div className="bg-white border border-gray-200 border-t-0 rounded-b-xl shadow-sm overflow-hidden flex flex-col">
         {isLoading ? (
           <div className="p-12 text-center">
-            <i className="pi pi-spin pi-spinner text-3xl text-blue-600 mb-3 block"></i>
+            <AppIcon className="animate-spin spinner text-3xl text-blue-600 mb-3 block" />
             <p className="text-sm font-medium text-gray-500">
               পণ্যের ডাটা লোড হচ্ছে...
             </p>
@@ -166,7 +167,7 @@ export default function ViewProduct() {
                 {paginatedData.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="py-12 text-center text-gray-400">
-                      <i className="pi pi-inbox text-3xl mb-2 block"></i>
+                      <AppIcon className="inbox text-3xl mb-2 block" />
                       কোনো পণ্যের তথ্য পাওয়া যায়নি
                     </td>
                   </tr>
@@ -217,7 +218,7 @@ export default function ViewProduct() {
                               className="p-1.5 text-indigo-600 hover:text-white hover:bg-indigo-600 rounded border border-indigo-200 transition-colors"
                               title="সম্পাদনা করুন"
                             >
-                              <i className="pi pi-pencil text-xs"></i>
+                              <AppIcon className="pencil text-xs" />
                             </NavLink>
                             <button
                               type="button"
@@ -225,7 +226,7 @@ export default function ViewProduct() {
                               className="p-1.5 text-red-600 hover:text-white hover:bg-red-600 rounded border border-red-200 transition-colors"
                               title="মুছে ফেলুন"
                             >
-                              <i className="pi pi-trash text-xs"></i>
+                              <AppIcon className="trash text-xs" />
                             </button>
                           </div>
                         </td>

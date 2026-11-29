@@ -7,9 +7,10 @@ import TableHeader from "../../components/shared/table/TableHeader";
 import TablePagination from "../../components/shared/table/TablePagination";
 import ExportButtons from "../../components/shared/exportButton/ExportButtons";
 import UpdateDocument from "./UpdateDocument";
+import AppIcon from "../../components/shared/AppIcon";
 
 const Documents = () => {
-  const { showRoom } = useSelector((state) => state.userStore);
+  const { showRoom, userType } = useSelector((state) => state.userStore);
   const {
     data: customers,
     refetch,
@@ -17,6 +18,7 @@ const Documents = () => {
   } = useGetCustomerQuery({
     path: "paid",
     showRoom,
+    userType,
   });
 
   const [searchTerm, setSearchTerm] = useState("");
@@ -88,7 +90,7 @@ const Documents = () => {
   };
 
   return (
-    <div className="w-full mx-auto p-4 md:p-6 space-y-0">
+    <div className="w-full mx-auto space-y-0">
       {/* Header */}
       <TableHeader
         title="ডকুমেন্টস ও কাগজপত্র ব্যবস্থাপনা (Documents)"
@@ -133,7 +135,7 @@ const Documents = () => {
       <div className="bg-white border border-gray-200 border-t-0 rounded-b-xl shadow-sm overflow-hidden flex flex-col">
         {isLoading ? (
           <div className="p-12 text-center">
-            <i className="pi pi-spin pi-spinner text-3xl text-blue-600 mb-3 block"></i>
+            <AppIcon className="animate-spin spinner text-3xl text-blue-600 mb-3 block" />
             <p className="text-sm font-medium text-gray-500">
               ডকুমেন্টস ডাটা লোড হচ্ছে...
             </p>
@@ -164,7 +166,7 @@ const Documents = () => {
                       colSpan={10}
                       className="py-12 text-center text-gray-400"
                     >
-                      <i className="pi pi-inbox text-3xl mb-2 block"></i>
+                      <AppIcon className="inbox text-3xl mb-2 block" />
                       কোনো ডকুমেন্টস তথ্য পাওয়া যায়নি
                     </td>
                   </tr>
@@ -227,7 +229,7 @@ const Documents = () => {
                               className="p-1.5 text-blue-600 hover:text-white hover:bg-blue-600 rounded border border-blue-200 transition-colors"
                               title="বিস্তারিত বিবরণ"
                             >
-                              <i className="pi pi-eye text-xs"></i>
+                              <AppIcon className="eye text-xs" />
                             </NavLink>
                             <UpdateDocument data={row} refetch={refetch} />
                           </div>

@@ -99,7 +99,7 @@ export const menuData = [
     icon: "pi-wrench",
     subMenu: [
       {
-        label: "পার্টস সাপ্লালায়ার",
+        label: "পার্টস সাপ্লায়ার",
         path: "/contact/supplier/parts/view",
       },
       {
@@ -117,43 +117,43 @@ export const menuData = [
     ],
   },
   {
-    label: "Acounts",
+    label: "অ্যাকাউন্টস",
     icon: "pi-user",
     subMenu: [
       {
-        label: "Add Income",
+        label: "আয় যোগ করুন",
         path: "/account/income/add",
       },
       {
-        label: "Add Cost",
+        label: "খরচ যোগ করুন",
         path: "/account/cost/add",
       },
       {
-        label: "View Income",
+        label: "আয়ের তালিকা",
         path: "/account/income/view",
       },
 
       {
-        label: "View Cost",
+        label: "খরচের তালিকা",
         path: "/account/cost/view",
       },
       {
-        label: "Accounts List",
+        label: "অ্যাকাউন্টের তালিকা",
         path: "/account/list",
       },
       {
-        label: "Transfer",
+        label: "ব্যালেন্স ট্রান্সফার",
         path: "/account/transfer",
       },
     ],
   },
 
   {
-    label: "Report",
+    label: "রিপোর্ট",
     icon: "pi-database",
     subMenu: [
       {
-        label: "Customer Due",
+        label: "গ্রাহকের বকেয়া",
         path: "/customer/due/cardno",
       },
     ],

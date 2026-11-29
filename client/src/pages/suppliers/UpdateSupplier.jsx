@@ -1,17 +1,22 @@
 import { useNavigate, useParams, Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
-import { Toast } from "primereact/toast";
+import Toast from "../../components/shared/Toast";
 import {
   useGetSingleSupplierQuery,
   useSetUpdateSupplierMutation,
 } from "../../redux/feature/api/supplierApi";
 import useProdType from "../../hooks/data/useProdType";
 import Loading from "../../components/shared/Loading";
+import ProdTypeMultiSelect, { normalizeProdTypes } from "./ProdTypeMultiSelect";
+import { validateBdMobileOrToast } from "../../utils/validateBdMobile";
+import AddressPicker from "../../components/shared/AddressPicker";
+import AppIcon from "../../components/shared/AppIcon";
 
 const UpdateSuplier = () => {
   const { id } = useParams();
   const [proTypeList] = useProdType();
-  const [prodType, setProdType] = useState(null);
+  const [prodTypes, setProdTypes] = useState([]);
+  const [address, setAddress] = useState("");
   const { data: singleSuplier, isLoading: isFetching } =
     useGetSingleSupplierQuery(id);
   const toast = useRef(null);
@@ -22,28 +27,29 @@ const UpdateSuplier = () => {
   const supplier = singleSuplier?.data;
 
   useEffect(() => {
-    if (supplier?.prodType && proTypeList?.length > 0) {
-      const matched = proTypeList.find(
-        (item) => item.name === supplier.prodType,
-      );
-      if (matched) {
-        setProdType(matched);
-      } else {
-        setProdType({ name: supplier.prodType });
-      }
+    if (supplier?.prodType !== undefined) {
+      setProdTypes(normalizeProdTypes(supplier.prodType));
     }
-  }, [supplier, proTypeList]);
+    if (supplier?.address !== undefined) {
+      setAddress(supplier.address || "");
+    }
+  }, [supplier]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const form = e.target;
+    const mobile = form.mobile.value.trim();
+
+    if (!validateBdMobileOrToast(toast, mobile)) {
+      return;
+    }
 
     const inputData = {
       bssName: form.bssName.value.trim(),
       empName: form.empName.value.trim(),
-      prodType: prodType?.name || supplier?.prodType || "",
+      prodType: prodTypes,
       email: form.email.value.trim(),
-      mobile: form.mobile.value.trim(),
+      mobile,
       address: form.address.value.trim(),
       openingBalance: Number(form.openingBalance.value) || 0,
       bssLogoUrl: form.bssLogoUrl?.value?.trim() || supplier?.bssLogoUrl || "",
@@ -84,14 +90,14 @@ const UpdateSuplier = () => {
   }
 
   return (
-    <div className="max-w-5xl mx-auto">
+    <div className="mx-auto">
       <Toast ref={toast} />
 
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
-            <i className="pi pi-user-edit text-blue-600 text-xl"></i>
+            <AppIcon className="user-edit text-blue-600 text-xl" />
             সরবরাহকারী তথ্য আপডেট (Update Supplier)
           </h1>
           <p className="text-sm text-gray-500 mt-1">
@@ -102,7 +108,7 @@ const UpdateSuplier = () => {
           to="/contact/supplier/view"
           className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg shadow-sm hover:bg-gray-50 hover:text-gray-900 transition-colors"
         >
-          <i className="pi pi-arrow-left text-xs"></i>
+          <AppIcon className="arrow-left text-xs" />
           সরবরাহকারী তালিকা দেখুন
         </Link>
       </div>
@@ -140,26 +146,11 @@ const UpdateSuplier = () => {
                 <label className="block text-xs font-semibold text-gray-700 mb-1.5">
                   ব্যবসার ধরণ
                 </label>
-                <select
-                  value={prodType?.name || supplier?.prodType || ""}
-                  onChange={(e) => {
-                    const found = proTypeList?.find(
-                      (item) => item.name === e.target.value,
-                    );
-                    setProdType(
-                      found ||
-                        (e.target.value ? { name: e.target.value } : null),
-                    );
-                  }}
-                  className="w-full px-3.5 py-2 text-sm bg-gray-50/50 border border-gray-300 rounded-lg focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none"
-                >
-                  <option value="">ব্যবসার ধরণ নির্বাচন করুন</option>
-                  {(proTypeList || []).map((type) => (
-                    <option key={type.name || type.sku} value={type.name}>
-                      {type.name}
-                    </option>
-                  ))}
-                </select>
+                <ProdTypeMultiSelect
+                  options={proTypeList}
+                  value={prodTypes}
+                  onChange={setProdTypes}
+                />
               </div>
 
               <div>
@@ -245,15 +236,11 @@ const UpdateSuplier = () => {
               </div>
 
               <div className="md:col-span-2 lg:col-span-3">
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                  ঠিকানা
-                </label>
-                <textarea
+                <AddressPicker
                   name="address"
-                  rows={2}
-                  defaultValue={supplier?.address || ""}
-                  placeholder="ঠিকানা ও বিস্তারিত লোকেশন"
-                  className="w-full px-3.5 py-2 text-sm bg-gray-50/50 border border-gray-300 rounded-lg focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none resize-none"
+                  value={address}
+                  onChange={setAddress}
+                  label="ঠিকানা"
                 />
               </div>
             </div>
@@ -274,12 +261,12 @@ const UpdateSuplier = () => {
             >
               {isLoading ? (
                 <>
-                  <i className="pi pi-spin pi-spinner text-sm"></i>
+                  <AppIcon className="animate-spin spinner text-sm" />
                   সংরক্ষণ করা হচ্ছে...
                 </>
               ) : (
                 <>
-                  <i className="pi pi-check text-sm"></i>
+                  <AppIcon className="check text-sm" />
                   আপডেট সংরক্ষণ করুন
                 </>
               )}

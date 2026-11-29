@@ -9,7 +9,7 @@ exports.createCustomer = async (req, res, next) => {
   try {
     const { accountInfo, cardno, productInfo, showRoom } = req.body;
     const { leadId, status } = req.query;
-    const { engine } = req.body.productInfo;
+    const { engine, stockId, batteryStockId } = req.body.productInfo || {};
 
     const cashDue = accountInfo?.saleprice - accountInfo?.dpamount;
     const hireDue = accountInfo?.hireprice;
@@ -36,9 +36,19 @@ exports.createCustomer = async (req, res, next) => {
     //   return res.status(409).json("Engine No and Chassis No already exists");
     // }
 
-    const stockData = await Stocks.findOne({ engine: engine });
+    const stockData = stockId
+      ? await Stocks.findById(stockId)
+      : await Stocks.findOne({ engine: engine });
     if (!stockData) {
-      return res.status(404).json("Stock with this engine not found");
+      return res.status(404).json("Stock item not found");
+    }
+
+    let batteryStockData = null;
+    if (batteryStockId) {
+      batteryStockData = await Stocks.findById(batteryStockId);
+      if (!batteryStockData) {
+        return res.status(404).json("Battery stock item not found");
+      }
     }
 
     const filterShowroom = await Showroom.findOne({ name: showRoom });
@@ -59,8 +69,22 @@ exports.createCustomer = async (req, res, next) => {
 
     // const newCustomer = "";
 
-    // Delete stock by engine
-    await Stocks.findOneAndDelete({ engine: engine });
+    // Decrement quantity or delete stock
+    if (stockData.quantity && stockData.quantity > 1) {
+      stockData.quantity -= 1;
+      await stockData.save();
+    } else {
+      await Stocks.findByIdAndDelete(stockData._id);
+    }
+
+    if (batteryStockData) {
+      if (batteryStockData.quantity && batteryStockData.quantity > 1) {
+        batteryStockData.quantity -= 1;
+        await batteryStockData.save();
+      } else {
+        await Stocks.findByIdAndDelete(batteryStockData._id);
+      }
+    }
 
     // Delete from Leads
     await Leads.findByIdAndDelete(leadId);
@@ -84,11 +108,11 @@ exports.createCustomer = async (req, res, next) => {
 exports.allCustomer = async (req, res, next) => {
   try {
     const cusData = req.params.status;
-    const { showroom } = req.query;
+    const { showroom, userType } = req.query;
     let cursor;
-    console.log(showroom, cusData);
+    console.log(showroom, cusData, userType);
 
-    if (showroom === "Head Office") {
+    if (userType === "admin" || showroom === "Head Office") {
       cursor = { "cardStatus.type": cusData };
     } else {
       cursor = { "cardStatus.type": cusData, showRoom: showroom };

@@ -62,7 +62,7 @@ const StaffDetails = () => {
           প্রদত্ত ইমেইল বা অ্যাকাউন্টের কোনো রেকর্ড ডাটাবেজে সংরক্ষিত নেই
         </p>
         <button
-          onClick={() => navigate("/staff/view")}
+          onClick={() => navigate("/staff")}
           className="px-5 py-2.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-all"
         >
           স্টাফ তালিকায় ফিরে যান
@@ -102,7 +102,7 @@ const StaffDetails = () => {
               ড্যাশবোর্ড
             </Link>
             <span>/</span>
-            <Link to="/staff/view" className="hover:text-blue-600 dark:hover:text-blue-400">
+            <Link to="/staff" className="hover:text-blue-600 dark:hover:text-blue-400">
               স্টাফ তালিকা
             </Link>
             <span>/</span>

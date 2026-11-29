@@ -9,12 +9,12 @@ export default function Customer() {
   const { status } = useParams();
   const path = status || "running";
 
-  const { showRoom } = useSelector((state) => state.userStore);
+  const { showRoom, userType } = useSelector((state) => state.userStore);
   const {
     data: customers,
     refetch,
     isLoading,
-  } = useGetCustomerQuery({ path, showRoom });
+  } = useGetCustomerQuery({ path, showRoom, userType });
 
   const [searchTerm, setSearchTerm] = useState("");
   const [fromDate, setFromDate] = useState(null);

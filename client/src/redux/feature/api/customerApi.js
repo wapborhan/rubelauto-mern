@@ -62,8 +62,10 @@ const customerApi = createApi({
     }),
 
     getCustomer: builder.query({
-      query: ({ path, showRoom }) =>
-        `/customer/all/${path}?showroom=${showRoom}`,
+      query: ({ path, showRoom, userType }) =>
+        `/customer/all/${path}?showroom=${showRoom || ""}${
+          userType ? `&userType=${userType}` : ""
+        }`,
       providesTags: ["Customer"],
     }),
 

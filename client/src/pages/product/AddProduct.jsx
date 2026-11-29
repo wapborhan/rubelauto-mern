@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Toast } from "primereact/toast";
+import Toast from "../../components/shared/Toast";
 import useProdType from "../../hooks/data/useProdType";
 import SearchAbleDropDown from "../../components/shared/SearchAbleDropDown";
 import { useGetSupplierQuery } from "../../redux/feature/api/supplierApi";
 import { useSetproductMutation } from "../../redux/feature/api/productApi";
+import { normalizeProdTypes } from "../suppliers/ProdTypeMultiSelect";
+import AppIcon from "../../components/shared/AppIcon";
 
 const AddProduct = () => {
   const toast = useRef(null);
@@ -16,6 +18,32 @@ const AddProduct = () => {
 
   const [prodType, setProdType] = useState(null);
   const [supplier, setSupplier] = useState(null);
+
+  const availableProdTypes = useMemo(() => {
+    if (!supplier) return [];
+    const supplierTypes = normalizeProdTypes(supplier?.prodType);
+    if (supplierTypes.length === 0) return proTypeList || [];
+    return (proTypeList || []).filter((type) =>
+      supplierTypes.includes(type.name),
+    );
+  }, [supplier, proTypeList]);
+
+  useEffect(() => {
+    if (!supplier) {
+      setProdType(null);
+      return;
+    }
+    if (availableProdTypes.length === 1) {
+      setProdType(availableProdTypes[0]);
+      return;
+    }
+    if (
+      prodType &&
+      !availableProdTypes.some((item) => item.sku === prodType.sku)
+    ) {
+      setProdType(null);
+    }
+  }, [supplier, availableProdTypes, prodType]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -63,14 +91,14 @@ const AddProduct = () => {
   }, [isError, error]);
 
   return (
-    <div className="max-w-5xl mx-auto">
+    <div className="mx-auto">
       <Toast ref={toast} />
 
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
-            <i className="pi pi-plus-circle text-blue-600 text-xl"></i>
+            <AppIcon className="plus-circle text-blue-600 text-xl" />
             নতুন পণ্য যোগ করুন (Add New Product)
           </h1>
           <p className="text-sm text-gray-500 mt-1">
@@ -81,7 +109,7 @@ const AddProduct = () => {
           to="/products/view"
           className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg shadow-sm hover:bg-gray-50 hover:text-gray-900 transition-colors"
         >
-          <i className="pi pi-arrow-left text-xs"></i>
+          <AppIcon className="arrow-left text-xs" />
           পণ্য তালিকা দেখুন
         </Link>
       </div>
@@ -128,18 +156,23 @@ const AddProduct = () => {
                 <select
                   value={prodType?.sku || ""}
                   onChange={(e) => {
-                    const found = proTypeList?.find(
+                    const found = availableProdTypes.find(
                       (item) => item.sku === e.target.value,
                     );
                     setProdType(found || null);
                   }}
-                  className="w-full px-3.5 py-2 text-sm bg-gray-50/50 border border-gray-300 rounded-lg focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none"
+                  disabled={!supplier}
+                  className="w-full px-3.5 py-2 text-sm bg-gray-50/50 border border-gray-300 rounded-lg focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none disabled:opacity-60 disabled:cursor-not-allowed"
                   required
                 >
-                  <option value="">ধরন নির্বাচন করুন</option>
-                  {(proTypeList || []).map((type) => (
+                  <option value="">
+                    {supplier
+                      ? "ধরন নির্বাচন করুন"
+                      : "আগে সরবরাহকারী নির্বাচন করুন"}
+                  </option>
+                  {availableProdTypes.map((type) => (
                     <option key={type.sku || type.name} value={type.sku}>
-                      {type.name}
+                      {type.bn_name || type.name}
                     </option>
                   ))}
                 </select>
@@ -247,12 +280,12 @@ const AddProduct = () => {
             >
               {isLoading ? (
                 <>
-                  <i className="pi pi-spin pi-spinner text-sm"></i>
+                  <AppIcon className="animate-spin spinner text-sm" />
                   সংরক্ষণ করা হচ্ছে...
                 </>
               ) : (
                 <>
-                  <i className="pi pi-check text-sm"></i>
+                  <AppIcon className="check text-sm" />
                   পণ্য সংরক্ষণ করুন
                 </>
               )}

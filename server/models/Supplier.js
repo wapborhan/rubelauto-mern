@@ -5,7 +5,7 @@ const supplierSchema = new Schema(
     bssLogoUrl: { type: String },
     bssName: { type: String },
     empName: { type: String },
-    prodType: { type: String },
+    prodType: { type: [String], default: [] },
     email: { type: String },
     mobile: { type: String },
     address: { type: String },

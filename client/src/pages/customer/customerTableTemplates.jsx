@@ -1,6 +1,7 @@
 import moment from "moment";
 import { NavLink } from "react-router-dom";
 import SeizedBack from "./seized/SeizedBack";
+import AppIcon from "../../components/shared/AppIcon";
 
 export const saleDateTemplate = (rowData) => {
   return <span>{moment(rowData.saledate).format("DD-MMM-YYYY")}</span>;
@@ -20,7 +21,7 @@ export const verifiedBodyTemplate = (rowData, path) => {
           data-pr-tooltip="Details"
           data-pr-position="top"
         >
-          <i className="pi pi-eye"></i>
+          <AppIcon className="eye" />
         </NavLink>
       )}
       {path === "running" ? (
@@ -31,7 +32,7 @@ export const verifiedBodyTemplate = (rowData, path) => {
             data-pr-tooltip="Payment"
             data-pr-position="top"
           >
-            <i className="pi pi-money-bill"></i>
+            <AppIcon className="money-bill" />
           </NavLink>
           <NavLink
             to={`/customer/seized/${rowData?.cardno}`}
@@ -39,7 +40,7 @@ export const verifiedBodyTemplate = (rowData, path) => {
             data-pr-tooltip="Seized"
             data-pr-position="top"
           >
-            <i className="pi pi-lock"></i>
+            <AppIcon className="lock" />
           </NavLink>
         </>
       ) : (
@@ -53,7 +54,7 @@ export const verifiedBodyTemplate = (rowData, path) => {
           data-pr-tooltip="Paid"
           data-pr-position="top"
         >
-          <i className="pi pi-times-circle"></i>
+          <AppIcon className="times-circle" />
         </NavLink>
       )}
       {path === "seized" && <SeizedBack data={rowData} />}

@@ -20,10 +20,17 @@ const customerSchema = new Schema(
     },
     productInfo: {
       type: { type: String },
+      typeCode: { type: String },
       models: { type: String },
       engine: { type: String },
+      motorNumber: { type: String },
       chassis: { type: String },
       color: { type: String },
+      btyCode: { type: String },
+      ampereAh: { type: String },
+      voltage: { type: String },
+      batteryType: { type: String },
+      batteryModel: { type: String },
     },
     accountInfo: {
       saleprice: { type: Number },

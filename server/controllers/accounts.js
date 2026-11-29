@@ -21,6 +21,75 @@ exports.allAccounts = async (req, res, next) => {
   }
 };
 
+exports.createAccount = async (req, res, next) => {
+  try {
+    const {
+      accountType = "Bank",
+      name,
+      code,
+      acNumber,
+      bankName,
+      branchName,
+      mfsType,
+      remainingBalance = 0,
+    } = req.body;
+
+    if (!name || !acNumber) {
+      return res.status(400).json({
+        success: false,
+        status: 400,
+        message: "Account name and account number are required.",
+      });
+    }
+
+    const generatedCode =
+      (code && code.trim()) ||
+      `${(bankName || accountType || "AC")
+        .replace(/[^a-zA-Z0-9]/g, "")
+        .toUpperCase()
+        .slice(0, 6)}-${String(acNumber).slice(-4)}`;
+
+    const existingAccount = await Accounts.findOne({
+      $or: [{ acNumber: String(acNumber).trim() }, { code: generatedCode }],
+    });
+
+    if (existingAccount) {
+      return res.status(409).json({
+        success: false,
+        status: 409,
+        message: "Account with this number or code already exists.",
+      });
+    }
+
+    const newAccount = new Accounts({
+      accountType,
+      name: name.trim(),
+      code: generatedCode,
+      acNumber: String(acNumber).trim(),
+      bankName: (bankName || "").trim(),
+      branchName: (branchName || "").trim(),
+      mfsType: (mfsType || "").trim(),
+      remainingBalance: Number(remainingBalance) || 0,
+    });
+
+    const data = await newAccount.save();
+
+    res.status(200).json({
+      success: true,
+      status: 200,
+      message: "Account Created",
+      data,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      status: 500,
+      message: error.message,
+      data: {},
+    });
+  }
+};
+
 exports.transferAmount = async (req, res, next) => {
   const { sendType, receivedType, amount } = req.body;
   try {

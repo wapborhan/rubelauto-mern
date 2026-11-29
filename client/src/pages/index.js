@@ -41,6 +41,7 @@ import Documents from "./documents/Documents";
 //
 import AddShowroom from "./showroom/AddShowroom";
 import ViewShowroom from "./showroom/ViewShowroom";
+import UpdateShowroom from "./showroom/UpdateShowroom";
 //
 import ViewStaff from "./staff/ViewStaff";
 import StaffDetails from "./staff/StaffDetails";
@@ -94,5 +95,6 @@ export {
   Documents,
   AddShowroom,
   ViewShowroom,
+  UpdateShowroom,
   Memo,
 };

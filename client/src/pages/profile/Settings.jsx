@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
-import { Toast } from "primereact/toast";
+import Toast from "../../components/shared/Toast";
 import { sendPasswordResetEmail } from "firebase/auth";
 import auth from "../../provider/firebase.config";
 import useBloodGroupList from "../../hooks/data/useBloodGroupList";
@@ -11,6 +11,8 @@ import {
   useSetUpdateUserMutation,
 } from "../../redux/feature/api/userApi";
 import { setUser } from "../../redux/feature/user/userSlice";
+import { bdMobileRegisterRule } from "../../utils/validateBdMobile";
+import AddressPicker from "../../components/shared/AddressPicker";
 
 const Settings = () => {
   const toast = useRef(null);
@@ -255,7 +257,7 @@ const Settings = () => {
               <input
                 type="tel"
                 placeholder="017XXXXXXXX"
-                {...register("mobile", { required: "মোবাইল নম্বর আবশ্যক" })}
+                {...register("mobile", bdMobileRegisterRule(true))}
                 className="w-full px-3.5 py-2 text-xs sm:text-sm bg-gray-50/50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-gray-100 rounded-lg focus:bg-white dark:focus:bg-gray-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all outline-none"
               />
               {errors.mobile && (
@@ -277,7 +279,7 @@ const Settings = () => {
                 <option value="">রক্তের গ্রুপ নির্বাচন করুন</option>
                 {(bloodGroupList || []).map((bg) => (
                   <option key={bg.code} value={bg.code}>
-                    {bg.name}
+                    {bg.bn_name || bg.name}
                   </option>
                 ))}
               </select>
@@ -286,14 +288,11 @@ const Settings = () => {
 
           {/* Address */}
           <div>
-            <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
-              বর্তমান বা স্থায়ী ঠিকানা
-            </label>
-            <textarea
-              rows={2}
-              placeholder="আপনার ঠিকানা লিখুন..."
-              {...register("address")}
-              className="w-full px-3.5 py-2 text-xs sm:text-sm bg-gray-50/50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-gray-100 rounded-lg focus:bg-white dark:focus:bg-gray-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all outline-none resize-none"
+            <input type="hidden" {...register("address")} />
+            <AddressPicker
+              value={watch("address") || ""}
+              onChange={(val) => setValue("address", val, { shouldValidate: true })}
+              label="বর্তমান বা স্থায়ী ঠিকানা"
             />
           </div>
         </div>

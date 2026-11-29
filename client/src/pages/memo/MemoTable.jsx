@@ -1,13 +1,8 @@
-import { DataTable } from "primereact/datatable";
-import { Column } from "primereact/column";
-import { Row } from "primereact/row";
-import { ColumnGroup } from "primereact/columngroup";
-import { InputText } from "primereact/inputtext";
 import PropTypes from "prop-types";
+import AppIcon from "../../components/shared/AppIcon";
 
 const MemoTable = ({
   memos,
-  tabID,
   calculateAmount,
   handleEdit,
   handleDelete,
@@ -26,144 +21,171 @@ const MemoTable = ({
     grandTotal,
   } = footerProps;
 
-  const footerGroups = (
-    <ColumnGroup className="bg-gray-100">
-      <Row>
-        <Column
-          footer="Total Amount:"
-          colSpan={9}
-          footerStyle={{ textAlign: "right" }}
-        />
-        <Column footer={totalAmount().toFixed(2)} />
-      </Row>
-      <Row>
-        <Column
-          footer="Previous Due:"
-          colSpan={9}
-          footerStyle={{ textAlign: "right" }}
-        />
-        <Column
-          footer={
-            <InputText
-              value={prevDue}
-              onChange={(e) => setPrevDue(Number(e.target.value))}
-              className="p-input text-sm w-full p-2"
-            />
-          }
-        />
-      </Row>
-      <Row>
-        <Column
-          footer="Paid Amount:"
-          colSpan={9}
-          footerStyle={{ textAlign: "right" }}
-        />
-        <Column
-          footer={
-            <InputText
-              value={paidAmount}
-              onChange={(e) => setPaidAmount(Number(e.target.value))}
-              className="p-input text-sm w-full"
-            />
-          }
-        />
-      </Row>
-      <Row>
-        <Column
-          footer="Overall Discount:"
-          colSpan={9}
-          footerStyle={{ textAlign: "right" }}
-        />
-        <Column
-          footer={
-            <InputText
-              value={overallDiscount}
-              onChange={(e) => setOverallDiscount(Number(e.target.value))}
-              className="p-input text-sm w-full"
-            />
-          }
-        />
-      </Row>
-      <Row>
-        <Column
-          footer="Transport:"
-          colSpan={9}
-          footerStyle={{ textAlign: "right" }}
-        />
-        <Column
-          footer={
-            <InputText
-              value={transport}
-              onChange={(e) => setTransport(Number(e.target.value))}
-              className="p-input text-sm w-full"
-            />
-          }
-        />
-      </Row>
-      <Row>
-        <Column
-          footer="Grand Total:"
-          colSpan={9}
-          footerStyle={{ textAlign: "right", fontWeight: "bold" }}
-        />
-        <Column
-          footer={grandTotal().toFixed(2)}
-          footerStyle={{ fontWeight: "bold" }}
-        />
-      </Row>
-    </ColumnGroup>
-  );
-
   return (
-    <DataTable
-      value={memos}
-      // paginator
-      rows={5}
-      stripedRows
-      footerColumnGroup={footerGroups}
-    >
-      <Column header="SL" body={tabID} />
-      <Column
-        field="description"
-        header="Product Name"
-        style={{ minWidth: "20rem" }}
-      />
-      <Column field="partNo" header="Part No" />
-      <Column field="model" header="Model" />
-      <Column field="company" header="Company" />
-      <Column field="quantity" header="Qty" />
-      <Column field="unitType" header="Type" />
-      <Column field="rate" header="Rate" />
-      <Column field="discount" header="Disc (%)" />
-      <Column
-        header="Amount"
-        body={(rowData) => calculateAmount(rowData).toFixed(2)}
-        style={{ width: "1rem" }}
-      />
-      <Column
-        header="Actions"
-        body={(rowData) => (
-          <div className="flex gap-2">
-            <button
-              className="p-button-rounded p-button-info bg-green-500 p-button-sm !py-1 px-3 text-white rounded-md shadow-md"
-              onClick={() => handleEdit(rowData.id)}
-            >
-              <i className="pi pi-pencil text-sm"></i>
-            </button>{" "}
-            <button
-              className="p-button-rounded p-button-info bg-red-500 p-button-sm !py-1 px-3 text-white rounded-md shadow-md"
-              onClick={() => handleDelete(rowData.id)}
-            >
-              <i className="pi pi-trash text-sm"></i>
-            </button>
-          </div>
-        )}
-      />
-    </DataTable>
+    <div className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+      <div className="overflow-x-auto">
+        <table className="w-full text-left border-collapse text-xs md:text-sm">
+          <thead>
+            <tr className="bg-gray-50 border-b border-gray-200 text-gray-600 font-semibold uppercase text-xs tracking-wider">
+              <th className="py-3 px-3 text-center w-12">SL</th>
+              <th className="py-3 px-3 min-w-[14rem]">Product Name</th>
+              <th className="py-3 px-3">Part No</th>
+              <th className="py-3 px-3">Model</th>
+              <th className="py-3 px-3">Company</th>
+              <th className="py-3 px-3 text-right">Qty</th>
+              <th className="py-3 px-3">Type</th>
+              <th className="py-3 px-3 text-right">Rate</th>
+              <th className="py-3 px-3 text-right">Disc (%)</th>
+              <th className="py-3 px-3 text-right">Amount</th>
+              <th className="py-3 px-3 text-center w-24">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody className="divide-y divide-gray-100">
+            {memos.length === 0 ? (
+              <tr>
+                <td colSpan={11} className="py-10 text-center text-gray-400">
+                  <AppIcon className="inbox text-2xl mb-1 block" />
+                  No memo items added yet
+                </td>
+              </tr>
+            ) : (
+              memos.map((rowData, idx) => (
+                <tr
+                  key={rowData.id || idx}
+                  className="hover:bg-blue-50/40 odd:bg-white even:bg-gray-50/40 transition-colors"
+                >
+                  <td className="py-2.5 px-3 text-center text-gray-500 font-mono text-xs">
+                    {idx + 1}
+                  </td>
+                  <td className="py-2.5 px-3 font-medium text-gray-900">
+                    {rowData.description}
+                  </td>
+                  <td className="py-2.5 px-3 font-mono text-gray-600">
+                    {rowData.partNo || "—"}
+                  </td>
+                  <td className="py-2.5 px-3 text-gray-700">
+                    {rowData.model || "—"}
+                  </td>
+                  <td className="py-2.5 px-3 text-gray-700">
+                    {rowData.company || "—"}
+                  </td>
+                  <td className="py-2.5 px-3 text-right font-mono">
+                    {rowData.quantity}
+                  </td>
+                  <td className="py-2.5 px-3 text-gray-600">
+                    {rowData.unitType}
+                  </td>
+                  <td className="py-2.5 px-3 text-right font-mono">
+                    {rowData.rate}
+                  </td>
+                  <td className="py-2.5 px-3 text-right font-mono">
+                    {rowData.discount}
+                  </td>
+                  <td className="py-2.5 px-3 text-right font-semibold text-gray-900 font-mono">
+                    {calculateAmount(rowData).toFixed(2)}
+                  </td>
+                  <td className="py-2.5 px-3 text-center">
+                    <div className="flex items-center justify-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => handleEdit(rowData.id)}
+                        className="p-1.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-md shadow-xs cursor-pointer transition-colors"
+                        title="Edit"
+                      >
+                        <AppIcon className="pencil text-xs" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(rowData.id)}
+                        className="p-1.5 bg-red-500 hover:bg-red-600 text-white rounded-md shadow-xs cursor-pointer transition-colors"
+                        title="Delete"
+                      >
+                        <AppIcon className="trash text-xs" />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+
+          <tfoot className="bg-gray-50 border-t-2 border-gray-200 text-xs md:text-sm">
+            <tr>
+              <td colSpan={9} className="py-2 px-3 text-right font-semibold text-gray-600">
+                Total Amount:
+              </td>
+              <td colSpan={2} className="py-2 px-3 font-bold text-gray-900 font-mono">
+                {totalAmount().toFixed(2)}
+              </td>
+            </tr>
+            <tr>
+              <td colSpan={9} className="py-2 px-3 text-right font-semibold text-gray-600">
+                Previous Due:
+              </td>
+              <td colSpan={2} className="py-1.5 px-3">
+                <input
+                  type="number"
+                  value={prevDue}
+                  onChange={(e) => setPrevDue(Number(e.target.value))}
+                  className="w-36 px-2.5 py-1 text-sm bg-white border border-gray-300 rounded-md outline-none focus:border-blue-500 font-mono"
+                />
+              </td>
+            </tr>
+            <tr>
+              <td colSpan={9} className="py-2 px-3 text-right font-semibold text-gray-600">
+                Paid Amount:
+              </td>
+              <td colSpan={2} className="py-1.5 px-3">
+                <input
+                  type="number"
+                  value={paidAmount}
+                  onChange={(e) => setPaidAmount(Number(e.target.value))}
+                  className="w-36 px-2.5 py-1 text-sm bg-white border border-gray-300 rounded-md outline-none focus:border-blue-500 font-mono"
+                />
+              </td>
+            </tr>
+            <tr>
+              <td colSpan={9} className="py-2 px-3 text-right font-semibold text-gray-600">
+                Overall Discount:
+              </td>
+              <td colSpan={2} className="py-1.5 px-3">
+                <input
+                  type="number"
+                  value={overallDiscount}
+                  onChange={(e) => setOverallDiscount(Number(e.target.value))}
+                  className="w-36 px-2.5 py-1 text-sm bg-white border border-gray-300 rounded-md outline-none focus:border-blue-500 font-mono"
+                />
+              </td>
+            </tr>
+            <tr>
+              <td colSpan={9} className="py-2 px-3 text-right font-semibold text-gray-600">
+                Transport:
+              </td>
+              <td colSpan={2} className="py-1.5 px-3">
+                <input
+                  type="number"
+                  value={transport}
+                  onChange={(e) => setTransport(Number(e.target.value))}
+                  className="w-36 px-2.5 py-1 text-sm bg-white border border-gray-300 rounded-md outline-none focus:border-blue-500 font-mono"
+                />
+              </td>
+            </tr>
+            <tr className="bg-gray-100 border-t border-gray-300">
+              <td colSpan={9} className="py-2.5 px-3 text-right font-bold text-gray-800">
+                Grand Total:
+              </td>
+              <td colSpan={2} className="py-2.5 px-3 font-extrabold text-blue-700 font-mono">
+                {grandTotal().toFixed(2)}
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
   );
 };
 
-// ✅ PropTypes validation
 MemoTable.propTypes = {
   memos: PropTypes.arrayOf(
     PropTypes.shape({
@@ -178,7 +200,7 @@ MemoTable.propTypes = {
         .isRequired,
       discount: PropTypes.oneOfType([PropTypes.number, PropTypes.string])
         .isRequired,
-    })
+    }),
   ).isRequired,
   calculateAmount: PropTypes.func.isRequired,
   handleEdit: PropTypes.func.isRequired,
@@ -200,4 +222,5 @@ MemoTable.propTypes = {
     grandTotal: PropTypes.func.isRequired,
   }).isRequired,
 };
+
 export default MemoTable;

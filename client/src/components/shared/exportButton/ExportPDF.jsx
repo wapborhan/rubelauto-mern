@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { exportToPDF } from "./exportHelper";
+import AppIcon from "../AppIcon";
 
 const ExportPDF = ({
   data,
@@ -30,7 +31,7 @@ const ExportPDF = ({
       title="PDF ডকুমেন্ট ডাউনলোড করুন"
       className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-rose-700 bg-white hover:bg-rose-50 hover:text-rose-800 border border-rose-300 rounded-md shadow-xs disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-95"
     >
-      <i className={`pi ${loading ? "pi-spin pi-spinner" : "pi-file-pdf"} text-xs text-rose-600`}></i>
+      <AppIcon className={`${loading ? "-spin -spinner" : "-file-pdf"} text-xs text-rose-600`} />
       <span>PDF</span>
     </button>
   );

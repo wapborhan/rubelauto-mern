@@ -37,11 +37,11 @@ exports.createIncome = async (req, res, next) => {
 };
 
 exports.allIncome = async (req, res, next) => {
-  const { showroom } = req.query;
+  const { showroom, userType } = req.query;
 
   try {
     const data =
-      showroom === "Head Office"
+      userType === "admin" || showroom === "Head Office"
         ? await Income.find()
         : await Income.find({ showroom });
 

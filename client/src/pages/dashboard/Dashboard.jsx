@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import moment from "moment";
 import ShowroomDashboard from "./showroom/ShowroomDashboard";
 import PartsDashboard from "./parts/PartsDashboard";
+import AppIcon from "../../components/shared/AppIcon";
 
 const Dashboard = () => {
   const { showRoom, name, designation } = useSelector(
@@ -56,14 +57,14 @@ const Dashboard = () => {
           {/* Date & POS Quick Action */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2.5 shrink-0">
             <div className="bg-white/10 backdrop-blur-xs border border-white/15 px-3.5 py-2 rounded-xl text-xs flex items-center gap-2 text-slate-200">
-              <i className="pi pi-calendar text-blue-300"></i>
+              <AppIcon className="calendar text-blue-300" />
               <span>{moment().format("dddd, DD MMMM YYYY")}</span>
             </div>
             <Link
               to="/memo"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors"
             >
-              <i className="pi pi-receipt text-xs"></i>
+              <AppIcon className="receipt text-xs" />
               <span>ক্যাশ মেমো (POS)</span>
             </Link>
           </div>
@@ -83,7 +84,7 @@ const Dashboard = () => {
                 : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-gray-700/60"
             }`}
           >
-            <i className="pi pi-building text-xs"></i>
+            <AppIcon className="building text-xs" />
             <span>মোটরসাইকেল শোরুম ড্যাশবোর্ড</span>
             {activeTab === "showroom" && (
               <span className="w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
@@ -99,7 +100,7 @@ const Dashboard = () => {
                 : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-gray-700/60"
             }`}
           >
-            <i className="pi pi-cog text-xs"></i>
+            <AppIcon className="cog text-xs" />
             <span>যন্ত্রাংশ ও পার্টস ড্যাশবোর্ড</span>
             {activeTab === "parts" && (
               <span className="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>

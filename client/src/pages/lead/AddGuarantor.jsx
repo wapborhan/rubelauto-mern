@@ -1,35 +1,63 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
-import { Toast } from "primereact/toast";
-import { useSetGuarantorMutation, useGetSingleLeadQuery } from "../../redux/feature/api/leadApi";
+import Toast from "../../components/shared/Toast";
+import {
+  useSetGuarantorMutation,
+  useGetSingleLeadQuery,
+} from "../../redux/feature/api/leadApi";
 import Loading from "../../components/shared/Loading";
+import { validateBdMobileOrToast } from "../../utils/validateBdMobile";
+import AddressPicker from "../../components/shared/AddressPicker";
+import AppIcon from "../../components/shared/AppIcon";
 
 const AddGuarantor = () => {
   const toast = useRef(null);
   const { id } = useParams();
   const navigate = useNavigate();
+  const [gd1Address, setGd1Address] = useState("");
+  const [gd2Address, setGd2Address] = useState("");
 
-  const { data: singleLead, isLoading: isLeadLoading } = useGetSingleLeadQuery(id);
-  const [setGuarantor, { isLoading, isSuccess, isError, error }] = useSetGuarantorMutation();
+  const { data: singleLead, isLoading: isLeadLoading } =
+    useGetSingleLeadQuery(id);
+  const [setGuarantor, { isLoading, isSuccess, isError, error }] =
+    useSetGuarantorMutation();
 
   const lead = singleLead?.data;
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const form = e.target;
+    const gd1mobile = form.gd1mobile.value.trim();
+    const gd2mobile = form.gd2mobile.value.trim();
+
+    if (
+      !validateBdMobileOrToast(toast, gd1mobile, {
+        label: "১ম জামিনদারের মোবাইল নম্বর",
+      })
+    ) {
+      return;
+    }
+    if (
+      !validateBdMobileOrToast(toast, gd2mobile, {
+        required: false,
+        label: "২য় জামিনদারের মোবাইল নম্বর",
+      })
+    ) {
+      return;
+    }
 
     const inputData = {
       guarantor1: {
         name: form.gd1name.value.trim(),
         coname: form.gd1coname.value.trim(),
-        mobile: form.gd1mobile.value.trim(),
+        mobile: gd1mobile,
         nid: form.gd1nid.value.trim(),
         address: form.gd1address.value.trim(),
       },
       guarantor2: {
         name: form.gd2name.value.trim(),
         coname: form.gd2coname.value.trim(),
-        mobile: form.gd2mobile.value.trim(),
+        mobile: gd2mobile,
         nid: form.gd2nid.value.trim(),
         address: form.gd2address.value.trim(),
       },
@@ -55,7 +83,9 @@ const AddGuarantor = () => {
   useEffect(() => {
     if (isError) {
       const errorMsg =
-        error?.data?.message || error?.error || "জামিনদার যোগ করতে সমস্যা হয়েছে";
+        error?.data?.message ||
+        error?.error ||
+        "জামিনদার যোগ করতে সমস্যা হয়েছে";
       toast.current.show({
         severity: "error",
         summary: "ত্রুটি",
@@ -68,25 +98,29 @@ const AddGuarantor = () => {
   if (isLeadLoading) return <Loading />;
 
   return (
-    <div className="max-w-5xl mx-auto">
+    <div className="mx-auto">
       <Toast ref={toast} />
 
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
-            <i className="pi pi-shield text-blue-600 text-xl"></i>
+            <AppIcon className="shield text-blue-600 text-xl" />
             জামিনদার যোগ করুন (Add Guarantor)
           </h1>
           <p className="text-sm text-gray-500 mt-1">
-            গ্রাহক <span className="font-semibold text-gray-800">{lead?.name || "N/A"}</span> ({lead?.number || ""})-এর জন্য জামিনদারদের তথ্য এন্ট্রি করুন
+            গ্রাহক{" "}
+            <span className="font-semibold text-gray-800">
+              {lead?.name || "N/A"}
+            </span>{" "}
+            ({lead?.number || ""})-এর জন্য জামিনদারদের তথ্য এন্ট্রি করুন
           </p>
         </div>
         <Link
           to={`/contact/lead/view/${id}`}
           className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg shadow-sm hover:bg-gray-50 hover:text-gray-900 transition-colors"
         >
-          <i className="pi pi-arrow-left text-xs"></i>
+          <AppIcon className="arrow-left text-xs" />
           গ্রাহকের বিবরণ
         </Link>
       </div>
@@ -157,15 +191,12 @@ const AddGuarantor = () => {
                 />
               </div>
 
-              <div className="md:col-span-2">
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                  ঠিকানা
-                </label>
-                <input
-                  type="text"
+              <div className="md:col-span-2 lg:col-span-3">
+                <AddressPicker
                   name="gd1address"
-                  placeholder="গ্রাম, ডাকঘর, উপজেলা, জেলা"
-                  className="w-full px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none"
+                  value={gd1Address}
+                  onChange={setGd1Address}
+                  label="ঠিকানা"
                 />
               </div>
             </div>
@@ -231,15 +262,12 @@ const AddGuarantor = () => {
                 />
               </div>
 
-              <div className="md:col-span-2">
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                  ঠিকানা
-                </label>
-                <input
-                  type="text"
+              <div className="md:col-span-2 lg:col-span-3">
+                <AddressPicker
                   name="gd2address"
-                  placeholder="গ্রাম, ডাকঘর, উপজেলা, জেলা"
-                  className="w-full px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none"
+                  value={gd2Address}
+                  onChange={setGd2Address}
+                  label="ঠিকানা"
                 />
               </div>
             </div>
@@ -260,12 +288,12 @@ const AddGuarantor = () => {
             >
               {isLoading ? (
                 <>
-                  <i className="pi pi-spin pi-spinner text-sm"></i>
+                  <AppIcon className="animate-spin spinner text-sm" />
                   সংরক্ষণ করা হচ্ছে...
                 </>
               ) : (
                 <>
-                  <i className="pi pi-check text-sm"></i>
+                  <AppIcon className="check text-sm" />
                   জামিনদার সংরক্ষণ করুন
                 </>
               )}

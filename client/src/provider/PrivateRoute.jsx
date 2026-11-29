@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router";
 import PropTypes from "prop-types";
 import { useDispatch, useSelector } from "react-redux";
-import { Toast } from "primereact/toast";
+import Toast from "../components/shared/Toast";
 import Loading from "../components/shared/Loading";
 
 const PrivateRoute = ({ children }) => {

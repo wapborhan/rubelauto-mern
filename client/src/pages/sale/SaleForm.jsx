@@ -1,26 +1,37 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import DatePick from "../../components/shared/DatePick";
 import useProdType from "../../hooks/data/useProdType";
 import SearchAbleDropDown from "../../components/shared/SearchAbleDropDown";
-import { Toast } from "primereact/toast";
+import Toast from "../../components/shared/Toast";
 import { useGetLeadQuery } from "../../redux/feature/api/leadApi";
 import { useGetproductQuery } from "../../redux/feature/api/productApi";
 import { useGetPurchaseQuery } from "../../redux/feature/api/purchaseApi";
 import { useGetShowroomQuery } from "../../redux/feature/api/showroomApi";
 import { Link } from "react-router-dom";
+import AppIcon from "../../components/shared/AppIcon";
+
+const addDaysToDate = (baseDate, days) => {
+  const date = baseDate ? new Date(baseDate) : new Date();
+  date.setDate(date.getDate() + days);
+  return date;
+};
 
 const SaleForm = ({ status, postData, isSubmitting }) => {
   const toast = useRef(null);
   const [showroom, setShowroom] = useState(null);
 
   const [customerInfo, setCustomerInfo] = useState(null);
-  const [saledate, setSaleDate] = useState(new Date());
-  const [insdate, setInsdate] = useState(null);
+  const [saledate, setSaleDate] = useState(() => new Date());
+  const [insdate, setInsdate] = useState(() => addDaysToDate(new Date(), 30));
   const [conddate, setConddate] = useState(null);
 
   const [productType, setProductType] = useState(null);
   const [model, setModel] = useState(null);
   const [selectedEnCn, setSelectedEnCn] = useState(null);
+  // Easybike (EBK) combo state: EBB body + ABT/LBT battery
+  const [ebbModel, setEbbModel] = useState(null);
+  const [selectedEbbStock, setSelectedEbbStock] = useState(null);
+  const [selectedBatteryStock, setSelectedBatteryStock] = useState(null);
   const [saleprice, setSaleprice] = useState("");
   const [proCond, setProCond] = useState({ cond: "New" });
 
@@ -54,11 +65,24 @@ const SaleForm = ({ status, postData, isSubmitting }) => {
       return;
     }
 
-    if (!model || !selectedEnCn) {
+    const isEbk = (productType?.sku || "").toUpperCase() === "EBK";
+
+    if (isEbk) {
+      if (!ebbModel || !selectedEbbStock || !selectedBatteryStock) {
+        toast.current.show({
+          severity: "warn",
+          summary: "সতর্কতা",
+          detail:
+            "অনুগ্রহ করে ইজিবাইক বডি (EBB) এবং ব্যাটারি (ABT/LBT) উভয়ই নির্বাচন করুন",
+          life: 3000,
+        });
+        return;
+      }
+    } else if (!model || !selectedEnCn) {
       toast.current.show({
         severity: "warn",
         summary: "সতর্কতা",
-        detail: "অনুগ্রহ করে গাড়ির মডেল এবং ইঞ্জিন/চেসিস নির্বাচন করুন",
+        detail: "অনুগ্রহ করে গাড়ির মডেল এবং স্টক তথ্য নির্বাচন করুন",
         life: 3000,
       });
       return;
@@ -67,11 +91,33 @@ const SaleForm = ({ status, postData, isSubmitting }) => {
     const cardno = form.cardno.value.trim();
     const productCond = proCond?.cond || "New";
     const showRoom = showroom?.name || "";
-    const models = model?.modelName || "";
+    const models = isEbk
+      ? `${ebbModel?.modelName || selectedEbbStock?.modelName || "Easybike"} + ${selectedBatteryStock?.modelName || ""}`
+      : model?.modelName || "";
     const type = productType?.name || "";
-    const engine = selectedEnCn?.engine || "";
-    const color = selectedEnCn?.color || "";
-    const chassis = selectedEnCn?.chassis || "";
+    const engine = isEbk ? "" : selectedEnCn?.engine || "";
+    const motorNumber = isEbk ? "" : selectedEnCn?.motorNumber || "";
+    const color = isEbk
+      ? selectedEbbStock?.color || ""
+      : selectedEnCn?.color || "";
+    const chassis = isEbk
+      ? selectedEbbStock?.chassis || ""
+      : selectedEnCn?.chassis || "";
+    const btyCode = isEbk
+      ? selectedBatteryStock?.btyCode || ""
+      : selectedEnCn?.btyCode || "";
+    const ampereAh = isEbk
+      ? selectedBatteryStock?.ampereAh || ""
+      : selectedEnCn?.ampereAh || "";
+    const voltage = isEbk
+      ? selectedBatteryStock?.voltage || ""
+      : selectedEnCn?.voltage || "";
+    const stockId = isEbk
+      ? selectedEbbStock?._id || ""
+      : selectedEnCn?._id || "";
+    const batteryStockId = isEbk ? selectedBatteryStock?._id || "" : "";
+    const batteryType = isEbk ? selectedBatteryStock?.categories || "" : "";
+    const batteryModel = isEbk ? selectedBatteryStock?.modelName || "" : "";
     const dpamount = Number(form.dpamount.value) || 0;
     const finalSalePrice = Number(saleprice || form.saleprice?.value) || 0;
     const agrefee = Number(form.agrefee?.value) || 0;
@@ -107,7 +153,22 @@ const SaleForm = ({ status, postData, isSubmitting }) => {
       cardStatus: cardSts,
       customerInfo,
       leadsId: customerInfo?._id,
-      productInfo: { type, models, engine, chassis, color },
+      productInfo: {
+        type,
+        typeCode: productType?.sku || "",
+        models,
+        engine,
+        motorNumber,
+        chassis,
+        color,
+        btyCode,
+        ampereAh,
+        voltage,
+        stockId,
+        ...(batteryStockId
+          ? { batteryStockId, batteryType, batteryModel }
+          : {}),
+      },
       accountInfo: {
         saleprice: finalSalePrice,
         dpamount,
@@ -131,10 +192,104 @@ const SaleForm = ({ status, postData, isSubmitting }) => {
     ? product?.data?.filter((m) => m.typeCode === productType.sku)
     : [];
 
-  // Filter stock based on the model sku
+  // Filter stock based on the model sku and add display label for battery/ABT
   const filteredStock = model
-    ? stock?.data?.filter((s) => s.modelCode === model.sku)
+    ? (stock?.data || [])
+        .filter((s) => s.modelCode === model.sku)
+        .map((s) => ({
+          ...s,
+          abtLabel: `${s.ampereAh || ""} / ${s.voltage || ""} (স্টক: ${s.quantity ?? 1})`,
+        }))
     : [];
+
+  // Easybike (EBK) combo lists: EBB models/stocks + combined ABT/LBT battery stocks
+  const ebbModels = (product?.data || []).filter(
+    (m) => (m.typeCode || "").toUpperCase() === "EBB",
+  );
+  const filteredEbbStock = ebbModel
+    ? (stock?.data || []).filter((s) => s.modelCode === ebbModel.sku)
+    : [];
+  const combinedBatteryStock = (stock?.data || [])
+    .filter((s) => ["ABT", "LBT"].includes((s.categories || "").toUpperCase()))
+    .map((s) => ({
+      ...s,
+      batteryLabel:
+        (s.categories || "").toUpperCase() === "LBT"
+          ? `[LBT] ${s.modelName || ""} - ${s.btyCode || ""} (${s.ampereAh || ""}/${s.voltage || ""})`
+          : `[ABT] ${s.modelName || ""} - ${s.ampereAh || ""}/${s.voltage || ""} (স্টক: ${s.quantity ?? 1})`,
+    }));
+
+  const typeCode = (productType?.sku || "").toUpperCase();
+  const isEbk = typeCode === "EBK";
+
+  // Keep installment start date defaulted to sale date + 29 days when sale date changes
+  useEffect(() => {
+    if (saledate) {
+      setInsdate(addDaysToDate(saledate, 29));
+    }
+  }, [saledate]);
+
+  // Auto-calculate combined Sale Price (EBB + ABT/LBT) when EBK is selected
+  useEffect(() => {
+    if (!isEbk) return;
+    const priceKey = status === "cash" ? "cashPrice" : "creditPrice";
+    const ebbPrice = Number(ebbModel?.[priceKey]) || 0;
+    const batteryProduct = selectedBatteryStock?.modelCode
+      ? product?.data?.find((p) => p.sku === selectedBatteryStock.modelCode)
+      : null;
+    const batteryPrice = Number(batteryProduct?.[priceKey]) || 0;
+    const combinedPrice = ebbPrice + batteryPrice;
+    setSaleprice(combinedPrice > 0 ? combinedPrice : "");
+  }, [isEbk, ebbModel, selectedBatteryStock, product?.data, status]);
+
+  const stockPickerConfig =
+    typeCode === "MCE"
+      ? {
+          label: "মোটর নম্বর (স্টক থেকে)",
+          optLabel: "motorNumber",
+          placeHolder: "মোটর নং নির্বাচন করুন",
+          previewLabel: "চেসিস নম্বর ও রং",
+          previewValue: selectedEnCn
+            ? `${selectedEnCn.chassis || ""} (${selectedEnCn.color || ""})`
+            : "",
+        }
+      : typeCode === "EBB"
+        ? {
+            label: "চেসিস নম্বর (স্টক থেকে)",
+            optLabel: "chassis",
+            placeHolder: "চেসিস নং নির্বাচন করুন",
+            previewLabel: "রং (Color)",
+            previewValue: selectedEnCn?.color || "",
+          }
+        : typeCode === "ABT"
+          ? {
+              label: "ব্যাটারি স্টক (Ah / Voltage)",
+              optLabel: "abtLabel",
+              placeHolder: "ব্যাটারি নির্বাচন করুন",
+              previewLabel: "মডেল ও মজুদ পরিমাণ",
+              previewValue: selectedEnCn
+                ? `${selectedEnCn.modelName || ""} (মজুদ: ${selectedEnCn.quantity ?? 1})`
+                : "",
+            }
+          : typeCode === "LBT"
+            ? {
+                label: "ব্যাটারি কোড (BTY Code)",
+                optLabel: "btyCode",
+                placeHolder: "BTY Code নির্বাচন করুন",
+                previewLabel: "অ্যাম্পিয়ার, ভোল্টেজ ও মডেল",
+                previewValue: selectedEnCn
+                  ? `${selectedEnCn.ampereAh || ""} / ${selectedEnCn.voltage || ""} (${selectedEnCn.modelName || ""})`
+                  : "",
+              }
+            : {
+                label: "ইঞ্জিন নম্বর (স্টক থেকে)",
+                optLabel: "engine",
+                placeHolder: "ইঞ্জিন নং নির্বাচন করুন",
+                previewLabel: "চেসিস নম্বর ও রং",
+                previewValue: selectedEnCn
+                  ? `${selectedEnCn.chassis || ""} (${selectedEnCn.color || ""})`
+                  : "",
+              };
 
   // Format customer address safely
   const formattedAddress = customerInfo?.address
@@ -158,9 +313,7 @@ const SaleForm = ({ status, postData, isSubmitting }) => {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
-            <i
-              className={`pi ${status === "cash" ? "pi-shopping-cart text-emerald-600" : "pi-percentage text-blue-600"} text-xl`}
-            ></i>
+            <AppIcon className={`${status === "cash" ? "-shopping-cart text-emerald-600" : "-percentage text-blue-600"} text-xl`} />
             {status === "cash"
               ? "নতুন নগদ বিক্রয় (Cash Sale)"
               : "কিস্তিতে বিক্রয় (Hire Purchase / Credit Sale)"}
@@ -174,7 +327,7 @@ const SaleForm = ({ status, postData, isSubmitting }) => {
           to={`/customer/${status === "cash" ? "paid" : "running"}`}
           className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg shadow-sm hover:bg-gray-50 hover:text-gray-900 transition-colors"
         >
-          <i className="pi pi-arrow-left text-xs"></i>
+          <AppIcon className="arrow-left text-xs" />
           বিক্রয় তালিকা
         </Link>
       </div>
@@ -339,6 +492,10 @@ const SaleForm = ({ status, postData, isSubmitting }) => {
                     setProductType(found || null);
                     setModel(null);
                     setSelectedEnCn(null);
+                    setEbbModel(null);
+                    setSelectedEbbStock(null);
+                    setSelectedBatteryStock(null);
+                    setSaleprice("");
                   }}
                   className="w-full px-3.5 py-2 text-sm bg-gray-50/50 border border-gray-300 rounded-lg focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none"
                   required
@@ -346,75 +503,175 @@ const SaleForm = ({ status, postData, isSubmitting }) => {
                   <option value="">ক্যাটাগরি নির্বাচন করুন</option>
                   {(proTypeList || []).map((t) => (
                     <option key={t.sku || t.name} value={t.sku}>
-                      {t.name}
+                      {t.bn_name || t.name}
                     </option>
                   ))}
                 </select>
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                  গাড়ির মডেল <span className="text-red-500">*</span>
-                </label>
-                <select
-                  value={model?.sku || ""}
-                  onChange={(e) => {
-                    const found = filteredModel?.find(
-                      (m) => m.sku === e.target.value,
-                    );
-                    setModel(found || null);
-                    setSelectedEnCn(null);
-                    const defaultP =
-                      status === "cash" ? found?.cashPrice : found?.creditPrice;
-                    setSaleprice(defaultP || "");
-                  }}
-                  disabled={!productType}
-                  className="w-full px-3.5 py-2 text-sm bg-gray-50/50 border border-gray-300 rounded-lg focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none disabled:bg-gray-100 disabled:cursor-not-allowed"
-                  required
-                >
-                  <option value="">মডেল নির্বাচন করুন</option>
-                  {(filteredModel || []).map((m) => (
-                    <option key={m.sku} value={m.sku}>
-                      {m.modelName} ({m.sku})
-                    </option>
-                  ))}
-                </select>
-              </div>
+              {isEbk ? (
+                <>
+                  {/* 1. Easybike Body (EBB) Model */}
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                      ইজিবাইক বডি মডেল (EBB){" "}
+                      <span className="text-red-500">*</span>
+                    </label>
+                    <select
+                      value={ebbModel?.sku || ""}
+                      onChange={(e) => {
+                        const found = ebbModels.find(
+                          (m) => m.sku === e.target.value,
+                        );
+                        setEbbModel(found || null);
+                        setSelectedEbbStock(null);
+                      }}
+                      className="w-full px-3.5 py-2 text-sm bg-gray-50/50 border border-gray-300 rounded-lg focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none"
+                      required
+                    >
+                      <option value="">বডি মডেল নির্বাচন করুন</option>
+                      {ebbModels.map((m) => (
+                        <option key={m.sku} value={m.sku}>
+                          {m.modelName} ({m.sku})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                  ইঞ্জিন নম্বর (স্টক থেকে){" "}
-                  <span className="text-red-500">*</span>
-                </label>
-                <SearchAbleDropDown
-                  state={selectedEnCn}
-                  setState={setSelectedEnCn}
-                  data={filteredStock}
-                  requir={true}
-                  config={{
-                    optLabel: "engine",
-                    placeHolder: "ইঞ্জিন নং নির্বাচন করুন",
-                  }}
-                  disable={!model}
-                />
-              </div>
+                  {/* 2. Easybike Body (EBB) Stock by Chassis */}
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                      বডি চেসিস নম্বর (EBB স্টক){" "}
+                      <span className="text-red-500">*</span>
+                    </label>
+                    <SearchAbleDropDown
+                      state={selectedEbbStock}
+                      setState={setSelectedEbbStock}
+                      data={filteredEbbStock}
+                      requir={true}
+                      config={{
+                        optLabel: "chassis",
+                        placeHolder: "চেসিস নং নির্বাচন করুন",
+                      }}
+                      disable={!ebbModel}
+                    />
+                  </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                  চেসিস নম্বর ও রং
-                </label>
-                <input
-                  type="text"
-                  value={
-                    selectedEnCn
-                      ? `${selectedEnCn.chassis || ""} (${selectedEnCn.color || ""})`
-                      : ""
-                  }
-                  disabled
-                  placeholder="স্বয়ংক্রিয় নির্বাচন হবে"
-                  className="w-full px-3.5 py-2 text-sm bg-gray-100 border border-gray-200 rounded-lg text-gray-600 outline-none cursor-not-allowed font-mono"
-                />
-              </div>
+                  {/* EBB Color preview */}
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                      বডির রং (Color)
+                    </label>
+                    <input
+                      type="text"
+                      value={selectedEbbStock?.color || ""}
+                      disabled
+                      placeholder="স্বয়ংক্রিয় নির্বাচন হবে"
+                      className="w-full px-3.5 py-2 text-sm bg-gray-100 border border-gray-200 rounded-lg text-gray-600 outline-none cursor-not-allowed"
+                    />
+                  </div>
+
+                  {/* 3. Combined Battery (ABT or LBT) Stock */}
+                  <div className="md:col-span-2">
+                    <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                      ব্যাটারি নির্বাচন (ABT বা LBT স্টক থেকে){" "}
+                      <span className="text-red-500">*</span>
+                    </label>
+                    <SearchAbleDropDown
+                      state={selectedBatteryStock}
+                      setState={setSelectedBatteryStock}
+                      data={combinedBatteryStock}
+                      requir={true}
+                      config={{
+                        optLabel: "batteryLabel",
+                        placeHolder: "ব্যাটারি (ABT / LBT) নির্বাচন করুন",
+                      }}
+                    />
+                  </div>
+
+                  {/* Battery details preview */}
+                  <div className="md:col-span-2">
+                    <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                      নির্বাচিত ব্যাটারির বিবরণ
+                    </label>
+                    <input
+                      type="text"
+                      value={
+                        selectedBatteryStock
+                          ? `${selectedBatteryStock.categories || ""} | ${selectedBatteryStock.modelName || ""} | ${selectedBatteryStock.ampereAh || ""}/${selectedBatteryStock.voltage || ""}${selectedBatteryStock.btyCode ? ` | BTY: ${selectedBatteryStock.btyCode}` : ""}`
+                          : ""
+                      }
+                      disabled
+                      placeholder="স্বয়ংক্রিয় নির্বাচন হবে"
+                      className="w-full px-3.5 py-2 text-sm bg-gray-100 border border-gray-200 rounded-lg text-gray-600 outline-none cursor-not-allowed font-mono"
+                    />
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                      গাড়ির মডেল <span className="text-red-500">*</span>
+                    </label>
+                    <select
+                      value={model?.sku || ""}
+                      onChange={(e) => {
+                        const found = filteredModel?.find(
+                          (m) => m.sku === e.target.value,
+                        );
+                        setModel(found || null);
+                        setSelectedEnCn(null);
+                        const defaultP =
+                          status === "cash"
+                            ? found?.cashPrice
+                            : found?.creditPrice;
+                        setSaleprice(defaultP || "");
+                      }}
+                      disabled={!productType}
+                      className="w-full px-3.5 py-2 text-sm bg-gray-50/50 border border-gray-300 rounded-lg focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none disabled:bg-gray-100 disabled:cursor-not-allowed"
+                      required
+                    >
+                      <option value="">মডেল নির্বাচন করুন</option>
+                      {(filteredModel || []).map((m) => (
+                        <option key={m.sku} value={m.sku}>
+                          {m.modelName} ({m.sku})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                      {stockPickerConfig.label}{" "}
+                      <span className="text-red-500">*</span>
+                    </label>
+                    <SearchAbleDropDown
+                      state={selectedEnCn}
+                      setState={setSelectedEnCn}
+                      data={filteredStock}
+                      requir={true}
+                      config={{
+                        optLabel: stockPickerConfig.optLabel,
+                        placeHolder: stockPickerConfig.placeHolder,
+                      }}
+                      disable={!model}
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                      {stockPickerConfig.previewLabel}
+                    </label>
+                    <input
+                      type="text"
+                      value={stockPickerConfig.previewValue}
+                      disabled
+                      placeholder="স্বয়ংক্রিয় নির্বাচন হবে"
+                      className="w-full px-3.5 py-2 text-sm bg-gray-100 border border-gray-200 rounded-lg text-gray-600 outline-none cursor-not-allowed font-mono"
+                    />
+                  </div>
+                </>
+              )}
             </div>
           </div>
 
@@ -531,7 +788,8 @@ const SaleForm = ({ status, postData, isSubmitting }) => {
                       dateValue={insdate}
                       setDateValue={setInsdate}
                       iconShow={true}
-                      endDate={40}
+                      minDate={saledate || new Date()}
+                      maxDate={addDaysToDate(saledate, 29)}
                       requir={true}
                     />
                   </div>
@@ -597,12 +855,12 @@ const SaleForm = ({ status, postData, isSubmitting }) => {
             >
               {isSubmitting ? (
                 <>
-                  <i className="pi pi-spin pi-spinner text-sm"></i>
+                  <AppIcon className="animate-spin spinner text-sm" />
                   বিক্রয় সম্পন্ন হচ্ছে...
                 </>
               ) : (
                 <>
-                  <i className="pi pi-check text-sm"></i>
+                  <AppIcon className="check text-sm" />
                   বিক্রয় সম্পন্ন করুন
                 </>
               )}

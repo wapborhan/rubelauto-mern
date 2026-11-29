@@ -1,11 +1,12 @@
 import { useNavigate, Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
-import { Toast } from "primereact/toast";
+import Toast from "../../components/shared/Toast";
 import {
   useGetAccountQuery,
   useSetTransferMutation,
 } from "../../redux/feature/api/accountApi";
 import { useGetShowroomQuery } from "../../redux/feature/api/showroomApi";
+import AppIcon from "../../components/shared/AppIcon";
 
 const Transfer = () => {
   const toast = useRef(null);
@@ -114,7 +115,7 @@ const Transfer = () => {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
-            <i className="pi pi-arrows-h text-blue-600 text-xl"></i>
+            <AppIcon className="arrows-h text-blue-600 text-xl" />
             ব্যালেন্স স্থানান্তর (Transfer Balance)
           </h1>
           <p className="text-sm text-gray-500 mt-1">
@@ -125,7 +126,7 @@ const Transfer = () => {
           to="/account/list"
           className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg shadow-sm hover:bg-gray-50 hover:text-gray-900 transition-colors"
         >
-          <i className="pi pi-arrow-left text-xs"></i>
+          <AppIcon className="arrow-left text-xs" />
           অ্যাকাউন্ট তালিকা দেখুন
         </Link>
       </div>
@@ -141,7 +142,7 @@ const Transfer = () => {
                 <div className="flex items-center justify-between pb-3 mb-4 border-b border-red-100">
                   <div className="flex items-center gap-2">
                     <span className="flex items-center justify-center w-6 h-6 rounded-full bg-red-100 text-red-600 font-bold text-xs">
-                      <i className="pi pi-arrow-up-right text-xs"></i>
+                      <AppIcon className="arrow-up-right text-xs" />
                     </span>
                     <h2 className="text-sm font-bold text-gray-800">
                       প্রেরক (Send From)
@@ -223,7 +224,7 @@ const Transfer = () => {
                 <div className="flex items-center justify-between pb-3 mb-4 border-b border-green-100">
                   <div className="flex items-center gap-2">
                     <span className="flex items-center justify-center w-6 h-6 rounded-full bg-green-100 text-green-600 font-bold text-xs">
-                      <i className="pi pi-arrow-down-left text-xs"></i>
+                      <AppIcon className="arrow-down-left text-xs" />
                     </span>
                     <h2 className="text-sm font-bold text-gray-800">
                       প্রাপক (Received To)
@@ -339,12 +340,12 @@ const Transfer = () => {
             >
               {isLoading ? (
                 <>
-                  <i className="pi pi-spin pi-spinner text-sm"></i>
+                  <AppIcon className="animate-spin spinner text-sm" />
                   স্থানান্তর হচ্ছে...
                 </>
               ) : (
                 <>
-                  <i className="pi pi-check text-sm"></i>
+                  <AppIcon className="check text-sm" />
                   স্থানান্তর নিশ্চিত করুন
                 </>
               )}

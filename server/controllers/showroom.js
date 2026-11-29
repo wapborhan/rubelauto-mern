@@ -53,3 +53,71 @@ exports.createShowroom = async (req, res, next) => {
     });
   }
 };
+
+exports.singleShowroom = async (req, res, next) => {
+  try {
+    const showroom = await Showroom.findById(req.params.id);
+    if (!showroom) {
+      return res.status(404).json({
+        success: false,
+        status: 404,
+        message: "Showroom not found",
+        data: {},
+      });
+    }
+    res.status(200).json({
+      success: true,
+      status: 200,
+      message: "Showroom Found",
+      data: showroom,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      status: 500,
+      message: error.message,
+      data: {},
+    });
+  }
+};
+
+exports.updateShowroom = async (req, res, next) => {
+  try {
+    const { name, bn_name, code, address } = req.body;
+    const updatedShowroom = await Showroom.findByIdAndUpdate(
+      req.params.id,
+      {
+        $set: {
+          ...(name !== undefined ? { name } : {}),
+          ...(bn_name !== undefined ? { bn_name } : {}),
+          ...(code !== undefined ? { code } : {}),
+          ...(address !== undefined ? { address } : {}),
+        },
+      },
+      { new: true },
+    );
+
+    if (!updatedShowroom) {
+      return res.status(404).json({
+        success: false,
+        status: 404,
+        message: "Showroom not found",
+        data: {},
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      status: 200,
+      message: "Showroom Updated.",
+      data: updatedShowroom,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      status: 500,
+      message: error.message,
+      data: {},
+    });
+  }
+};

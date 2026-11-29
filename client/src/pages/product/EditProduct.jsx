@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { Toast } from "primereact/toast";
+import Toast from "../../components/shared/Toast";
 import useProdType from "../../hooks/data/useProdType";
 import Loading from "../../components/shared/Loading";
+
+import AppIcon from "../../components/shared/AppIcon";
 import {
   useGetSingleProductQuery,
   useSetUpdateProductMutation,
@@ -27,6 +29,7 @@ const EditProduct = () => {
   const [brandImg, setBrandImg] = useState("");
   const [brandName, setBrandName] = useState("");
   const [sku, setSku] = useState("");
+  const [typeCode, setTypeCode] = useState("");
   const [modelImg, setModelImg] = useState("");
   const [modelName, setModelName] = useState("");
   const [cashPrice, setCashPrice] = useState("");
@@ -41,6 +44,7 @@ const EditProduct = () => {
       setBrandImg(singleProduct.data.brandImg || "");
       setBrandName(singleProduct.data.brandName || "");
       setSku(singleProduct.data.sku || "");
+      setTypeCode(singleProduct.data.typeCode || "");
       setModelImg(singleProduct.data.modelImg || "");
       setModelName(singleProduct.data.modelName || "");
       setCashPrice(singleProduct.data.cashPrice || "");
@@ -48,7 +52,9 @@ const EditProduct = () => {
       if (proTypeList && singleProduct.data.typeCode) {
         setProdType(
           proTypeList.find(
-            (type) => type.sku === singleProduct.data.typeCode,
+            (type) =>
+              type.sku === singleProduct.data.typeCode ||
+              type.name === singleProduct.data.typeCode,
           ) || null,
         );
       }
@@ -65,7 +71,7 @@ const EditProduct = () => {
       modelName,
       cashPrice: Number(cashPrice) || 0,
       creditPrice: Number(creditPrice) || 0,
-      typeCode: prodType?.sku || "",
+      typeCode: prodType?.sku || typeCode,
       sku,
     };
 
@@ -104,14 +110,14 @@ const EditProduct = () => {
   }
 
   return (
-    <div className="max-w-5xl mx-auto">
+    <div className="mx-auto">
       <Toast ref={toast} />
 
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
-            <i className="pi pi-pencil text-blue-600 text-xl"></i>
+            <AppIcon className="pencil text-blue-600 text-xl" />
             পণ্য সম্পাদনা করুন (Edit Product)
           </h1>
           <p className="text-sm text-gray-500 mt-1">
@@ -122,7 +128,7 @@ const EditProduct = () => {
           to="/products/view"
           className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg shadow-sm hover:bg-gray-50 hover:text-gray-900 transition-colors"
         >
-          <i className="pi pi-arrow-left text-xs"></i>
+          <AppIcon className="arrow-left text-xs" />
           পণ্যের তালিকা দেখুন
         </Link>
       </div>
@@ -142,17 +148,17 @@ const EditProduct = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {/* ব্র্যান্ড নাম */}
+              {/* ব্র্যান্ড নাম (Read-only) */}
               <div>
                 <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-2">
-                  ব্র্যান্ড নাম (Brand)
+                  সরবরাহকারী / ব্র্যান্ড (Brand)
                 </label>
                 <input
                   type="text"
                   value={brandName}
-                  onChange={(e) => setBrandName(e.target.value)}
-                  placeholder="ব্র্যান্ডের নাম"
-                  className="w-full px-3.5 py-2 text-sm bg-gray-50/50 border border-gray-300 rounded-lg focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none"
+                  readOnly
+                  disabled
+                  className="w-full px-3.5 py-2 text-sm bg-gray-100 border border-gray-200 rounded-lg text-gray-600 cursor-not-allowed outline-none"
                 />
               </div>
 
@@ -176,7 +182,7 @@ const EditProduct = () => {
                   <option value="">ধরন নির্বাচন করুন</option>
                   {(proTypeList || []).map((type) => (
                     <option key={type.sku || type.name} value={type.sku}>
-                      {type.name}
+                      {type.bn_name || type.name} ({type.sku})
                     </option>
                   ))}
                 </select>
@@ -258,22 +264,8 @@ const EditProduct = () => {
                 />
               </div>
 
-              {/* ব্র্যান্ড লোগো URL */}
-              <div>
-                <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-2">
-                  ব্র্যান্ড লোগো URL
-                </label>
-                <input
-                  type="url"
-                  value={brandImg}
-                  onChange={(e) => setBrandImg(e.target.value)}
-                  placeholder="https://example.com/logo.png"
-                  className="w-full px-3.5 py-2 text-sm bg-gray-50/50 border border-gray-300 rounded-lg focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none"
-                />
-              </div>
-
               {/* মডেল ছবি URL */}
-              <div className="md:col-span-2">
+              <div className="md:col-span-3">
                 <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-2">
                   মডেলের ছবি URL (Photo URL)
                 </label>
@@ -303,12 +295,12 @@ const EditProduct = () => {
             >
               {isUpdating ? (
                 <>
-                  <i className="pi pi-spin pi-spinner text-sm"></i>
+                  <AppIcon className="animate-spin spinner text-sm" />
                   আপডেট হচ্ছে...
                 </>
               ) : (
                 <>
-                  <i className="pi pi-check text-sm"></i>
+                  <AppIcon className="check text-sm" />
                   আপডেট সংরক্ষণ করুন
                 </>
               )}

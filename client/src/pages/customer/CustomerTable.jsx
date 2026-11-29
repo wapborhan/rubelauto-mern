@@ -6,6 +6,7 @@ import {
   calculateSummaryTotals,
 } from "./customerCalculations";
 import SeizedBack from "./seized/SeizedBack";
+import AppIcon from "../../components/shared/AppIcon";
 
 const CustomerTable = ({ data = [], path = "running", isLoading = false }) => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -37,7 +38,7 @@ const CustomerTable = ({ data = [], path = "running", isLoading = false }) => {
   if (isLoading) {
     return (
       <div className="bg-white border border-gray-200 border-t-0 p-12 text-center">
-        <i className="pi pi-spin pi-spinner text-3xl text-blue-600 mb-3 block"></i>
+        <AppIcon className="animate-spin spinner text-3xl text-blue-600 mb-3 block" />
         <p className="text-sm font-medium text-gray-500">
           ডাটা লোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...
         </p>
@@ -73,7 +74,7 @@ const CustomerTable = ({ data = [], path = "running", isLoading = false }) => {
             {paginatedData.length === 0 ? (
               <tr>
                 <td colSpan={12} className="py-12 text-center text-gray-400">
-                  <i className="pi pi-inbox text-3xl mb-2 block"></i>
+                  <AppIcon className="inbox text-3xl mb-2 block" />
                   কোনো কাস্টমার বা বিক্রয় তথ্য পাওয়া যায়নি
                 </td>
               </tr>
@@ -210,7 +211,7 @@ const CustomerTable = ({ data = [], path = "running", isLoading = false }) => {
                             className="p-1.5 text-blue-600 hover:text-white hover:bg-blue-600 rounded border border-blue-200 transition-colors"
                             title="বিস্তারিত বিবরণ"
                           >
-                            <i className="pi pi-eye text-xs"></i>
+                            <AppIcon className="eye text-xs" />
                           </Link>
                         )}
 
@@ -222,7 +223,7 @@ const CustomerTable = ({ data = [], path = "running", isLoading = false }) => {
                               className="p-1.5 text-emerald-600 hover:text-white hover:bg-emerald-600 rounded border border-emerald-200 transition-colors"
                               title="কিস্তির টাকা জমা নিন"
                             >
-                              <i className="pi pi-money-bill text-xs"></i>
+                              <AppIcon className="money-bill text-xs" />
                             </Link>
 
                             <Link
@@ -230,7 +231,7 @@ const CustomerTable = ({ data = [], path = "running", isLoading = false }) => {
                               className="p-1.5 text-amber-600 hover:text-white hover:bg-amber-600 rounded border border-amber-200 transition-colors"
                               title="গাড়ি জব্দ করুন"
                             >
-                              <i className="pi pi-lock text-xs"></i>
+                              <AppIcon className="lock text-xs" />
                             </Link>
                           </>
                         )}
@@ -242,7 +243,7 @@ const CustomerTable = ({ data = [], path = "running", isLoading = false }) => {
                             className="p-1.5 text-purple-600 hover:text-white hover:bg-purple-600 rounded border border-purple-200 transition-colors"
                             title="পরিশোধিত তালিকাভুক্ত করুন"
                           >
-                            <i className="pi pi-check-circle text-xs"></i>
+                            <AppIcon className="check-circle text-xs" />
                           </Link>
                         )}
 

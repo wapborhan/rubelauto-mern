@@ -23,14 +23,26 @@ exports.allStock = async (req, res, next) => {
 exports.createStock = async (req, res, next) => {
   try {
     const stockData = req.body;
-    const { engine, chassis } = stockData;
+    const { engine, motorNumber, chassis, btyCode } = stockData;
 
-    const existingProduct = await Stocks.findOne({ engine, chassis });
+    let duplicateQuery = null;
+    if (engine && chassis) {
+      duplicateQuery = { engine, chassis };
+    } else if (motorNumber && chassis) {
+      duplicateQuery = { motorNumber, chassis };
+    } else if (chassis) {
+      duplicateQuery = { chassis };
+    } else if (btyCode) {
+      duplicateQuery = { btyCode };
+    }
 
-    if (existingProduct) {
-      return res.status(400).json({
-        message: "A product with this engine and chassis already exists.",
-      });
+    if (duplicateQuery) {
+      const existingProduct = await Stocks.findOne(duplicateQuery);
+      if (existingProduct) {
+        return res.status(400).json({
+          message: "A product with this identification already exists.",
+        });
+      }
     }
     const newStock = new Stocks(stockData);
     const data = await newStock.save();

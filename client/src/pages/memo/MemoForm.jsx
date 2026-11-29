@@ -1,7 +1,7 @@
-import { Button } from "primereact/button";
 import { useForm } from "react-hook-form";
 import PropTypes from "prop-types";
 import { useEffect } from "react";
+import AppIcon from "../../components/shared/AppIcon";
 
 const MemoForm = ({ onSave, editProduct, resetEdit }) => {
   const {
@@ -184,7 +184,7 @@ const MemoForm = ({ onSave, editProduct, resetEdit }) => {
             type="submit"
             className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition-all"
           >
-            <i className={`pi ${editProduct ? "pi-check" : "pi-plus"} text-xs`}></i>
+            <AppIcon className={`${editProduct ? "-check" : "-plus"} text-xs`} />
             {editProduct ? "আপডেট" : "আইটেম যোগ"}
           </button>
           {editProduct && (

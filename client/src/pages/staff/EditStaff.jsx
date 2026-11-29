@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
-import { Toast } from "primereact/toast";
+import Toast from "../../components/shared/Toast";
 import { useSelector } from "react-redux";
 import useBloodGroupList from "../../hooks/data/useBloodGroupList";
 import { useGetShowroomQuery } from "../../redux/feature/api/showroomApi";
@@ -11,6 +11,8 @@ import {
   useSetUpdateUserMutation,
 } from "../../redux/feature/api/userApi";
 import Loading from "../../components/shared/Loading";
+import { bdMobileRegisterRule } from "../../utils/validateBdMobile";
+import AddressPicker from "../../components/shared/AddressPicker";
 
 const EditStaff = () => {
   const toast = useRef(null);
@@ -21,8 +23,10 @@ const EditStaff = () => {
 
   const [bloodGroupList] = useBloodGroupList();
   const [designationList] = useDesignationList();
-  const { data: showRooms, isLoading: isShowroomLoading } = useGetShowroomQuery();
-  const { data: userData, isLoading: isUserLoading } = useGetUserByEmailQuery(email);
+  const { data: showRooms, isLoading: isShowroomLoading } =
+    useGetShowroomQuery();
+  const { data: userData, isLoading: isUserLoading } =
+    useGetUserByEmailQuery(email);
   const [setUser, { isLoading: isUpdating, isSuccess, isError, error }] =
     useSetUpdateUserMutation();
 
@@ -36,6 +40,8 @@ const EditStaff = () => {
   const {
     handleSubmit,
     register,
+    setValue,
+    watch,
     formState: { errors },
   } = useForm();
 
@@ -43,22 +49,23 @@ const EditStaff = () => {
   useEffect(() => {
     if (user) {
       setUserRole(user.userType || "user");
+      setValue("address", user.address || "");
 
       if (bloodGroupList?.length) {
         const bg = bloodGroupList.find(
-          (b) => b.code === user.bloodGroup || b.name === user.bloodGroup
+          (b) => b.code === user.bloodGroup || b.name === user.bloodGroup,
         );
         if (bg) setBloodGroup(bg);
       }
       if (designationList?.length) {
         const des = designationList.find(
-          (d) => d.code === user.designation || d.name === user.designation
+          (d) => d.code === user.designation || d.name === user.designation,
         );
         if (des) setDesignation(des);
       }
       if (showRooms?.length) {
         const sr = showRooms.find(
-          (s) => s.name === user.showRoom || s.code === user.showRoom
+          (s) => s.name === user.showRoom || s.code === user.showRoom,
         );
         if (sr) setShowRoom(sr);
       }
@@ -72,9 +79,11 @@ const EditStaff = () => {
       photo: formData.photoURL?.trim() || user?.photo || "",
       mobile: formData.mobile.trim(),
       showRoom: showRoom?.name || user?.showRoom || "",
-      designation: designation?.code || designation?.name || user?.designation || "",
+      designation:
+        designation?.code || designation?.name || user?.designation || "",
       address: formData.address.trim(),
-      bloodGroup: bloodGroup?.code || bloodGroup?.name || user?.bloodGroup || "",
+      bloodGroup:
+        bloodGroup?.code || bloodGroup?.name || user?.bloodGroup || "",
       userType: userRole,
       isUpdated: userRole !== "user",
     };
@@ -91,7 +100,7 @@ const EditStaff = () => {
         life: 2000,
       });
       setTimeout(() => {
-        navigate("/staff/view");
+        navigate("/staff");
       }, 1500);
     }
   }, [isSuccess, navigate]);
@@ -99,7 +108,9 @@ const EditStaff = () => {
   useEffect(() => {
     if (isError) {
       const errorMsg =
-        error?.data?.message || error?.error || "স্টাফ তথ্য আপডেট করতে সমস্যা হয়েছে";
+        error?.data?.message ||
+        error?.error ||
+        "স্টাফ তথ্য আপডেট করতে সমস্যা হয়েছে";
       toast.current.show({
         severity: "error",
         summary: "ত্রুটি",
@@ -131,9 +142,12 @@ const EditStaff = () => {
             />
           </svg>
         </div>
-        <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">অননুমোদিত অ্যাক্সেস</h2>
+        <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">
+          অননুমোদিত অ্যাক্সেস
+        </h2>
         <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
-          কেবলমাত্র <strong>সিস্টেম অ্যাডমিন</strong> কর্মকর্তা ও স্টাফদের রোল পরিবর্তন এবং অনুমোদন করতে পারবেন।
+          কেবলমাত্র <strong>সিস্টেম অ্যাডমিন</strong> কর্মকর্তা ও স্টাফদের রোল
+          পরিবর্তন এবং অনুমোদন করতে পারবেন।
         </p>
         <button
           onClick={() => navigate("/dashboard")}
@@ -146,7 +160,7 @@ const EditStaff = () => {
   }
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6 pb-12">
+    <div className="mx-auto space-y-6 pb-12">
       <Toast ref={toast} />
 
       {/* Header */}
@@ -156,11 +170,12 @@ const EditStaff = () => {
             <span>স্টাফ প্রোফাইল ও ভূমিকা সম্পাদনা</span>
           </h1>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-            কর্মকর্তা ও কর্মচারীদের রোল, পদবী, শোরুম শাখা ও ব্যক্তিগত তথ্য নির্ধারণ করুন
+            কর্মকর্তা ও কর্মচারীদের রোল, পদবী, শোরুম শাখা ও ব্যক্তিগত তথ্য
+            নির্ধারণ করুন
           </p>
         </div>
         <Link
-          to="/staff/view"
+          to="/staff"
           className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
         >
           <svg
@@ -183,7 +198,10 @@ const EditStaff = () => {
 
       {/* Form Card */}
       <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800 overflow-hidden transition-colors">
-        <form onSubmit={handleSubmit(onSubmit)} className="p-6 md:p-8 space-y-8">
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="p-6 md:p-8 space-y-8"
+        >
           {/* Section 1: রোল ও অ্যাক্সেস নিয়ন্ত্রণ (Admin Only) */}
           <div className="p-5 rounded-2xl bg-gradient-to-r from-blue-50/70 via-indigo-50/50 to-sky-50/70 dark:from-blue-950/40 dark:via-indigo-950/30 dark:to-sky-950/40 border border-blue-200/80 dark:border-blue-900/50 space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-blue-200/50 dark:border-blue-900/40">
@@ -196,7 +214,8 @@ const EditStaff = () => {
                     অ্যাকাউন্ট ভূমিকা / রোল (Role & Permission)
                   </h2>
                   <p className="text-[11px] text-blue-700 dark:text-blue-400">
-                    অ্যাডমিন ব্যতীত অন্য কোনো স্টাফ এই রোল পরিবর্তন করতে পারবে না
+                    অ্যাডমিন ব্যতীত অন্য কোনো স্টাফ এই রোল পরিবর্তন করতে পারবে
+                    না
                   </p>
                 </div>
               </div>
@@ -221,31 +240,41 @@ const EditStaff = () => {
 
             <div className="pt-1 max-w-xl">
               <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
-                সিস্টেমের ভূমিকা / রোল (User Role) <span className="text-red-500">*</span>
+                সিস্টেমের ভূমিকা / রোল (User Role){" "}
+                <span className="text-red-500">*</span>
               </label>
               <select
                 value={userRole}
                 onChange={(e) => setUserRole(e.target.value)}
                 className="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white dark:bg-gray-800 border border-blue-300 dark:border-gray-700 rounded-xl focus:border-blue-600 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-950 font-semibold text-gray-800 dark:text-gray-100 outline-none shadow-sm"
               >
-                <option value="user">ব্যবহারকারী — অননুমোদিত (Pending User)</option>
-                <option value="staff">স্টাফ — শোরুম ও অপারেশনাল অ্যাক্সেস (Staff)</option>
-                <option value="admin">সিস্টেম অ্যাডমিন — সকল পারমিশন (Admin)</option>
+                <option value="user">
+                  ব্যবহারকারী — অননুমোদিত (Pending User)
+                </option>
+                <option value="staff">
+                  স্টাফ — শোরুম ও অপারেশনাল অ্যাক্সেস (Staff)
+                </option>
+                <option value="admin">
+                  সিস্টেম অ্যাডমিন — সকল পারমিশন (Admin)
+                </option>
               </select>
               <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-1.5">
                 {userRole === "user" && (
                   <span className="text-amber-700 dark:text-amber-400 font-medium flex items-center gap-1">
-                    <span>⚠️</span> অননুমোদিত: এই ইউজার ড্যাশবোর্ডে প্রবেশ করতে পারবে না (Permission পেজে রিডাইরেক্ট হবে)।
+                    <span>⚠️</span> অননুমোদিত: এই ইউজার ড্যাশবোর্ডে প্রবেশ করতে
+                    পারবে না (Permission পেজে রিডাইরেক্ট হবে)।
                   </span>
                 )}
                 {userRole === "staff" && (
                   <span className="text-emerald-700 dark:text-emerald-400 font-medium flex items-center gap-1">
-                    <span>✓</span> স্টাফ: ড্যাশবোর্ড, সেলস, কাস্টমার, স্টক ও নির্ধারিত শোরুমের কাজ করতে পারবে।
+                    <span>✓</span> স্টাফ: ড্যাশবোর্ড, সেলস, কাস্টমার, স্টক ও
+                    নির্ধারিত শোরুমের কাজ করতে পারবে।
                   </span>
                 )}
                 {userRole === "admin" && (
                   <span className="text-blue-700 dark:text-blue-400 font-bold flex items-center gap-1">
-                    <span>★</span> অ্যাডমিন: সম্পূর্ণ সিস্টেম, ইউজার অনুমোদন ও সেটিংস পরিবর্তনের পূর্ণ অনুমতি পাবে।
+                    <span>★</span> অ্যাডমিন: সম্পূর্ণ সিস্টেম, ইউজার অনুমোদন ও
+                    সেটিংস পরিবর্তনের পূর্ণ অনুমতি পাবে।
                   </span>
                 )}
               </p>
@@ -302,7 +331,7 @@ const EditStaff = () => {
                   type="tel"
                   defaultValue={user?.mobile || ""}
                   placeholder="017XXXXXXXX"
-                  {...register("mobile", { required: "মোবাইল নম্বর আবশ্যক" })}
+                  {...register("mobile", bdMobileRegisterRule(true))}
                   className="w-full px-3.5 py-2 text-xs sm:text-sm bg-gray-50/50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-gray-100 rounded-lg focus:bg-white dark:focus:bg-gray-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all outline-none"
                 />
                 {errors.mobile && (
@@ -319,15 +348,20 @@ const EditStaff = () => {
                 <select
                   value={bloodGroup?.code || user?.bloodGroup || ""}
                   onChange={(e) => {
-                    const found = bloodGroupList?.find((b) => b.code === e.target.value);
-                    setBloodGroup(found || (e.target.value ? { code: e.target.value } : null));
+                    const found = bloodGroupList?.find(
+                      (b) => b.code === e.target.value,
+                    );
+                    setBloodGroup(
+                      found ||
+                        (e.target.value ? { code: e.target.value } : null),
+                    );
                   }}
                   className="w-full px-3.5 py-2 text-xs sm:text-sm bg-gray-50/50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 rounded-lg focus:bg-white dark:focus:bg-gray-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all outline-none"
                 >
                   <option value="">রক্তের গ্রুপ নির্বাচন করুন</option>
                   {(bloodGroupList || []).map((bg) => (
                     <option key={bg.code} value={bg.code}>
-                      {bg.name}
+                      {bg.bn_name || bg.name}
                     </option>
                   ))}
                 </select>
@@ -347,15 +381,17 @@ const EditStaff = () => {
               </div>
 
               <div className="md:col-span-2 lg:col-span-3">
-                <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
-                  ঠিকানা <span className="text-red-500">*</span>
-                </label>
-                <textarea
-                  rows={2}
-                  defaultValue={user?.address || ""}
-                  placeholder="স্থায়ী বা বর্তমান ঠিকানা"
+                <input
+                  type="hidden"
                   {...register("address", { required: "ঠিকানা আবশ্যক" })}
-                  className="w-full px-3.5 py-2 text-xs sm:text-sm bg-gray-50/50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-gray-100 rounded-lg focus:bg-white dark:focus:bg-gray-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all outline-none resize-none"
+                />
+                <AddressPicker
+                  value={watch("address") || ""}
+                  onChange={(val) =>
+                    setValue("address", val, { shouldValidate: true })
+                  }
+                  required={true}
+                  label="ঠিকানা"
                 />
                 {errors.address && (
                   <span className="text-xs text-red-500 mt-1 block">
@@ -385,8 +421,13 @@ const EditStaff = () => {
                 <select
                   value={showRoom?.name || user?.showRoom || ""}
                   onChange={(e) => {
-                    const found = showRooms?.find((s) => s.name === e.target.value);
-                    setShowRoom(found || (e.target.value ? { name: e.target.value } : null));
+                    const found = showRooms?.find(
+                      (s) => s.name === e.target.value,
+                    );
+                    setShowRoom(
+                      found ||
+                        (e.target.value ? { name: e.target.value } : null),
+                    );
                   }}
                   className="w-full px-3.5 py-2 text-xs sm:text-sm bg-gray-50/50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 rounded-lg focus:bg-white dark:focus:bg-gray-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all outline-none"
                   required
@@ -407,8 +448,13 @@ const EditStaff = () => {
                 <select
                   value={designation?.code || user?.designation || ""}
                   onChange={(e) => {
-                    const found = designationList?.find((d) => d.code === e.target.value);
-                    setDesignation(found || (e.target.value ? { code: e.target.value } : null));
+                    const found = designationList?.find(
+                      (d) => d.code === e.target.value,
+                    );
+                    setDesignation(
+                      found ||
+                        (e.target.value ? { code: e.target.value } : null),
+                    );
                   }}
                   className="w-full px-3.5 py-2 text-xs sm:text-sm bg-gray-50/50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 rounded-lg focus:bg-white dark:focus:bg-gray-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all outline-none"
                   required
@@ -416,7 +462,7 @@ const EditStaff = () => {
                   <option value="">পদবী নির্বাচন করুন</option>
                   {(designationList || []).map((des) => (
                     <option key={des.code} value={des.code}>
-                      {des.name}
+                      {des.bn_name || des.name}
                     </option>
                   ))}
                 </select>
@@ -427,7 +473,7 @@ const EditStaff = () => {
           {/* Form Actions */}
           <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-100 dark:border-gray-800">
             <Link
-              to="/staff/view"
+              to="/staff"
               className="px-5 py-2.5 text-xs sm:text-sm font-semibold text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
             >
               বাতিল

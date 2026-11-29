@@ -3,6 +3,7 @@ import { useParams, useNavigate, Link } from "react-router-dom";
 import moment from "moment";
 import { useGetSingleLeadQuery } from "../../redux/feature/api/leadApi";
 import Loading from "../../components/shared/Loading";
+import AppIcon from "../../components/shared/AppIcon";
 
 const LeadDetails = () => {
   const { id } = useParams();
@@ -83,7 +84,7 @@ const LeadDetails = () => {
     return (
       <div className="max-w-xl mx-auto my-12 p-8 bg-white rounded-2xl border border-gray-200 text-center shadow-sm">
         <div className="w-16 h-16 rounded-full bg-red-50 text-red-600 flex items-center justify-center mx-auto text-2xl mb-4">
-          <i className="pi pi-exclamation-triangle"></i>
+          <AppIcon className="exclamation-triangle" />
         </div>
         <h3 className="text-xl font-bold text-gray-800">
           লিডের তথ্য পাওয়া যায়নি
@@ -97,7 +98,7 @@ const LeadDetails = () => {
             onClick={() => navigate(-1)}
             className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow transition-colors cursor-pointer"
           >
-            <i className="pi pi-arrow-left text-xs"></i>
+            <AppIcon className="arrow-left text-xs" />
             পেছনে ফিরে যান
           </button>
         </div>
@@ -178,7 +179,7 @@ const LeadDetails = () => {
             className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg border border-gray-300 transition-colors cursor-pointer"
             title="পূর্ববর্তী পেজে ফিরে যান"
           >
-            <i className="pi pi-arrow-left text-xs"></i>
+            <AppIcon className="arrow-left text-xs" />
             <span>পেছনে যান</span>
           </button>
           <div>
@@ -200,7 +201,7 @@ const LeadDetails = () => {
             to={`/contact/lead/edit/${id}`}
             className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-gray-700 bg-white hover:bg-gray-50 rounded-lg border border-gray-300 shadow-2xs transition-colors"
           >
-            <i className="pi pi-user-edit text-blue-600"></i>
+            <AppIcon className="user-edit text-blue-600" />
             <span>লিড সম্পাদনা</span>
           </Link>
 
@@ -213,7 +214,7 @@ const LeadDetails = () => {
             }
             className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg border border-indigo-200 shadow-2xs transition-colors"
           >
-            <i className="pi pi-users text-indigo-600"></i>
+            <AppIcon className="users text-indigo-600" />
             <span>{hasGuarantors ? "জামিনদার সম্পাদনা" : "+ জামিনদার যোগ"}</span>
           </Link>
 
@@ -222,7 +223,7 @@ const LeadDetails = () => {
             to="/sale/credit"
             className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-sm transition-colors"
           >
-            <i className="pi pi-shopping-cart text-xs"></i>
+            <AppIcon className="shopping-cart text-xs" />
             <span>বিক্রয়ে রূপান্তর</span>
           </Link>
 
@@ -232,7 +233,7 @@ const LeadDetails = () => {
             onClick={handlePrint}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition-colors cursor-pointer"
           >
-            <i className="pi pi-print text-xs"></i>
+            <AppIcon className="print text-xs" />
             <span>প্রিন্ট</span>
           </button>
         </div>
@@ -250,13 +251,13 @@ const LeadDetails = () => {
                 <span
                   className={`inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full border ${badgeInfo.bg}`}
                 >
-                  <i className={`pi ${badgeInfo.icon} text-[10px]`}></i>
+                  <AppIcon className={`${badgeInfo.icon} text-[10px]`} />
                   {badgeInfo.label}
                 </span>
 
                 {lead.location && (
                   <span className="text-xs bg-white/15 px-2.5 py-0.5 rounded-full border border-white/20 print:border-gray-400 print:text-black print:bg-transparent">
-                    <i className="pi pi-map-marker mr-1 text-[10px]"></i>
+                    <AppIcon className="map-marker mr-1 text-[10px]" />
                     {lead.location}
                   </span>
                 )}
@@ -279,7 +280,7 @@ const LeadDetails = () => {
                 href={`tel:${lead.number}`}
                 className="bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-1.5 rounded-xl flex items-center gap-2 transition-colors print:bg-transparent print:border-gray-300 print:text-black"
               >
-                <i className="pi pi-phone text-emerald-400 print:hidden"></i>
+                <AppIcon className="phone text-emerald-400 print:hidden" />
                 <span className="font-mono font-bold text-white print:text-black">
                   {lead.number}
                 </span>
@@ -327,7 +328,7 @@ const LeadDetails = () => {
           <div className="px-4 py-3 bg-blue-50/60 border-b border-gray-200 flex items-center justify-between print:bg-gray-100 print:py-1.5 print:px-2.5">
             <div className="flex items-center gap-2">
               <span className="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs print:hidden">
-                <i className="pi pi-user"></i>
+                <AppIcon className="user" />
               </span>
               <h4 className="font-bold text-gray-800 text-sm print:text-xs">
                 গ্রাহকের ব্যক্তিগত ও যোগাযোগের তথ্য
@@ -338,7 +339,7 @@ const LeadDetails = () => {
               className="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 print:hidden"
             >
               <span>সম্পাদনা</span>
-              <i className="pi pi-pencil text-[10px]"></i>
+              <AppIcon className="pencil text-[10px]" />
             </Link>
           </div>
 
@@ -395,7 +396,7 @@ const LeadDetails = () => {
           <div className="px-4 py-3 bg-emerald-50/60 border-b border-gray-200 flex items-center justify-between print:bg-gray-100 print:py-1.5 print:px-2.5">
             <div className="flex items-center gap-2">
               <span className="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs print:hidden">
-                <i className="pi pi-map"></i>
+                <AppIcon className="map" />
               </span>
               <h4 className="font-bold text-gray-800 text-sm print:text-xs">
                 ঠিকানা ও ভৌগোলিক বিবরণী
@@ -461,7 +462,7 @@ const LeadDetails = () => {
             }
             className="no-print inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg border border-indigo-200 transition-colors"
           >
-            <i className={`pi ${hasGuarantors ? "pi-pencil" : "pi-plus"} text-xs`}></i>
+            <AppIcon className={`${hasGuarantors ? "-pencil" : "-plus"} text-xs`} />
             <span>{hasGuarantors ? "জামিনদার তথ্য সম্পাদনা" : "+ জামিনদার যোগ করুন"}</span>
           </Link>
         </div>
@@ -583,7 +584,7 @@ const LeadDetails = () => {
         ) : (
           <div className="bg-white rounded-xl border-2 border-dashed border-gray-300 p-8 text-center">
             <div className="w-12 h-12 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto text-xl mb-3">
-              <i className="pi pi-users"></i>
+              <AppIcon className="users" />
             </div>
             <h4 className="font-bold text-gray-800 text-sm">
               এই লিডের কোনো জামিনদার যুক্ত করা নেই
@@ -596,7 +597,7 @@ const LeadDetails = () => {
                 to={`/contact/lead/add/guarantor/${id}`}
                 className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition-colors"
               >
-                <i className="pi pi-plus text-xs"></i>
+                <AppIcon className="plus text-xs" />
                 জামিনদার যোগ করুন
               </Link>
             </div>
@@ -608,7 +609,7 @@ const LeadDetails = () => {
       <div className="no-print bg-gradient-to-r from-emerald-900 via-teal-900 to-cyan-900 text-white rounded-xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-xl bg-white/10 text-emerald-300 flex items-center justify-center text-xl shrink-0 border border-white/20">
-            <i className="pi pi-shopping-bag"></i>
+            <AppIcon className="shopping-bag" />
           </div>
           <div>
             <h4 className="font-bold text-sm md:text-base">
@@ -625,14 +626,14 @@ const LeadDetails = () => {
             to="/sale/credit"
             className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-bold bg-white text-emerald-900 hover:bg-emerald-50 rounded-lg shadow transition-colors"
           >
-            <i className="pi pi-percentage text-xs"></i>
+            <AppIcon className="percentage text-xs" />
             কিস্তিতে বিক্রয়
           </Link>
           <Link
             to="/sale/cash"
             className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-white rounded-lg shadow transition-colors"
           >
-            <i className="pi pi-wallet text-xs"></i>
+            <AppIcon className="wallet text-xs" />
             নগদ বিক্রয়
           </Link>
         </div>

@@ -5,6 +5,8 @@ import { useGetPartsPurchaseQuery } from "../../../redux/feature/api/purchaseApi
 import { useGetSupplierQuery } from "../../../redux/feature/api/supplierApi";
 import { useGetIncomeQuery } from "../../../redux/feature/api/incomeApi";
 import { useGetCostQuery } from "../../../redux/feature/api/costApi";
+import { hasProdType } from "../../suppliers/ProdTypeMultiSelect";
+import AppIcon from "../../../components/shared/AppIcon";
 
 const PartsDashboard = () => {
   const { data: partsMemoData, isLoading: isMemosLoading } =
@@ -35,7 +37,7 @@ const PartsDashboard = () => {
 
   // Filter only Parts suppliers
   const partsSuppliers = useMemo(() => {
-    return allSuppliers.filter((s) => s.prodType === "Parts");
+    return allSuppliers.filter((s) => hasProdType(s.prodType, "Parts"));
   }, [allSuppliers]);
 
   // Income & Cost data
@@ -123,7 +125,7 @@ const PartsDashboard = () => {
               </h3>
             </div>
             <div className="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
-              <i className="pi pi-box"></i>
+              <AppIcon className="box" />
             </div>
           </div>
           <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
@@ -132,7 +134,7 @@ const PartsDashboard = () => {
               to="/purchase/parts/view"
               className="font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1"
             >
-              মেমো বিবরণী <i className="pi pi-arrow-right text-[10px]"></i>
+              মেমো বিবরণী <AppIcon className="arrow-right text-[10px]" />
             </Link>
           </div>
         </div>
@@ -149,7 +151,7 @@ const PartsDashboard = () => {
               </h3>
             </div>
             <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
-              <i className="pi pi-file"></i>
+              <AppIcon className="file" />
             </div>
           </div>
           <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
@@ -158,7 +160,7 @@ const PartsDashboard = () => {
               to="/purchase/parts/add"
               className="font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1"
             >
-              নতুন এন্ট্রি <i className="pi pi-arrow-right text-[10px]"></i>
+              নতুন এন্ট্রি <AppIcon className="arrow-right text-[10px]" />
             </Link>
           </div>
         </div>
@@ -177,7 +179,7 @@ const PartsDashboard = () => {
               </h3>
             </div>
             <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
-              <i className="pi pi-users"></i>
+              <AppIcon className="users" />
             </div>
           </div>
           <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
@@ -186,7 +188,7 @@ const PartsDashboard = () => {
               to="/contact/supplier/parts/view"
               className="font-semibold text-emerald-600 hover:text-emerald-800 flex items-center gap-1"
             >
-              সাপ্লায়ার তালিকা <i className="pi pi-arrow-right text-[10px]"></i>
+              সাপ্লায়ার তালিকা <AppIcon className="arrow-right text-[10px]" />
             </Link>
           </div>
         </div>
@@ -205,7 +207,7 @@ const PartsDashboard = () => {
               </h3>
             </div>
             <div className="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-xl">
-              <i className="pi pi-wallet"></i>
+              <AppIcon className="wallet" />
             </div>
           </div>
           <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
@@ -214,7 +216,7 @@ const PartsDashboard = () => {
               to="/contact/supplier/parts/view"
               className="font-semibold text-red-600 hover:text-red-800 flex items-center gap-1"
             >
-              হিসাব দেখুন <i className="pi pi-arrow-right text-[10px]"></i>
+              হিসাব দেখুন <AppIcon className="arrow-right text-[10px]" />
             </Link>
           </div>
         </div>
@@ -233,7 +235,7 @@ const PartsDashboard = () => {
             </p>
           </div>
           <div className="w-9 h-9 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center">
-            <i className="pi pi-check-circle text-sm"></i>
+            <AppIcon className="check-circle text-sm" />
           </div>
         </div>
 
@@ -252,7 +254,7 @@ const PartsDashboard = () => {
             className="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition-colors"
             title="পার্টস আয় দেখুন"
           >
-            <i className="pi pi-arrow-down-left text-sm"></i>
+            <AppIcon className="arrow-down-left text-sm" />
           </Link>
         </div>
 
@@ -271,7 +273,7 @@ const PartsDashboard = () => {
             className="w-9 h-9 rounded-lg bg-red-50 text-red-600 hover:bg-red-600 hover:text-white flex items-center justify-center transition-colors"
             title="পার্টস খরচ দেখুন"
           >
-            <i className="pi pi-arrow-up-right text-sm"></i>
+            <AppIcon className="arrow-up-right text-sm" />
           </Link>
         </div>
 
@@ -290,7 +292,7 @@ const PartsDashboard = () => {
             className="w-9 h-9 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white flex items-center justify-center transition-colors"
             title="ক্যাশ মেমো তৈরি করুন"
           >
-            <i className="pi pi-receipt text-sm"></i>
+            <AppIcon className="receipt text-sm" />
           </Link>
         </div>
       </div>
@@ -307,7 +309,7 @@ const PartsDashboard = () => {
             className="flex flex-col items-center justify-center p-3 rounded-lg border border-gray-200 hover:border-indigo-500 hover:bg-indigo-50/50 transition-all text-center group"
           >
             <div className="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-              <i className="pi pi-receipt text-sm"></i>
+              <AppIcon className="receipt text-sm" />
             </div>
             <span className="text-xs font-semibold text-gray-800">
               ক্যাশ মেমো (POS)
@@ -320,7 +322,7 @@ const PartsDashboard = () => {
             className="flex flex-col items-center justify-center p-3 rounded-lg border border-gray-200 hover:border-blue-500 hover:bg-blue-50/50 transition-all text-center group"
           >
             <div className="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-              <i className="pi pi-cart-plus text-sm"></i>
+              <AppIcon className="cart-plus text-sm" />
             </div>
             <span className="text-xs font-semibold text-gray-800">
               নতুন পার্টস ক্রয়
@@ -333,7 +335,7 @@ const PartsDashboard = () => {
             className="flex flex-col items-center justify-center p-3 rounded-lg border border-gray-200 hover:border-emerald-500 hover:bg-emerald-50/50 transition-all text-center group"
           >
             <div className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-              <i className="pi pi-user-plus text-sm"></i>
+              <AppIcon className="user-plus text-sm" />
             </div>
             <span className="text-xs font-semibold text-gray-800">
               নতুন সরবরাহকারী
@@ -346,7 +348,7 @@ const PartsDashboard = () => {
             className="flex flex-col items-center justify-center p-3 rounded-lg border border-gray-200 hover:border-amber-500 hover:bg-amber-50/50 transition-all text-center group"
           >
             <div className="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-              <i className="pi pi-file-edit text-sm"></i>
+              <AppIcon className="file-edit text-sm" />
             </div>
             <span className="text-xs font-semibold text-gray-800">
               মেমো তালিকা
@@ -359,7 +361,7 @@ const PartsDashboard = () => {
             className="flex flex-col items-center justify-center p-3 rounded-lg border border-gray-200 hover:border-purple-500 hover:bg-purple-50/50 transition-all text-center group"
           >
             <div className="w-10 h-10 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-              <i className="pi pi-users text-sm"></i>
+              <AppIcon className="users text-sm" />
             </div>
             <span className="text-xs font-semibold text-gray-800">
               সাপ্লায়ার খতিয়ান
@@ -372,7 +374,7 @@ const PartsDashboard = () => {
             className="flex flex-col items-center justify-center p-3 rounded-lg border border-gray-200 hover:border-red-500 hover:bg-red-50/50 transition-all text-center group"
           >
             <div className="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-              <i className="pi pi-minus-circle text-sm"></i>
+              <AppIcon className="minus-circle text-sm" />
             </div>
             <span className="text-xs font-semibold text-gray-800">
               দোকান খরচ এন্ট্রি
@@ -385,7 +387,7 @@ const PartsDashboard = () => {
       <div className="bg-gradient-to-r from-blue-900 via-indigo-900 to-purple-900 rounded-xl p-5 text-white flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-2xl shrink-0 border border-white/20">
-            <i className="pi pi-print text-blue-200"></i>
+            <AppIcon className="print text-blue-200" />
           </div>
           <div>
             <h3 className="font-bold text-base md:text-lg">
@@ -401,7 +403,7 @@ const PartsDashboard = () => {
           to="/memo"
           className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs md:text-sm rounded-lg shadow transition-colors"
         >
-          <i className="pi pi-plus text-xs"></i>
+          <AppIcon className="plus text-xs" />
           মেমো কাউন্টার ওপেন করুন
         </Link>
       </div>
@@ -423,7 +425,7 @@ const PartsDashboard = () => {
               to="/purchase/parts/view"
               className="text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 px-2.5 py-1.5 rounded-lg border border-blue-200 flex items-center gap-1 transition-colors"
             >
-              সকল মেমো <i className="pi pi-arrow-right text-[10px]"></i>
+              সকল মেমো <AppIcon className="arrow-right text-[10px]" />
             </Link>
           </div>
 
@@ -479,7 +481,7 @@ const PartsDashboard = () => {
                           className="p-1 text-blue-600 hover:text-blue-800 inline-block"
                           title="বিস্তারিত মেমো"
                         >
-                          <i className="pi pi-eye text-xs"></i>
+                          <AppIcon className="eye text-xs" />
                         </Link>
                       </td>
                     </tr>
@@ -503,7 +505,7 @@ const PartsDashboard = () => {
               to="/contact/supplier/parts/view"
               className="text-xs font-semibold text-red-600 hover:text-red-800 bg-red-50 px-2.5 py-1.5 rounded-lg border border-red-200 flex items-center gap-1 transition-colors"
             >
-              সকল সরবরাহকারী <i className="pi pi-arrow-right text-[10px]"></i>
+              সকল সরবরাহকারী <AppIcon className="arrow-right text-[10px]" />
             </Link>
           </div>
 

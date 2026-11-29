@@ -36,11 +36,11 @@ exports.createCost = async (req, res, next) => {
 };
 
 exports.allCost = async (req, res, next) => {
-  const { showroom } = req.query;
+  const { showroom, userType } = req.query;
 
   try {
     const data =
-      showroom === "Head Office"
+      userType === "admin" || showroom === "Head Office"
         ? await Cost.find()
         : await Cost.find({ showroom });
 

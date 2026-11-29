@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from "react";
 import moment from "moment";
 import { useGetSingleInstallmentQuery } from "../../../redux/feature/api/customerApi";
+import AppIcon from "../../../components/shared/AppIcon";
 
 const CusAccountInfo = ({ singleCustomer }) => {
   const cardNo = singleCustomer?.cardno;
@@ -47,7 +48,7 @@ const CusAccountInfo = ({ singleCustomer }) => {
   if (isLoading) {
     return (
       <div className="p-8 text-center bg-white rounded-xl border border-gray-200 mt-5">
-        <i className="pi pi-spin pi-spinner text-2xl text-blue-600 mb-2 block"></i>
+        <AppIcon className="animate-spin spinner text-2xl text-blue-600 mb-2 block" />
         <p className="text-xs md:text-sm text-gray-500">
           কিস্তি জমার খতিয়ান লোড হচ্ছে...
         </p>
@@ -61,7 +62,7 @@ const CusAccountInfo = ({ singleCustomer }) => {
       <div className="p-4 bg-gray-50/80 border-b border-gray-200 flex flex-wrap justify-between items-center gap-2 print:bg-gray-100 print:py-2 print:px-3">
         <div className="flex items-center gap-2">
           <span className="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs print:hidden">
-            <i className="pi pi-history"></i>
+            <AppIcon className="history" />
           </span>
           <div>
             <h3 className="font-bold text-gray-800 text-sm md:text-base print:text-xs">
@@ -118,7 +119,7 @@ const CusAccountInfo = ({ singleCustomer }) => {
                   colSpan={7}
                   className="py-10 text-center text-gray-400 print:py-4 print:text-gray-600"
                 >
-                  <i className="pi pi-inbox text-2xl mb-1 block print:hidden"></i>
+                  <AppIcon className="inbox text-2xl mb-1 block print:hidden" />
                   এখনও পর্যন্ত কোনো কিস্তি জমা হয়নি
                 </td>
               </tr>

@@ -29,11 +29,11 @@ const Profile = () => {
   const formattedJoinDate = joinDate
     ? moment(joinDate).format("DD MMMM, YYYY")
     : createdAt
-    ? moment(createdAt).format("DD MMMM, YYYY")
-    : "উপলব্ধ নয়";
+      ? moment(createdAt).format("DD MMMM, YYYY")
+      : "উপলব্ধ নয়";
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6 pb-10">
+    <div className="mx-auto space-y-6 pb-10">
       {/* Breadcrumb Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -75,7 +75,12 @@ const Profile = () => {
           <div className="absolute inset-0 bg-black/10 backdrop-blur-[2px]"></div>
           {/* Subtle decorative pattern */}
           <div className="absolute right-6 -bottom-6 opacity-10 pointer-events-none text-white">
-            <svg width="180" height="180" viewBox="0 0 24 24" fill="currentColor">
+            <svg
+              width="180"
+              height="180"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
               <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" />
             </svg>
           </div>
@@ -115,9 +120,12 @@ const Profile = () => {
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 font-medium">
-                  {designation || "পদবী নির্ধারিত হয়নি"} • {showRoom || "শোরুম বরাদ্দ নেই"}
+                  {designation || "পদবী নির্ধারিত হয়নি"} •{" "}
+                  {showRoom || "শোরুম বরাদ্দ নেই"}
                 </p>
-                <p className="text-xs text-gray-400 dark:text-gray-500">{email}</p>
+                <p className="text-xs text-gray-400 dark:text-gray-500">
+                  {email}
+                </p>
               </div>
             </div>
 
@@ -152,7 +160,9 @@ const Profile = () => {
             </svg>
           </div>
           <div className="min-w-0">
-            <p className="text-[11px] text-gray-400 dark:text-gray-500 font-medium">পদবী</p>
+            <p className="text-[11px] text-gray-400 dark:text-gray-500 font-medium">
+              পদবী
+            </p>
             <p className="text-xs sm:text-sm font-bold text-gray-800 dark:text-gray-100 truncate">
               {designation || "স্টাফ"}
             </p>
@@ -177,7 +187,9 @@ const Profile = () => {
             </svg>
           </div>
           <div className="min-w-0">
-            <p className="text-[11px] text-gray-400 dark:text-gray-500 font-medium">শোরুম শাখা</p>
+            <p className="text-[11px] text-gray-400 dark:text-gray-500 font-medium">
+              শোরুম শাখা
+            </p>
             <p className="text-xs sm:text-sm font-bold text-gray-800 dark:text-gray-100 truncate">
               {showRoom || "বরাদ্দ নেই"}
             </p>
@@ -202,7 +214,9 @@ const Profile = () => {
             </svg>
           </div>
           <div className="min-w-0">
-            <p className="text-[11px] text-gray-400 dark:text-gray-500 font-medium">রক্তের গ্রুপ</p>
+            <p className="text-[11px] text-gray-400 dark:text-gray-500 font-medium">
+              রক্তের গ্রুপ
+            </p>
             <p className="text-xs sm:text-sm font-bold text-gray-800 dark:text-gray-100 truncate">
               {bloodGroup || "অজানা"}
             </p>
@@ -227,7 +241,9 @@ const Profile = () => {
             </svg>
           </div>
           <div className="min-w-0">
-            <p className="text-[11px] text-gray-400 dark:text-gray-500 font-medium">যোগদানের তারিখ</p>
+            <p className="text-[11px] text-gray-400 dark:text-gray-500 font-medium">
+              যোগদানের তারিখ
+            </p>
             <p className="text-xs sm:text-sm font-bold text-gray-800 dark:text-gray-100 truncate">
               {formattedJoinDate}
             </p>
@@ -263,31 +279,45 @@ const Profile = () => {
 
           <div className="space-y-3.5 text-xs sm:text-sm">
             <div className="flex items-center justify-between py-1.5 border-b border-gray-50 dark:border-gray-800/80">
-              <span className="text-gray-500 dark:text-gray-400">পূর্ণ নাম:</span>
-              <span className="font-semibold text-gray-900 dark:text-gray-100">{name || "—"}</span>
+              <span className="text-gray-500 dark:text-gray-400">
+                পূর্ণ নাম:
+              </span>
+              <span className="font-semibold text-gray-900 dark:text-gray-100">
+                {name || "—"}
+              </span>
             </div>
 
             <div className="flex items-center justify-between py-1.5 border-b border-gray-50 dark:border-gray-800/80">
-              <span className="text-gray-500 dark:text-gray-400">ইমেইল ঠিকানা:</span>
-              <span className="font-mono text-gray-800 dark:text-gray-200 text-xs sm:text-sm">{email || "—"}</span>
+              <span className="text-gray-500 dark:text-gray-400">
+                ইমেইল ঠিকানা:
+              </span>
+              <span className="font-mono text-gray-800 dark:text-gray-200 text-xs sm:text-sm">
+                {email || "—"}
+              </span>
             </div>
 
             <div className="flex items-center justify-between py-1.5 border-b border-gray-50 dark:border-gray-800/80">
-              <span className="text-gray-500 dark:text-gray-400">মোবাইল নম্বর:</span>
+              <span className="text-gray-500 dark:text-gray-400">
+                মোবাইল নম্বর:
+              </span>
               <span className="font-mono font-semibold text-gray-900 dark:text-gray-100">
                 {mobile || "—"}
               </span>
             </div>
 
             <div className="flex items-center justify-between py-1.5 border-b border-gray-50 dark:border-gray-800/80">
-              <span className="text-gray-500 dark:text-gray-400">রক্তের গ্রুপ:</span>
+              <span className="text-gray-500 dark:text-gray-400">
+                রক্তের গ্রুপ:
+              </span>
               <span className="inline-flex items-center gap-1 font-bold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/50 px-2 py-0.5 rounded">
                 {bloodGroup || "—"}
               </span>
             </div>
 
             <div className="py-1.5">
-              <span className="text-gray-500 dark:text-gray-400 block mb-1">ঠিকানা:</span>
+              <span className="text-gray-500 dark:text-gray-400 block mb-1">
+                ঠিকানা:
+              </span>
               <p className="text-gray-800 dark:text-gray-200 bg-gray-50 dark:bg-gray-800/60 p-3 rounded-xl border border-gray-100 dark:border-gray-800 text-xs leading-relaxed">
                 {address || "কোনো ঠিকানা যুক্ত করা হয়নি"}
               </p>
@@ -321,31 +351,45 @@ const Profile = () => {
 
           <div className="space-y-3.5 text-xs sm:text-sm">
             <div className="flex items-center justify-between py-1.5 border-b border-gray-50 dark:border-gray-800/80">
-              <span className="text-gray-500 dark:text-gray-400">দায়িত্বশীল শোরুম:</span>
+              <span className="text-gray-500 dark:text-gray-400">
+                দায়িত্বশীল শোরুম:
+              </span>
               <span className="font-semibold text-gray-900 dark:text-gray-100 bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded">
                 {showRoom || "সকল শোরুম"}
               </span>
             </div>
 
             <div className="flex items-center justify-between py-1.5 border-b border-gray-50 dark:border-gray-800/80">
-              <span className="text-gray-500 dark:text-gray-400">বর্তমান পদবী:</span>
-              <span className="font-semibold text-gray-900 dark:text-gray-100">{designation || "—"}</span>
+              <span className="text-gray-500 dark:text-gray-400">
+                বর্তমান পদবী:
+              </span>
+              <span className="font-semibold text-gray-900 dark:text-gray-100">
+                {designation || "—"}
+              </span>
             </div>
 
             <div className="flex items-center justify-between py-1.5 border-b border-gray-50 dark:border-gray-800/80">
-              <span className="text-gray-500 dark:text-gray-400">সিস্টেম ভূমিকা (Role):</span>
+              <span className="text-gray-500 dark:text-gray-400">
+                সিস্টেম ভূমিকা (Role):
+              </span>
               <span className="font-mono font-semibold text-blue-600 dark:text-blue-400 uppercase text-xs">
                 {userType || "Staff"}
               </span>
             </div>
 
             <div className="flex items-center justify-between py-1.5 border-b border-gray-50 dark:border-gray-800/80">
-              <span className="text-gray-500 dark:text-gray-400">যোগদানের তারিখ:</span>
-              <span className="text-gray-800 dark:text-gray-200">{formattedJoinDate}</span>
+              <span className="text-gray-500 dark:text-gray-400">
+                যোগদানের তারিখ:
+              </span>
+              <span className="text-gray-800 dark:text-gray-200">
+                {formattedJoinDate}
+              </span>
             </div>
 
             <div className="flex items-center justify-between py-1.5">
-              <span className="text-gray-500 dark:text-gray-400">অ্যাকাউন্ট ভেরিফিকেশন:</span>
+              <span className="text-gray-500 dark:text-gray-400">
+                অ্যাকাউন্ট ভেরিফিকেশন:
+              </span>
               <span className="inline-flex items-center gap-1.5 font-semibold text-xs text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-0.5 rounded-full">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                 অনুমোদিত

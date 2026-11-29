@@ -14,7 +14,13 @@ const incomeApi = createApi({
       }),
     }),
     getIncome: builder.query({
-      query: (showRoom) => `/income?showroom=${showRoom}`,
+      query: (arg) => {
+        const showRoom = typeof arg === "object" ? arg?.showRoom : arg;
+        const userType = typeof arg === "object" ? arg?.userType : undefined;
+        return `/income?showroom=${showRoom || ""}${
+          userType ? `&userType=${userType}` : ""
+        }`;
+      },
     }),
   }),
 });

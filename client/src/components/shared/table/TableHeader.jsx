@@ -1,4 +1,5 @@
 import React from "react";
+import AppIcon from "../AppIcon";
 
 const TableHeader = ({
   title,
@@ -33,7 +34,7 @@ const TableHeader = ({
         {/* Search Input */}
         {setSearchTerm && (
           <div className="relative flex-1 max-w-md">
-            <i className="pi pi-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 text-sm"></i>
+            <AppIcon className="search absolute left-3.5 top-1/2 translate-y-1/2 text-gray-400 dark:text-gray-500 text-sm" />
             <input
               type="text"
               value={searchTerm}
@@ -65,7 +66,7 @@ const TableHeader = ({
               className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 hover:bg-red-100 dark:hover:bg-red-900/50 rounded-lg border border-red-200 dark:border-red-900/60 transition-colors cursor-pointer"
               title="ফিল্টার রিসেট করুন"
             >
-              <i className="pi pi-filter-slash text-xs"></i>
+              <AppIcon className="filter-slash text-xs" />
               রিসেট
             </button>
           )}

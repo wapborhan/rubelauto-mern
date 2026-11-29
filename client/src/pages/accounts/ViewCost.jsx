@@ -7,11 +7,12 @@ import { useGetCostQuery } from "../../redux/feature/api/costApi";
 import TableHeader from "../../components/shared/table/TableHeader";
 import TablePagination from "../../components/shared/table/TablePagination";
 import ExportButtons from "../../components/shared/exportButton/ExportButtons";
+import AppIcon from "../../components/shared/AppIcon";
 
 const ViewCost = () => {
   const [costCatList] = useCostList();
-  const { showRoom } = useSelector((state) => state.userStore);
-  const { data: allCost, isLoading } = useGetCostQuery(showRoom);
+  const { showRoom, userType } = useSelector((state) => state.userStore);
+  const { data: allCost, isLoading } = useGetCostQuery({ showRoom, userType });
 
   const [searchTerm, setSearchTerm] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("");
@@ -73,7 +74,7 @@ const ViewCost = () => {
   }, [filteredData, currentPage, pageSize]);
 
   return (
-    <div className="w-full mx-auto p-4 md:p-6 space-y-0">
+    <div className="w-full mx-auto space-y-0">
       {/* Header */}
       <TableHeader
         title="খরচের বিবরণী তালিকা (Cost / Expenses)"
@@ -100,7 +101,7 @@ const ViewCost = () => {
             <option value="">সকল খরচের খাত</option>
             {costCatList.map((cat) => (
               <option key={cat.code} value={cat.code}>
-                {cat.name}
+                {cat.bn_name || cat.name}
               </option>
             ))}
           </select>
@@ -111,7 +112,7 @@ const ViewCost = () => {
               to="/account/cost/add"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition-colors"
             >
-              <i className="pi pi-plus text-xs"></i>
+              <AppIcon className="plus text-xs" />
               নতুন খরচ যুক্ত করুন
             </NavLink>
             <ExportButtons
@@ -127,7 +128,7 @@ const ViewCost = () => {
       <div className="bg-white border border-gray-200 border-t-0 rounded-b-xl shadow-sm overflow-hidden flex flex-col">
         {isLoading ? (
           <div className="p-12 text-center">
-            <i className="pi pi-spin pi-spinner text-3xl text-blue-600 mb-3 block"></i>
+            <AppIcon className="animate-spin spinner text-3xl text-blue-600 mb-3 block" />
             <p className="text-sm font-medium text-gray-500">
               খরচের তথ্য লোড হচ্ছে...
             </p>
@@ -149,7 +150,7 @@ const ViewCost = () => {
                 {paginatedData.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="py-12 text-center text-gray-400">
-                      <i className="pi pi-inbox text-3xl mb-2 block"></i>
+                      <AppIcon className="inbox text-3xl mb-2 block" />
                       কোনো খরচের তথ্য পাওয়া যায়নি
                     </td>
                   </tr>

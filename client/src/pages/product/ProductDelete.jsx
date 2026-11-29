@@ -1,5 +1,6 @@
 import { useRef } from "react";
-import { Toast } from "primereact/toast";
+import Toast from "../../components/shared/Toast";
+import AppIcon from "../../components/shared/AppIcon";
 
 const ProductDelete = ({ id, onDelete }) => {
   const toast = useRef(null);
@@ -12,7 +13,7 @@ const ProductDelete = ({ id, onDelete }) => {
         data-pr-tooltip="Seized Back"
         data-pr-position="top"
       >
-        <i className="pi pi-trash"></i>
+        <AppIcon className="trash" />
       </button>
     </>
   );

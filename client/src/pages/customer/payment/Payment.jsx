@@ -1,10 +1,12 @@
 import { useNavigate, useParams, Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import DatePick from "../../../components/shared/DatePick";
-import { Toast } from "primereact/toast";
+import Toast from "../../../components/shared/Toast";
 import { useSelector } from "react-redux";
 import { useGetAccountQuery } from "../../../redux/feature/api/accountApi";
 import Loading from "../../../components/shared/Loading";
+
+import AppIcon from "../../../components/shared/AppIcon";
 import {
   useGetSingleCustomerQuery,
   useSetInstallmentMutation,
@@ -109,7 +111,7 @@ const Payment = () => {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
-            <i className="pi pi-credit-card text-blue-600 text-xl"></i>
+            <AppIcon className="credit-card text-blue-600 text-xl" />
             কিস্তির টাকা জমা গ্রহণ (Collect Installment)
           </h1>
           <p className="text-sm text-gray-500 mt-1">
@@ -120,7 +122,7 @@ const Payment = () => {
           to={`/customer/view/${cardNo}`}
           className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg shadow-sm hover:bg-gray-50 hover:text-gray-900 transition-colors"
         >
-          <i className="pi pi-arrow-left text-xs"></i>
+          <AppIcon className="arrow-left text-xs" />
           গ্রাহকের প্রোফাইল
         </Link>
       </div>
@@ -170,7 +172,7 @@ const Payment = () => {
         <form onSubmit={handleSubmit} className="p-6 md:p-8 space-y-6">
           <div className="flex items-center gap-2 pb-3 mb-2 border-b border-gray-100">
             <span className="flex items-center justify-center w-7 h-7 rounded-full bg-blue-50 text-blue-600 font-bold text-xs">
-              <i className="pi pi-money-bill text-xs"></i>
+              <AppIcon className="money-bill text-xs" />
             </span>
             <h2 className="text-base font-semibold text-gray-800">
               কিস্তি আদায়ের বিবরণ (Installment Details)
@@ -285,12 +287,12 @@ const Payment = () => {
             >
               {isSubmitting ? (
                 <>
-                  <i className="pi pi-spin pi-spinner text-sm"></i>
+                  <AppIcon className="animate-spin spinner text-sm" />
                   জমা হচ্ছে...
                 </>
               ) : (
                 <>
-                  <i className="pi pi-check text-sm"></i>
+                  <AppIcon className="check text-sm" />
                   কিস্তি জমা নিশ্চিত করুন
                 </>
               )}

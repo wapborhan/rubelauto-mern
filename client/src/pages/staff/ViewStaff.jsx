@@ -2,7 +2,7 @@ import { useState, useMemo, useRef } from "react";
 import { NavLink } from "react-router-dom";
 import { useSelector } from "react-redux";
 import moment from "moment";
-import { Toast } from "primereact/toast";
+import Toast from "../../components/shared/Toast";
 import {
   useGetUsersQuery,
   useSetUpdateUserMutation,
@@ -12,6 +12,7 @@ import useDesignationList from "../../hooks/data/useDesignationList";
 import TableHeader from "../../components/shared/table/TableHeader";
 import TablePagination from "../../components/shared/table/TablePagination";
 import ExportButtons from "../../components/shared/exportButton/ExportButtons";
+import AppIcon from "../../components/shared/AppIcon";
 
 const ViewStaff = () => {
   const toast = useRef(null);
@@ -196,7 +197,7 @@ const ViewStaff = () => {
   };
 
   return (
-    <div className="w-full mx-auto p-4 md:p-6 space-y-0">
+    <div className="w-full mx-auto space-y-0">
       <Toast ref={toast} />
 
       {/* Header */}
@@ -273,7 +274,7 @@ const ViewStaff = () => {
       <div className="bg-white dark:bg-gray-900 border-x border-b border-gray-200 dark:border-gray-800 rounded-b-xl shadow-sm overflow-hidden transition-colors">
         {isLoading ? (
           <div className="p-8 text-center text-gray-500 dark:text-gray-400 text-sm">
-            <i className="pi pi-spin pi-spinner mr-2"></i>
+            <AppIcon className="animate-spin spinner mr-2" />
             স্টাফ তথ্য লোড হচ্ছে...
           </div>
         ) : (
@@ -402,11 +403,11 @@ const ViewStaff = () => {
                           <div className="flex items-center justify-center gap-1.5">
                             {/* Profile View */}
                             <NavLink
-                              to={`/profile/details?email=${row?.email}`}
+                              to={`/profile/details?email=${encodeURIComponent(row?.email || "")}`}
                               className="p-1.5 text-blue-600 dark:text-blue-400 hover:text-white dark:hover:text-white hover:bg-blue-600 dark:hover:bg-blue-600 rounded-lg border border-blue-200 dark:border-blue-800 transition-colors"
                               title="প্রোফাইল দেখুন"
                             >
-                              <i className="pi pi-eye text-xs"></i>
+                              <AppIcon className="eye text-xs" />
                             </NavLink>
 
                             {/* DIRECT APPROVE BUTTON (When user is unapproved) */}
@@ -478,7 +479,7 @@ const ViewStaff = () => {
                                 className="p-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 transition-colors"
                                 title="সম্পাদনা করুন"
                               >
-                                <i className="pi pi-pencil text-xs"></i>
+                                <AppIcon className="pencil text-xs" />
                               </NavLink>
                             )}
                           </div>
@@ -619,7 +620,7 @@ const ViewStaff = () => {
                   <option value="">পদবী নির্বাচন করুন (ঐচ্ছিক)</option>
                   {(designationList || []).map((des) => (
                     <option key={des.code} value={des.name || des.code}>
-                      {des.name}
+                      {des.bn_name || des.name}
                     </option>
                   ))}
                 </select>

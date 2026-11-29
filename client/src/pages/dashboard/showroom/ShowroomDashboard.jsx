@@ -7,26 +7,30 @@ import { useGetLeadQuery } from "../../../redux/feature/api/leadApi";
 import { useGetPurchaseQuery } from "../../../redux/feature/api/purchaseApi";
 import { useGetIncomeQuery } from "../../../redux/feature/api/incomeApi";
 import { useGetCostQuery } from "../../../redux/feature/api/costApi";
+
+import AppIcon from "../../../components/shared/AppIcon";
 import {
   calculateCustomerDues,
   calculateSummaryTotals,
 } from "../../customer/customerCalculations";
 
 const ShowroomDashboard = () => {
-  const { showRoom } = useSelector((state) => state.userStore);
+  const { showRoom, userType } = useSelector((state) => state.userStore);
 
   const { data: runningData, isLoading: isCustLoading } = useGetCustomerQuery({
     path: "running",
     showRoom,
+    userType,
   });
   const { data: seizedData } = useGetCustomerQuery({
     path: "seized",
     showRoom,
+    userType,
   });
   const { data: leadsData } = useGetLeadQuery();
   const { data: stockData } = useGetPurchaseQuery();
-  const { data: incomeData } = useGetIncomeQuery(showRoom);
-  const { data: costData } = useGetCostQuery(showRoom);
+  const { data: incomeData } = useGetIncomeQuery({ showRoom, userType });
+  const { data: costData } = useGetCostQuery({ showRoom, userType });
 
   const runningCustomers = runningData?.data || [];
   const seizedCustomers = seizedData?.data || [];
@@ -41,13 +45,13 @@ const ShowroomDashboard = () => {
     [runningCustomers],
   );
 
-  // Filter stocks by showroom if not Head Office
+  // Filter stocks by showroom if not Head Office or admin
   const filteredStocks = useMemo(() => {
-    if (showRoom && showRoom !== "Head Office") {
+    if (userType !== "admin" && showRoom && showRoom !== "Head Office") {
       return stocks.filter((s) => s.showroomName === showRoom);
     }
     return stocks;
-  }, [stocks, showRoom]);
+  }, [stocks, showRoom, userType]);
 
   // Total Income & Expense calculations
   const totalIncome = useMemo(
@@ -80,7 +84,7 @@ const ShowroomDashboard = () => {
               </h3>
             </div>
             <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
-              <i className="pi pi-users"></i>
+              <AppIcon className="users" />
             </div>
           </div>
           <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
@@ -89,7 +93,7 @@ const ShowroomDashboard = () => {
               to="/customer/running"
               className="font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1"
             >
-              দেখুন <i className="pi pi-arrow-right text-[10px]"></i>
+              দেখুন <AppIcon className="arrow-right text-[10px]" />
             </Link>
           </div>
         </div>
@@ -106,7 +110,7 @@ const ShowroomDashboard = () => {
               </h3>
             </div>
             <div className="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-xl">
-              <i className="pi pi-money-bill"></i>
+              <AppIcon className="money-bill" />
             </div>
           </div>
           <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
@@ -115,7 +119,7 @@ const ShowroomDashboard = () => {
               to="/customer/running"
               className="font-semibold text-red-600 hover:text-red-800 flex items-center gap-1"
             >
-              আদায় করুন <i className="pi pi-arrow-right text-[10px]"></i>
+              আদায় করুন <AppIcon className="arrow-right text-[10px]" />
             </Link>
           </div>
         </div>
@@ -132,7 +136,7 @@ const ShowroomDashboard = () => {
               </h3>
             </div>
             <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
-              <i className="pi pi-wallet"></i>
+              <AppIcon className="wallet" />
             </div>
           </div>
           <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
@@ -144,7 +148,7 @@ const ShowroomDashboard = () => {
               to="/customer/running"
               className="font-semibold text-amber-600 hover:text-amber-800 flex items-center gap-1"
             >
-              বিবরণী <i className="pi pi-arrow-right text-[10px]"></i>
+              বিবরণী <AppIcon className="arrow-right text-[10px]" />
             </Link>
           </div>
         </div>
@@ -161,7 +165,7 @@ const ShowroomDashboard = () => {
               </h3>
             </div>
             <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
-              <i className="pi pi-box"></i>
+              <AppIcon className="box" />
             </div>
           </div>
           <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
@@ -170,7 +174,7 @@ const ShowroomDashboard = () => {
               to="/purchase/view"
               className="font-semibold text-emerald-600 hover:text-emerald-800 flex items-center gap-1"
             >
-              স্টক তালিকা <i className="pi pi-arrow-right text-[10px]"></i>
+              স্টক তালিকা <AppIcon className="arrow-right text-[10px]" />
             </Link>
           </div>
         </div>
@@ -193,7 +197,7 @@ const ShowroomDashboard = () => {
             className="w-9 h-9 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white flex items-center justify-center transition-colors"
             title="লিড দেখুন"
           >
-            <i className="pi pi-user-plus text-sm"></i>
+            <AppIcon className="user-plus text-sm" />
           </Link>
         </div>
 
@@ -212,7 +216,7 @@ const ShowroomDashboard = () => {
             className="w-9 h-9 rounded-lg bg-purple-50 text-purple-600 hover:bg-purple-600 hover:text-white flex items-center justify-center transition-colors"
             title="জব্দকৃত গাড়ি দেখুন"
           >
-            <i className="pi pi-lock text-sm"></i>
+            <AppIcon className="lock text-sm" />
           </Link>
         </div>
 
@@ -229,7 +233,7 @@ const ShowroomDashboard = () => {
             className="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition-colors"
             title="আয়ের তালিকা দেখুন"
           >
-            <i className="pi pi-arrow-down-left text-sm"></i>
+            <AppIcon className="arrow-down-left text-sm" />
           </Link>
         </div>
 
@@ -246,7 +250,7 @@ const ShowroomDashboard = () => {
             className="w-9 h-9 rounded-lg bg-red-50 text-red-600 hover:bg-red-600 hover:text-white flex items-center justify-center transition-colors"
             title="খরচের তালিকা দেখুন"
           >
-            <i className="pi pi-arrow-up-right text-sm"></i>
+            <AppIcon className="arrow-up-right text-sm" />
           </Link>
         </div>
       </div>
@@ -262,7 +266,7 @@ const ShowroomDashboard = () => {
             className="flex flex-col items-center justify-center p-3 rounded-lg border border-gray-200 hover:border-blue-500 hover:bg-blue-50/50 transition-all text-center group"
           >
             <div className="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-              <i className="pi pi-shopping-cart text-sm"></i>
+              <AppIcon className="shopping-cart text-sm" />
             </div>
             <span className="text-xs font-semibold text-gray-800">
               নতুন বিক্রি
@@ -274,7 +278,7 @@ const ShowroomDashboard = () => {
             className="flex flex-col items-center justify-center p-3 rounded-lg border border-gray-200 hover:border-emerald-500 hover:bg-emerald-50/50 transition-all text-center group"
           >
             <div className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-              <i className="pi pi-credit-card text-sm"></i>
+              <AppIcon className="credit-card text-sm" />
             </div>
             <span className="text-xs font-semibold text-gray-800">
               কিস্তি জমা গ্রহণ
@@ -286,7 +290,7 @@ const ShowroomDashboard = () => {
             className="flex flex-col items-center justify-center p-3 rounded-lg border border-gray-200 hover:border-indigo-500 hover:bg-indigo-50/50 transition-all text-center group"
           >
             <div className="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-              <i className="pi pi-user-plus text-sm"></i>
+              <AppIcon className="user-plus text-sm" />
             </div>
             <span className="text-xs font-semibold text-gray-800">
               নতুন লিড
@@ -298,7 +302,7 @@ const ShowroomDashboard = () => {
             className="flex flex-col items-center justify-center p-3 rounded-lg border border-gray-200 hover:border-amber-500 hover:bg-amber-50/50 transition-all text-center group"
           >
             <div className="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-              <i className="pi pi-arrow-circle-up text-sm"></i>
+              <AppIcon className="arrow-circle-up text-sm" />
             </div>
             <span className="text-xs font-semibold text-gray-800">
               গাড়ি ক্রয় এন্ট্রি
@@ -310,7 +314,7 @@ const ShowroomDashboard = () => {
             className="flex flex-col items-center justify-center p-3 rounded-lg border border-gray-200 hover:border-red-500 hover:bg-red-50/50 transition-all text-center group"
           >
             <div className="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-              <i className="pi pi-minus-circle text-sm"></i>
+              <AppIcon className="minus-circle text-sm" />
             </div>
             <span className="text-xs font-semibold text-gray-800">
               খরচ এন্ট্রি
@@ -322,7 +326,7 @@ const ShowroomDashboard = () => {
             className="flex flex-col items-center justify-center p-3 rounded-lg border border-gray-200 hover:border-teal-500 hover:bg-teal-50/50 transition-all text-center group"
           >
             <div className="w-10 h-10 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-              <i className="pi pi-plus-circle text-sm"></i>
+              <AppIcon className="plus-circle text-sm" />
             </div>
             <span className="text-xs font-semibold text-gray-800">
               আয় এন্ট্রি
@@ -347,7 +351,7 @@ const ShowroomDashboard = () => {
             className="text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-200 flex items-center gap-1.5 transition-colors"
           >
             <span>সকল গ্রাহক দেখুন</span>
-            <i className="pi pi-arrow-right text-[10px]"></i>
+            <AppIcon className="arrow-right text-[10px]" />
           </Link>
         </div>
 
@@ -422,14 +426,14 @@ const ShowroomDashboard = () => {
                             className="p-1.5 text-emerald-600 hover:text-white hover:bg-emerald-600 rounded border border-emerald-200 transition-colors"
                             title="কিস্তি জমা নিন"
                           >
-                            <i className="pi pi-money-bill text-xs"></i>
+                            <AppIcon className="money-bill text-xs" />
                           </Link>
                           <Link
                             to={`/customer/view/${row.cardno}`}
                             className="p-1.5 text-blue-600 hover:text-white hover:bg-blue-600 rounded border border-blue-200 transition-colors"
                             title="বিস্তারিত দেখুন"
                           >
-                            <i className="pi pi-eye text-xs"></i>
+                            <AppIcon className="eye text-xs" />
                           </Link>
                         </div>
                       </td>

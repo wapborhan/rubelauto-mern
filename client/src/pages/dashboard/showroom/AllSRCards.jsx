@@ -3,17 +3,20 @@ import { useGetLeadQuery } from "../../../redux/feature/api/leadApi";
 import { useGetPurchaseQuery } from "../../../redux/feature/api/purchaseApi";
 import { useGetCustomerQuery } from "../../../redux/feature/api/customerApi";
 import { useSelector } from "react-redux";
+import AppIcon from "../../../components/shared/AppIcon";
 
 const AllSRCards = () => {
-  const { showRoom } = useSelector((state) => state.userStore);
+  const { showRoom, userType } = useSelector((state) => state.userStore);
   const { data: leads } = useGetLeadQuery();
   const { data: runningCustomer } = useGetCustomerQuery({
     path: "running",
     showRoom,
+    userType,
   });
   const { data: seizedCustomer } = useGetCustomerQuery({
     path: "seized",
     showRoom,
+    userType,
   });
 
   const { data: stock } = useGetPurchaseQuery();
@@ -40,7 +43,7 @@ const AllSRCards = () => {
             <span className="text-gray-500">Total Leads</span>
             <span className="text-green-500 text-md font-semibold ml-2">
               <Link to="/contact/lead/view">
-                <i className="pi pi-arrow-right"></i>
+                <AppIcon className="arrow-right" />
               </Link>
             </span>
           </div>
@@ -71,7 +74,7 @@ const AllSRCards = () => {
             <span className="text-red-500 text-md font-semibold ml-2">
               <Link to="/customer/running">
                 {" "}
-                <i className="pi pi-arrow-right"></i>
+                <AppIcon className="arrow-right" />
               </Link>
             </span>
           </div>
@@ -101,7 +104,7 @@ const AllSRCards = () => {
             <span className="text-red-500 text-md font-semibold ml-2">
               <Link to="/customer/running">
                 {" "}
-                <i className="pi pi-arrow-right"></i>
+                <AppIcon className="arrow-right" />
               </Link>
             </span>
           </div>
@@ -129,7 +132,7 @@ const AllSRCards = () => {
             <span className="text-gray-500">Total Stock</span>
             <span className="text-green-500 text-md font-semibold ml-2">
               <Link to="/purchase/view">
-                <i className="pi pi-arrow-right"></i>
+                <AppIcon className="arrow-right" />
               </Link>
             </span>
           </div>

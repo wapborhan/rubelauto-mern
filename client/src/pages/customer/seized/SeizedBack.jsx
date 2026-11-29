@@ -1,8 +1,9 @@
 import { useEffect, useRef } from "react";
 // import { useNavigate } from "react-router-dom";
-import { Toast } from "primereact/toast";
-import { ConfirmDialog, confirmDialog } from "primereact/confirmdialog";
+import Toast from "../../../components/shared/Toast";
+import { ConfirmDialog, confirmDialog } from "../../../components/shared/ConfirmDialog";
 import { useSetSeizedBackMutation } from "../../../redux/feature/api/customerApi";
+import AppIcon from "../../../components/shared/AppIcon";
 
 const SeizedBack = ({ data }) => {
   const { cardno } = data;
@@ -74,7 +75,7 @@ const SeizedBack = ({ data }) => {
         data-pr-tooltip="Seized Back"
         data-pr-position="top"
       >
-        <i className="pi pi-times-circle"></i>
+        <AppIcon className="times-circle" />
       </button>
     </>
   );

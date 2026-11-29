@@ -3,6 +3,8 @@ import { useParams, useNavigate, Link } from "react-router-dom";
 import { useGetSingleSupplierQuery } from "../../redux/feature/api/supplierApi";
 import Loading from "../../components/shared/Loading";
 import SupplierDetailPur from "./SupplierDetailPur";
+import { normalizeProdTypes } from "./ProdTypeMultiSelect";
+import AppIcon from "../../components/shared/AppIcon";
 
 const SuplierDetails = () => {
   const { id } = useParams();
@@ -31,7 +33,7 @@ const SuplierDetails = () => {
     return (
       <div className="max-w-xl mx-auto my-12 p-8 bg-white rounded-2xl border border-gray-200 text-center shadow-sm">
         <div className="w-16 h-16 rounded-full bg-red-50 text-red-600 flex items-center justify-center mx-auto text-2xl mb-4">
-          <i className="pi pi-exclamation-triangle"></i>
+          <AppIcon className="exclamation-triangle" />
         </div>
         <h3 className="text-xl font-bold text-gray-800">
           সাপ্লায়ার তথ্য পাওয়া যায়নি
@@ -45,7 +47,7 @@ const SuplierDetails = () => {
             onClick={() => navigate(-1)}
             className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow transition-colors cursor-pointer"
           >
-            <i className="pi pi-arrow-left text-xs"></i>
+            <AppIcon className="arrow-left text-xs" />
             পেছনে ফিরে যান
           </button>
         </div>
@@ -82,7 +84,7 @@ const SuplierDetails = () => {
             className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg border border-gray-300 transition-colors cursor-pointer"
             title="পূর্ববর্তী পেজে ফিরে যান"
           >
-            <i className="pi pi-arrow-left text-xs"></i>
+            <AppIcon className="arrow-left text-xs" />
             <span>পেছনে যান</span>
           </button>
           <div>
@@ -104,7 +106,7 @@ const SuplierDetails = () => {
             to={`/contact/supplier/payment/${id}`}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-sm transition-colors"
           >
-            <i className="pi pi-credit-card text-xs"></i>
+            <AppIcon className="credit-card text-xs" />
             <span>পেমেন্ট প্রদান</span>
           </Link>
 
@@ -113,7 +115,7 @@ const SuplierDetails = () => {
             to={`/contact/supplier/edit/${id}`}
             className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-gray-700 bg-white hover:bg-gray-50 rounded-lg border border-gray-300 shadow-2xs transition-colors"
           >
-            <i className="pi pi-file-edit text-blue-600"></i>
+            <AppIcon className="file-edit text-blue-600" />
             <span>সম্পাদনা</span>
           </Link>
 
@@ -123,7 +125,7 @@ const SuplierDetails = () => {
             onClick={handlePrint}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition-colors cursor-pointer"
           >
-            <i className="pi pi-print text-xs"></i>
+            <AppIcon className="print text-xs" />
             <span>প্রিন্ট</span>
           </button>
         </div>
@@ -148,7 +150,7 @@ const SuplierDetails = () => {
                 />
               ) : (
                 <div className="text-center text-gray-400">
-                  <i className="pi pi-building text-3xl mb-1 block"></i>
+                  <AppIcon className="building text-3xl mb-1 block" />
                   <span className="text-[10px] font-medium block">লোগো নেই</span>
                 </div>
               )}
@@ -162,11 +164,16 @@ const SuplierDetails = () => {
               <span className="font-extrabold text-gray-900 text-sm md:text-base">
                 {bssName || "—"}
               </span>
-              {prodType && (
-                <span className="text-[10px] font-semibold bg-gray-100 text-gray-600 px-2 py-0.5 rounded border border-gray-200 ml-1">
-                  {prodType}
-                </span>
-              )}
+              <div className="flex flex-wrap gap-1 ml-1">
+                {normalizeProdTypes(prodType).map((type) => (
+                  <span
+                    key={type}
+                    className="text-[10px] font-semibold bg-gray-100 text-gray-600 px-2 py-0.5 rounded border border-gray-200"
+                  >
+                    {type}
+                  </span>
+                ))}
+              </div>
             </div>
 
             <div className="flex items-start justify-start gap-2 w-full pb-1.5 border-b border-gray-100">

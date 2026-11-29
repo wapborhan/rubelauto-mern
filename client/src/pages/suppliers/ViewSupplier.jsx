@@ -5,6 +5,8 @@ import { useGetSupplierQuery } from "../../redux/feature/api/supplierApi";
 import TableHeader from "../../components/shared/table/TableHeader";
 import TablePagination from "../../components/shared/table/TablePagination";
 import ExportButtons from "../../components/shared/exportButton/ExportButtons";
+import { hasProdType, normalizeProdTypes } from "./ProdTypeMultiSelect";
+import AppIcon from "../../components/shared/AppIcon";
 
 export default function ViewSupplier() {
   const { pathname } = useLocation();
@@ -24,14 +26,18 @@ export default function ViewSupplier() {
   const rawList = useMemo(() => {
     const list = supplier?.data || [];
     if (isParts) {
-      return list.filter((item) => item.prodType === "Parts");
+      return list.filter((item) => hasProdType(item.prodType, "Parts"));
     }
     return list;
   }, [supplier, isParts]);
 
   const filteredData = useMemo(() => {
     return rawList.filter((item) => {
-      if (!isParts && prodTypeFilter && item.prodType !== prodTypeFilter) {
+      if (
+        !isParts &&
+        prodTypeFilter &&
+        !hasProdType(item.prodType, prodTypeFilter)
+      ) {
         return false;
       }
       if (searchTerm) {
@@ -39,7 +45,7 @@ export default function ViewSupplier() {
         const bss = (item.bssName || "").toLowerCase();
         const emp = (item.empName || "").toLowerCase();
         const mob = (item.mobile || "").toLowerCase();
-        const prod = (item.prodType || "").toLowerCase();
+        const prod = normalizeProdTypes(item.prodType).join(" ").toLowerCase();
 
         if (
           !bss.includes(q) &&
@@ -109,7 +115,7 @@ export default function ViewSupplier() {
   };
 
   return (
-    <div className="w-full mx-auto p-4 md:p-6 space-y-0">
+    <div className="w-full mx-auto space-y-0">
       {/* Header */}
       <TableHeader
         title={
@@ -152,7 +158,7 @@ export default function ViewSupplier() {
               to="/contact/supplier/add"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition-colors"
             >
-              <i className="pi pi-plus text-xs"></i>
+              <AppIcon className="plus text-xs" />
               সাপ্লায়ার যুক্ত করুন
             </NavLink>
             <ExportButtons
@@ -168,7 +174,7 @@ export default function ViewSupplier() {
       <div className="bg-white border border-gray-200 border-t-0 rounded-b-xl shadow-sm overflow-hidden flex flex-col">
         {isLoading ? (
           <div className="p-12 text-center">
-            <i className="pi pi-spin pi-spinner text-3xl text-blue-600 mb-3 block"></i>
+            <AppIcon className="animate-spin spinner text-3xl text-blue-600 mb-3 block" />
             <p className="text-sm font-medium text-gray-500">
               সরবরাহকারীর ডাটা লোড হচ্ছে...
             </p>
@@ -179,7 +185,7 @@ export default function ViewSupplier() {
               <thead>
                 <tr className="bg-gray-50/80 dark:bg-gray-800/80 border-b border-gray-200 text-gray-600 font-semibold uppercase text-xs tracking-wider">
                   <th className="py-3 px-3.5 text-center w-12">ক্রঃ</th>
-                  {!isParts && <th className="py-3 px-3.5">পণ্য ধরন</th>}
+                  {/* {!isParts && <th className="py-3 px-3.5">পণ্য ধরন</th>}   */}
                   <th className="py-3 px-3.5">সরবরাহকারী</th>
                   <th className="py-3 px-3.5">কর্মচারী</th>
                   <th className="py-3 px-3.5">নম্বর</th>
@@ -197,7 +203,7 @@ export default function ViewSupplier() {
                       colSpan={isParts ? 9 : 10}
                       className="py-12 text-center text-gray-400"
                     >
-                      <i className="pi pi-inbox text-3xl mb-2 block"></i>
+                      <AppIcon className="inbox text-3xl mb-2 block" />
                       কোনো সরবরাহকারীর তথ্য পাওয়া যায়নি
                     </td>
                   </tr>
@@ -216,17 +222,26 @@ export default function ViewSupplier() {
                         <td className="py-3 px-3.5 text-center text-gray-500 font-mono text-xs">
                           {absoluteIndex}
                         </td>
-                        {!isParts && (
-                          <td className="py-3 px-3.5 whitespace-nowrap">
-                            <span
-                              className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getProductTypeBadge(
-                                row.prodType,
-                              )}`}
-                            >
-                              {row.prodType || "—"}
-                            </span>
+                        {/* {!isParts && (
+                          <td className="py-3 px-3.5">
+                            <div className="flex flex-wrap gap-1">
+                              {normalizeProdTypes(row.prodType).length > 0 ? (
+                                normalizeProdTypes(row.prodType).map((type) => (
+                                  <span
+                                    key={type}
+                                    className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold border whitespace-nowrap ${getProductTypeBadge(
+                                      type,
+                                    )}`}
+                                  >
+                                    {type}
+                                  </span>
+                                ))
+                              ) : (
+                                <span className="text-gray-400 text-xs">—</span>
+                              )}
+                            </div>
                           </td>
-                        )}
+                        )} */}
                         <td className="py-3 px-3.5 font-semibold text-gray-900 whitespace-nowrap">
                           {row.bssName}
                         </td>
@@ -263,14 +278,14 @@ export default function ViewSupplier() {
                               className="p-1.5 text-blue-600 hover:text-white hover:bg-blue-600 rounded border border-blue-200 transition-colors"
                               title="বিস্তারিত বিবরণ"
                             >
-                              <i className="pi pi-eye text-xs"></i>
+                              <AppIcon className="eye text-xs" />
                             </NavLink>
                             <NavLink
                               to={`/contact/supplier/payment/${row._id}`}
                               className="p-1.5 text-emerald-600 hover:text-white hover:bg-emerald-600 rounded border border-emerald-200 transition-colors"
                               title="পেমেন্ট প্রদান করুন"
                             >
-                              <i className="pi pi-money-bill text-xs"></i>
+                              <AppIcon className="money-bill text-xs" />
                             </NavLink>
                             {showRoom !== "Parts" && (
                               <NavLink
@@ -278,7 +293,7 @@ export default function ViewSupplier() {
                                 className="p-1.5 text-indigo-600 hover:text-white hover:bg-indigo-600 rounded border border-indigo-200 transition-colors"
                                 title="সম্পাদনা করুন"
                               >
-                                <i className="pi pi-file-edit text-xs"></i>
+                                <AppIcon className="file-edit text-xs" />
                               </NavLink>
                             )}
                           </div>

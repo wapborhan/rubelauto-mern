@@ -1,12 +1,13 @@
 import { useEffect, useRef } from "react";
 import SeizedForm from "./SeizedForm";
 import { useNavigate, useParams, Link } from "react-router-dom";
-import { Toast } from "primereact/toast";
+import Toast from "../../../components/shared/Toast";
 import {
   useGetSingleCustomerQuery,
   useSetSeizedCustomerMutation,
 } from "../../../redux/feature/api/customerApi";
 import Loading from "../../../components/shared/Loading";
+import AppIcon from "../../../components/shared/AppIcon";
 
 const Seized = () => {
   const { cardNo } = useParams();
@@ -57,7 +58,7 @@ const Seized = () => {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
-            <i className="pi pi-exclamation-triangle text-amber-600 text-xl"></i>
+            <AppIcon className="exclamation-triangle text-amber-600 text-xl" />
             গাড়ি জব্দকরণ এন্ট্রি (Seize Vehicle)
           </h1>
           <p className="text-sm text-gray-500 mt-1">
@@ -68,7 +69,7 @@ const Seized = () => {
           to={`/customer/view/${cardNo}`}
           className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg shadow-sm hover:bg-gray-50 hover:text-gray-900 transition-colors"
         >
-          <i className="pi pi-arrow-left text-xs"></i>
+          <AppIcon className="arrow-left text-xs" />
           গ্রাহকের প্রোফাইল
         </Link>
       </div>

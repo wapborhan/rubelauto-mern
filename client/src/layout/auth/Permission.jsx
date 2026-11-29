@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { Toast } from "primereact/toast";
+import Toast from "../../components/shared/Toast";
 import { logOutUser, setUser } from "../../redux/feature/user/userSlice";
 import {
   useGetUserByEmailQuery,
@@ -67,7 +67,8 @@ const Permission = () => {
         toast.current?.show({
           severity: "success",
           summary: "অনুমোদিত!",
-          detail: "আপনার অ্যাকাউন্ট সক্রিয় করা হয়েছে! ড্যাশবোর্ডে নেওয়া হচ্ছে...",
+          detail:
+            "আপনার অ্যাকাউন্ট সক্রিয় করা হয়েছে! ড্যাশবোর্ডে নেওয়া হচ্ছে...",
           life: 2000,
         });
         setTimeout(() => {
@@ -77,7 +78,8 @@ const Permission = () => {
         toast.current?.show({
           severity: "info",
           summary: "অপেক্ষমান",
-          detail: "আপনার অ্যাকাউন্ট এখনও সক্রিয় হয়নি। অ্যাডমিনের অনুমোদনের জন্য অপেক্ষা করুন।",
+          detail:
+            "আপনার অ্যাকাউন্ট এখনও সক্রিয় হয়নি। অ্যাডমিনের অনুমোদনের জন্য অপেক্ষা করুন।",
           life: 3000,
         });
       }
@@ -181,7 +183,7 @@ const Permission = () => {
       </header>
 
       {/* Main Content Area */}
-      <main className="max-w-5xl mx-auto px-4 py-8 w-full flex-1 flex flex-col justify-center">
+      <main className="mx-auto px-4 py-8 w-full flex-1 flex flex-col justify-center">
         {/* Banner Alert Card */}
         <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-2xl p-5 mb-8 shadow-sm flex flex-col sm:flex-row items-center sm:items-start gap-4 transition-colors">
           <div className="w-12 h-12 rounded-xl bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
@@ -247,7 +249,9 @@ const Permission = () => {
                   <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100">
                     {name || "নাম পাওয়া যায়নি"}
                   </h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">{email}</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
+                    {email}
+                  </p>
                 </div>
                 <span className="px-3 py-1 rounded-full text-xs font-semibold bg-yellow-50 dark:bg-yellow-950/50 text-yellow-800 dark:text-yellow-300 border border-yellow-200 dark:border-yellow-800">
                   রোল: ব্যবহারকারী (অননুমোদিত)

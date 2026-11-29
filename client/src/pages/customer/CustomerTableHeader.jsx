@@ -1,4 +1,6 @@
 import ExportButtons from "../../components/shared/exportButton/ExportButtons";
+import DatePick from "../../components/shared/DatePick";
+import AppIcon from "../../components/shared/AppIcon";
 
 const CustomerTableHeader = ({
   searchTerm,
@@ -25,7 +27,7 @@ const CustomerTableHeader = ({
       <div className="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4">
         {/* Search */}
         <div className="relative flex-1 max-w-md">
-          <i className="pi pi-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+          <AppIcon className="search absolute left-3.5 top-1/2 translate-y-1/2 text-gray-400 text-sm" />
           <input
             type="text"
             value={searchTerm}
@@ -67,7 +69,7 @@ const CustomerTableHeader = ({
               className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 rounded-lg border border-red-200 transition-colors"
               title="ফিল্টার রিসেট করুন"
             >
-              <i className="pi pi-filter-slash text-xs"></i>
+              <AppIcon className="filter-slash text-xs" />
               রিসেট
             </button>
           )}
@@ -120,20 +122,30 @@ const CustomerTableHeader = ({
 
           {/* Sale Date Range */}
           <div className="flex items-center gap-1.5 bg-gray-50 px-2.5 py-1.5 rounded-lg border border-gray-200">
-            <span className="font-semibold text-gray-600">বিক্রয় তারিখ:</span>
-            <input
-              type="date"
-              value={fromDate || ""}
-              onChange={(e) => setFromDate(e.target.value || null)}
-              className="bg-white border border-gray-300 px-1.5 py-1 rounded text-xs outline-none"
-            />
+            <span className="font-semibold text-gray-600 whitespace-nowrap">
+              বিক্রয় তারিখ:
+            </span>
+            <div className="w-36">
+              <DatePick
+                dateValue={fromDate}
+                setDateValue={(date) => setFromDate(date || null)}
+                placeHolder="শুরু তারিখ"
+                iconShow={false}
+                isClearable={true}
+                className="!py-1 !px-2 !text-xs bg-white"
+              />
+            </div>
             <span className="text-gray-400">-</span>
-            <input
-              type="date"
-              value={toDate || ""}
-              onChange={(e) => setToDate(e.target.value || null)}
-              className="bg-white border border-gray-300 px-1.5 py-1 rounded text-xs outline-none"
-            />
+            <div className="w-36">
+              <DatePick
+                dateValue={toDate}
+                setDateValue={(date) => setToDate(date || null)}
+                placeHolder="শেষ তারিখ"
+                iconShow={false}
+                isClearable={true}
+                className="!py-1 !px-2 !text-xs bg-white"
+              />
+            </div>
           </div>
         </div>
 

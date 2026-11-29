@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
-import { Toast } from "primereact/toast";
+import Toast from "../../components/shared/Toast";
 import {
   useGetSingleLeadQuery,
   useSetUpdateLeadMutation,
 } from "../../redux/feature/api/leadApi";
 import Loading from "../../components/shared/Loading";
+import { validateBdMobileOrToast } from "../../utils/validateBdMobile";
+import AddressPicker from "../../components/shared/AddressPicker";
+import AppIcon from "../../components/shared/AppIcon";
 
 const EditLead = () => {
   const { id } = useParams();
@@ -18,16 +21,35 @@ const EditLead = () => {
 
   const lead = singleLead?.data;
   const [status, setStatus] = useState("Warm");
+  const [address, setAddress] = useState("");
 
   useEffect(() => {
     if (lead?.status) {
       setStatus(lead.status);
+    }
+    if (lead?.address) {
+      if (typeof lead.address === "string") {
+        setAddress(lead.address);
+      } else {
+        const { division, district, upazila, postoffice, village } =
+          lead.address;
+        setAddress(
+          [village, postoffice, upazila, district, division]
+            .filter(Boolean)
+            .join(", "),
+        );
+      }
     }
   }, [lead]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const form = e.target;
+    const number = form.number.value.trim();
+
+    if (!validateBdMobileOrToast(toast, number)) {
+      return;
+    }
 
     const inputData = {
       status: status || lead?.status || "Warm",
@@ -35,7 +57,7 @@ const EditLead = () => {
       coname: form.coname.value.trim(),
       nid: form.nid.value.trim(),
       address: form.address.value.trim(),
-      number: form.number.value.trim(),
+      number,
       location: form.location.value.trim(),
       media: form.media.value.trim(),
       guarantor: lead?.guarantor || [],
@@ -87,14 +109,14 @@ const EditLead = () => {
   if (isFetching) return <Loading />;
 
   return (
-    <div className="max-w-5xl mx-auto">
+    <div className="mx-auto">
       <Toast ref={toast} />
 
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
-            <i className="pi pi-user-edit text-blue-600 text-xl"></i>
+            <AppIcon className="user-edit text-blue-600 text-xl" />
             গ্রাহকের তথ্য সম্পাদনা (Edit Lead)
           </h1>
           <p className="text-sm text-gray-500 mt-1">
@@ -105,7 +127,7 @@ const EditLead = () => {
           to="/contact/lead/view"
           className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg shadow-sm hover:bg-gray-50 hover:text-gray-900 transition-colors"
         >
-          <i className="pi pi-arrow-left text-xs"></i>
+          <AppIcon className="arrow-left text-xs" />
           গ্রাহক তালিকা দেখুন
         </Link>
       </div>
@@ -195,20 +217,7 @@ const EditLead = () => {
                 </select>
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                  শোরুম / লোকেশন
-                </label>
-                <input
-                  type="text"
-                  name="location"
-                  defaultValue={lead?.location || ""}
-                  placeholder="যেমন: জামালপুর শোরুম"
-                  className="w-full px-3.5 py-2 text-sm bg-gray-50/50 border border-gray-300 rounded-lg focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none"
-                />
-              </div>
-
-              <div className="md:col-span-2 lg:col-span-3">
+              <div className="md:col-span-2 lg:col-span-1">
                 <label className="block text-xs font-semibold text-gray-700 mb-1.5">
                   রেফারেন্স / মিডিয়া মাধ্যম
                 </label>
@@ -234,16 +243,25 @@ const EditLead = () => {
               </h2>
             </div>
 
-            <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                সম্পূর্ণ ঠিকানা
-              </label>
-              <textarea
+            <div className="space-y-5">
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                  শোরুম / লোকেশন
+                </label>
+                <input
+                  type="text"
+                  name="location"
+                  defaultValue={lead?.location || ""}
+                  placeholder="যেমন: জামালপুর শোরুম"
+                  className="w-full px-3.5 py-2 text-sm bg-gray-50/50 border border-gray-300 rounded-lg focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none"
+                />
+              </div>
+
+              <AddressPicker
                 name="address"
-                rows={3}
-                defaultValue={getFormattedAddress()}
-                placeholder="গ্রাম/রোড, ডাকঘর, থানা/উপজেলা, জেলা"
-                className="w-full px-3.5 py-2 text-sm bg-gray-50/50 border border-gray-300 rounded-lg focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none resize-none"
+                value={address}
+                onChange={setAddress}
+                label="সম্পূর্ণ ঠিকানা"
               />
             </div>
           </div>
@@ -263,12 +281,12 @@ const EditLead = () => {
             >
               {isLoading ? (
                 <>
-                  <i className="pi pi-spin pi-spinner text-sm"></i>
+                  <AppIcon className="animate-spin spinner text-sm" />
                   সংরক্ষণ করা হচ্ছে...
                 </>
               ) : (
                 <>
-                  <i className="pi pi-check text-sm"></i>
+                  <AppIcon className="check text-sm" />
                   আপডেট সংরক্ষণ করুন
                 </>
               )}

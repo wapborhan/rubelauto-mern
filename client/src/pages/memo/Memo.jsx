@@ -1,14 +1,13 @@
 "use client";
 import { useState, useEffect } from "react";
-import { Button } from "primereact/button";
-import { ConfirmDialog, confirmDialog } from "primereact/confirmdialog";
+import { ConfirmDialog, confirmDialog } from "../../components/shared/ConfirmDialog";
 import "jspdf-autotable";
-import "primereact/resources/themes/lara-light-indigo/theme.css";
 import MemoForm from "./MemoForm";
 import MemoTable from "./MemoTable";
 import { exportExcel, exportPDF } from "./exportUtils";
 import { printMemo } from "./printMemo";
 import { useSelector } from "react-redux";
+import AppIcon from "../../components/shared/AppIcon";
 
 const Memo = () => {
   const { name } = useSelector((state) => state.userStore);
@@ -177,25 +176,31 @@ const Memo = () => {
       />
 
       <div className="card">
-        <div className="flex flex-wrap gap-2 mb-2">
-          <Button
-            label="Export to Excel"
-            icon="pi pi-file-excel"
-            className="p-button-success"
+        <div className="flex flex-wrap gap-2 mb-3">
+          <button
+            type="button"
             onClick={() => exportExcel(memos, calculateAmount)}
-          />
-          <Button
-            label="Export to PDF"
-            icon="pi pi-file-pdf"
-            className="p-button-danger"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-sm cursor-pointer transition-colors"
+          >
+            <AppIcon className="file-excel text-xs" />
+            Export to Excel
+          </button>
+          <button
+            type="button"
             onClick={() => exportPDF(memos, calculateAmount, totals)}
-          />
-          <Button
-            label="Print Memo"
-            icon="pi pi-print"
-            className="p-button-warning"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 rounded-lg shadow-sm cursor-pointer transition-colors"
+          >
+            <AppIcon className="file-pdf text-xs" />
+            Export to PDF
+          </button>
+          <button
+            type="button"
             onClick={() => printMemo(memos, calculateAmount, totals, name)}
-          />
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-amber-600 hover:bg-amber-700 rounded-lg shadow-sm cursor-pointer transition-colors"
+          >
+            <AppIcon className="print text-xs" />
+            Print Memo
+          </button>
         </div>
         <MemoTable {...tableProps} />
       </div>

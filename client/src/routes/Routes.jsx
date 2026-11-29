@@ -196,6 +196,10 @@ const routes = createBrowserRouter([
             path: "list",
             element: <All.ViewShowroom />,
           },
+          {
+            path: "edit/:id",
+            element: <All.UpdateShowroom />,
+          },
         ],
       },
       // account
@@ -235,6 +239,10 @@ const routes = createBrowserRouter([
         children: [
           {
             path: "",
+            element: <All.ViewStaff />,
+          },
+          {
+            path: "view",
             element: <All.ViewStaff />,
           },
           {

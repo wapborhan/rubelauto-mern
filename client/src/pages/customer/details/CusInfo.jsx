@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import moment from "moment";
+import AppIcon from "../../../components/shared/AppIcon";
 
 const CusInfo = ({ singleCustomer, dues }) => {
   if (!singleCustomer) return null;
@@ -54,7 +55,7 @@ const CusInfo = ({ singleCustomer, dues }) => {
         <div className="px-4 py-3 bg-blue-50/60 border-b border-gray-200 flex items-center justify-between print:bg-gray-100 print:py-1.5 print:px-2.5">
           <div className="flex items-center gap-2">
             <span className="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs print:hidden">
-              <i className="pi pi-user"></i>
+              <AppIcon className="user" />
             </span>
             <h4 className="font-bold text-gray-800 text-sm print:text-xs">
               গ্রাহক ও জামিনদার পরিচিতি
@@ -164,7 +165,7 @@ const CusInfo = ({ singleCustomer, dues }) => {
         <div className="px-4 py-3 bg-emerald-50/60 border-b border-gray-200 flex items-center justify-between print:bg-gray-100 print:py-1.5 print:px-2.5">
           <div className="flex items-center gap-2">
             <span className="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs print:hidden">
-              <i className="pi pi-car"></i>
+              <AppIcon className="car" />
             </span>
             <h4 className="font-bold text-gray-800 text-sm print:text-xs">
               গাড়ি ও পণ্যের বিবরণী
@@ -232,7 +233,7 @@ const CusInfo = ({ singleCustomer, dues }) => {
         <div className="px-4 py-3 bg-indigo-50/60 border-b border-gray-200 flex items-center justify-between print:bg-gray-100 print:py-1.5 print:px-2.5">
           <div className="flex items-center gap-2">
             <span className="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs print:hidden">
-              <i className="pi pi-wallet"></i>
+              <AppIcon className="wallet" />
             </span>
             <h4 className="font-bold text-gray-800 text-sm print:text-xs">
               চুক্তি ও আর্থিক বিবরণী

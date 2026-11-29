@@ -4,6 +4,7 @@ import { useGetShowroomQuery } from "../../redux/feature/api/showroomApi";
 import TableHeader from "../../components/shared/table/TableHeader";
 import TablePagination from "../../components/shared/table/TablePagination";
 import ExportButtons from "../../components/shared/exportButton/ExportButtons";
+import AppIcon from "../../components/shared/AppIcon";
 
 const ViewShowroom = () => {
   const { data: allShowroom = [], isLoading } = useGetShowroomQuery();
@@ -19,10 +20,16 @@ const ViewShowroom = () => {
       if (searchTerm) {
         const q = searchTerm.toLowerCase().trim();
         const name = (item.name || "").toLowerCase();
+        const bnName = (item.bn_name || "").toLowerCase();
         const code = (item.code || "").toLowerCase();
         const addr = (item.address || "").toLowerCase();
 
-        if (!name.includes(q) && !code.includes(q) && !addr.includes(q)) {
+        if (
+          !name.includes(q) &&
+          !bnName.includes(q) &&
+          !code.includes(q) &&
+          !addr.includes(q)
+        ) {
           return false;
         }
       }
@@ -70,7 +77,7 @@ const ViewShowroom = () => {
   }, [filteredData, currentPage, pageSize]);
 
   return (
-    <div className="w-full mx-auto p-4 md:p-6 space-y-0">
+    <div className="w-full mx-auto space-y-0">
       {/* Header */}
       <TableHeader
         title="শোরুমের তালিকা (Showrooms)"
@@ -91,7 +98,7 @@ const ViewShowroom = () => {
               to="/showroom/add"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition-colors"
             >
-              <i className="pi pi-plus text-xs"></i>
+              <AppIcon className="plus text-xs" />
               শোরুম যোগ করুন
             </Link>
             <ExportButtons
@@ -107,7 +114,7 @@ const ViewShowroom = () => {
       <div className="bg-white border border-gray-200 border-t-0 rounded-b-xl shadow-sm overflow-hidden flex flex-col">
         {isLoading ? (
           <div className="p-12 text-center">
-            <i className="pi pi-spin pi-spinner text-3xl text-blue-600 mb-3 block"></i>
+            <AppIcon className="animate-spin spinner text-3xl text-blue-600 mb-3 block" />
             <p className="text-sm font-medium text-gray-500">
               শোরুমের ডাটা লোড হচ্ছে...
             </p>
@@ -133,13 +140,14 @@ const ViewShowroom = () => {
                   <th className="py-3 px-3.5 text-right">
                     ব্যালান্স (Balance)
                   </th>
+                  <th className="py-3 px-3.5 text-center w-20">অ্যাকশন</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
                 {paginatedData.length === 0 ? (
                   <tr>
-                    <td colSpan={8} className="py-12 text-center text-gray-400">
-                      <i className="pi pi-inbox text-3xl mb-2 block"></i>
+                    <td colSpan={9} className="py-12 text-center text-gray-400">
+                      <AppIcon className="inbox text-3xl mb-2 block" />
                       কোনো শোরুমের তথ্য পাওয়া যায়নি
                     </td>
                   </tr>
@@ -162,7 +170,12 @@ const ViewShowroom = () => {
                           {absoluteIndex}
                         </td>
                         <td className="py-3 px-3.5 font-bold text-gray-900 whitespace-nowrap">
-                          {row.name}
+                          <div>{row.bn_name || row.name}</div>
+                          {row.bn_name && row.name && (
+                            <div className="text-[11px] font-normal text-gray-500">
+                              {row.name}
+                            </div>
+                          )}
                         </td>
                         <td className="py-3 px-3.5 font-mono text-blue-700 whitespace-nowrap">
                           <span className="bg-blue-50 border border-blue-200 px-2 py-0.5 rounded text-xs font-semibold">
@@ -183,6 +196,15 @@ const ViewShowroom = () => {
                         </td>
                         <td className="py-3 px-3.5 text-right font-bold text-emerald-600 whitespace-nowrap">
                           ৳ {Number(row.remainingBalance || 0).toLocaleString()}
+                        </td>
+                        <td className="py-3 px-3.5 text-center whitespace-nowrap">
+                          <Link
+                            to={`/showroom/edit/${row._id}`}
+                            className="inline-flex items-center justify-center p-1.5 text-amber-600 hover:text-white hover:bg-amber-600 rounded border border-amber-200 transition-colors"
+                            title="শোরুম আপডেট করুন"
+                          >
+                            <AppIcon className="pencil text-xs" />
+                          </Link>
                         </td>
                       </tr>
                     );
@@ -215,6 +237,7 @@ const ViewShowroom = () => {
                     <td className="py-3 px-3.5 text-right text-emerald-600 font-extrabold whitespace-nowrap">
                       ৳ {summaryTotals.balanceSum.toLocaleString()}
                     </td>
+                    <td className="py-3 px-3.5"></td>
                   </tr>
                 </tfoot>
               )}

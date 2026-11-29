@@ -9,6 +9,7 @@ import {
   useGetSingleInstallmentQuery,
 } from "../../../redux/feature/api/customerApi";
 import { calculateCustomerDues } from "../customerCalculations";
+import AppIcon from "../../../components/shared/AppIcon";
 
 const getBanglaMonth = (date) => {
   if (!date) return "";
@@ -62,7 +63,7 @@ const CustomerDetails = () => {
   const totalPaid = useMemo(() => {
     return installments.reduce(
       (sum, item) => sum + (Number(item.amount) || 0),
-      0
+      0,
     );
   }, [installments]);
 
@@ -85,7 +86,9 @@ const CustomerDetails = () => {
         addr.upazila,
         addr.district,
       ].filter(Boolean);
-      return parts.length > 0 ? parts.join(", ") : customer?.customerInfo?.location || "—";
+      return parts.length > 0
+        ? parts.join(", ")
+        : customer?.customerInfo?.location || "—";
     }
     return "—";
   }, [customer]);
@@ -116,7 +119,7 @@ const CustomerDetails = () => {
 
       const runningRemainingDue = Math.max(
         0,
-        hireDue - previousInstallmentsSum
+        hireDue - previousInstallmentsSum,
       );
 
       const receiverText = ins.receiver ? `${ins.receiver}` : "";
@@ -154,15 +157,15 @@ const CustomerDetails = () => {
     return (
       <div className="max-w-xl mx-auto my-12 p-8 bg-white rounded-2xl border border-gray-200 text-center shadow-sm">
         <div className="w-16 h-16 rounded-full bg-red-50 text-red-600 flex items-center justify-center mx-auto text-2xl mb-4">
-          <i className="pi pi-exclamation-triangle"></i>
+          <AppIcon className="exclamation-triangle" />
         </div>
         <h3 className="text-xl font-bold text-gray-800">
           গ্রাহকের তথ্য পাওয়া যায়নি
         </h3>
         <p className="text-sm text-gray-500 mt-2">
           কার্ড নম্বর{" "}
-          <span className="font-mono font-bold text-red-600">#{cardNo}</span> দিয়ে
-          কোনো গ্রাহক রেকর্ড পাওয়া যায়নি।
+          <span className="font-mono font-bold text-red-600">#{cardNo}</span>{" "}
+          দিয়ে কোনো গ্রাহক রেকর্ড পাওয়া যায়নি।
         </p>
         <div className="mt-6">
           <button
@@ -170,7 +173,7 @@ const CustomerDetails = () => {
             onClick={() => navigate(-1)}
             className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow transition-colors cursor-pointer"
           >
-            <i className="pi pi-arrow-left text-xs"></i>
+            <AppIcon className="arrow-left text-xs" />
             পেছনে ফিরে যান
           </button>
         </div>
@@ -179,7 +182,7 @@ const CustomerDetails = () => {
   }
 
   return (
-    <div className="w-full max-w-5xl mx-auto p-4 md:p-6 space-y-6 print:p-0 print:m-0 print:max-w-none">
+    <div className="w-full mx-auto p-4 md:p-6 space-y-6 print:p-0 print:m-0 print:max-w-none">
       {/* Embedded Print Stylesheet for TemplateLab Pixel-Perfect A4 Print */}
       <style>{`
         @media print {
@@ -234,7 +237,7 @@ const CustomerDetails = () => {
             className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg border border-gray-300 transition-colors cursor-pointer"
             title="পূর্ববর্তী পেজে ফিরে যান"
           >
-            <i className="pi pi-arrow-left text-xs"></i>
+            <AppIcon className="arrow-left text-xs" />
             <span>পেছনে যান</span>
           </button>
 
@@ -249,7 +252,7 @@ const CustomerDetails = () => {
                   : "text-gray-600 hover:text-gray-900"
               }`}
             >
-              <i className="pi pi-file mr-1 text-[11px]"></i>
+              <AppIcon className="file mr-1 text-[11px]" />
               লেজার শিট ভিউ
             </button>
             <button
@@ -261,7 +264,7 @@ const CustomerDetails = () => {
                   : "text-gray-600 hover:text-gray-900"
               }`}
             >
-              <i className="pi pi-id-card mr-1 text-[11px]"></i>
+              <AppIcon className="id-card mr-1 text-[11px]" />
               বিস্তারিত তথ্য ও জামিনদার
             </button>
           </div>
@@ -273,7 +276,7 @@ const CustomerDetails = () => {
             to={`/customer/payment/${customer.cardno}`}
             className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 text-xs md:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-sm transition-colors"
           >
-            <i className="pi pi-money-bill text-sm"></i>
+            <AppIcon className="money-bill text-sm" />
             <span>কিস্তি জমা নিন</span>
           </Link>
 
@@ -283,7 +286,7 @@ const CustomerDetails = () => {
             onClick={handlePrint}
             className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 text-xs md:text-sm font-bold text-white bg-[#28b5c9] hover:bg-[#209cad] rounded-lg shadow-sm transition-colors cursor-pointer"
           >
-            <i className="pi pi-print text-sm"></i>
+            <AppIcon className="print text-sm" />
             <span>লেজার প্রিন্ট (A4)</span>
           </button>
         </div>
@@ -371,9 +374,7 @@ const CustomerDetails = () => {
                 <span className="font-bold text-gray-900 w-36 shrink-0">
                   স্থায়ী ঠিকানা:
                 </span>
-                <span className="text-gray-800">
-                  {formattedAddress}
-                </span>
+                <span className="text-gray-800">{formattedAddress}</span>
               </div>
             </div>
 
@@ -437,21 +438,28 @@ const CustomerDetails = () => {
               <tbody className="divide-y divide-gray-200">
                 {/* 1. Transaction Rows */}
                 {ledgerRows.map((row) => (
-                  <tr key={row.id} className="hover:bg-blue-50/20 transition-colors">
+                  <tr
+                    key={row.id}
+                    className="hover:bg-blue-50/20 transition-colors"
+                  >
                     <td className="py-2 px-3 border-r border-gray-200 text-gray-700 whitespace-nowrap text-center font-mono">
                       {row.date}
                     </td>
                     <td className="py-2 px-3 border-r border-gray-200 text-gray-800">
-                      <div className="font-medium text-gray-900">{row.description} {" "} 
-                      {row.voucher && (
-                        <>
-                        ভাউচার নং: <span className="font-semibold text-blue-700">{row.voucher}</span>
-                         {/* <div className="text-[11px] text-gray-500 font-mono mt-0.5">
+                      <div className="font-medium text-gray-900">
+                        {row.description}{" "}
+                        {row.voucher && (
+                          <>
+                            ভাউচার নং:{" "}
+                            <span className="font-semibold text-blue-700">
+                              {row.voucher}
+                            </span>
+                            {/* <div className="text-[11px] text-gray-500 font-mono mt-0.5">
                          ভাউচার নং: <span className="font-semibold text-blue-700">{row.voucher}</span>
                          </div> */}
-                        </>
-                        
-                      )}</div>
+                          </>
+                        )}
+                      </div>
                     </td>
                     <td className="py-2 px-3 border-r border-gray-200 text-right font-semibold text-gray-900 bg-[#eef8fa] whitespace-nowrap">
                       ৳ {row.inAmount.toLocaleString()}
@@ -467,9 +475,15 @@ const CustomerDetails = () => {
                 {/* 2. Empty Rows to complete the template look */}
                 {Array.from({ length: emptyRowsCount }).map((_, idx) => (
                   <tr key={`empty-${idx}`} className="h-8">
-                    <td className="py-2 px-3 border-r border-gray-200">&nbsp;</td>
-                    <td className="py-2 px-3 border-r border-gray-200">&nbsp;</td>
-                    <td className="py-2 px-3 border-r border-gray-200 bg-[#eef8fa]">&nbsp;</td>
+                    <td className="py-2 px-3 border-r border-gray-200">
+                      &nbsp;
+                    </td>
+                    <td className="py-2 px-3 border-r border-gray-200">
+                      &nbsp;
+                    </td>
+                    <td className="py-2 px-3 border-r border-gray-200 bg-[#eef8fa]">
+                      &nbsp;
+                    </td>
                     <td className="py-2 px-3 bg-[#eef8fa]">&nbsp;</td>
                   </tr>
                 ))}
@@ -501,7 +515,8 @@ const CustomerDetails = () => {
                   কোনো জিজ্ঞাসা বা তথ্য?
                 </p>
                 <p className="text-xs text-gray-600">
-                  যোগাযোগ: রুবেল অটোমোবাইলস — মোবাইল: (৮৮০) {customer.customerInfo?.number || "০১৭১১-XXXXXX"}
+                  যোগাযোগ: রুবেল অটোমোবাইলস — মোবাইল: (৮৮০){" "}
+                  {customer.customerInfo?.number || "০১৭১১-XXXXXX"}
                 </p>
               </div>
 
@@ -512,7 +527,9 @@ const CustomerDetails = () => {
                     <span className="font-bold text-gray-800">
                       গ্রাহকের স্বাক্ষর
                     </span>
-                    <p className="text-[10px] text-gray-500">Customer Signature</p>
+                    <p className="text-[10px] text-gray-500">
+                      Customer Signature
+                    </p>
                   </div>
                 </div>
                 <div>
@@ -520,7 +537,9 @@ const CustomerDetails = () => {
                     <span className="font-bold text-gray-800">
                       কর্তৃপক্ষ / ম্যানেজারের স্বাক্ষর
                     </span>
-                    <p className="text-[10px] text-gray-500">Authorized Signature</p>
+                    <p className="text-[10px] text-gray-500">
+                      Authorized Signature
+                    </p>
                   </div>
                 </div>
               </div>

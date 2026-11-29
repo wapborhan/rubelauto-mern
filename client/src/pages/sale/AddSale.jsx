@@ -1,6 +1,6 @@
 import { useNavigate, useParams } from "react-router-dom";
 import SaleForm from "./SaleForm";
-import { Toast } from "primereact/toast";
+import Toast from "../../components/shared/Toast";
 import { useEffect, useRef } from "react";
 import { useSetCustomerMutation } from "../../redux/feature/api/customerApi";
 

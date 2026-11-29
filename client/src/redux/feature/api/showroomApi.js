@@ -15,6 +15,18 @@ const showroomApi = createApi({
       }),
       invalidatesTags: ["Showroom"],
     }),
+    setUpdateShowroom: builder.mutation({
+      query: ({ id, inputData }) => ({
+        url: `/showroom/${id}`,
+        method: "PATCH",
+        body: inputData,
+      }),
+      invalidatesTags: ["Showroom"],
+    }),
+    getSingleShowroom: builder.query({
+      query: (id) => `/showroom/${id}`,
+      providesTags: ["Showroom"],
+    }),
     getShowroom: builder.query({
       query: () => `/showroom`,
       transformResponse: (response) => {
@@ -28,6 +40,11 @@ const showroomApi = createApi({
   }),
 });
 
-export const { useSetShowroomMutation, useGetShowroomQuery } = showroomApi;
+export const {
+  useSetShowroomMutation,
+  useSetUpdateShowroomMutation,
+  useGetSingleShowroomQuery,
+  useGetShowroomQuery,
+} = showroomApi;
 
 export default showroomApi;

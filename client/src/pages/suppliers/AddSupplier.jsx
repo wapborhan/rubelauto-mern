@@ -1,27 +1,37 @@
-import { Toast } from "primereact/toast";
+import Toast from "../../components/shared/Toast";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useSetSupplierMutation } from "../../redux/feature/api/supplierApi";
 import useProdType from "../../hooks/data/useProdType";
+import ProdTypeMultiSelect from "./ProdTypeMultiSelect";
+import { validateBdMobileOrToast } from "../../utils/validateBdMobile";
+import AddressPicker from "../../components/shared/AddressPicker";
+import AppIcon from "../../components/shared/AppIcon";
 
 const AddSuplier = () => {
   const toast = useRef(null);
   const [setSupplier, { isLoading, isSuccess, isError, error }] =
     useSetSupplierMutation();
   const [proTypeList] = useProdType();
-  const [prodType, setProdType] = useState(null);
+  const [prodTypes, setProdTypes] = useState([]);
+  const [address, setAddress] = useState("");
   const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const form = e.target;
+    const mobile = form.mobile.value.trim();
+
+    if (!validateBdMobileOrToast(toast, mobile)) {
+      return;
+    }
 
     const inputData = {
       bssName: form.bssName.value.trim(),
       empName: form.empName.value.trim(),
-      prodType: prodType?.name || "",
+      prodType: prodTypes,
       email: form.email.value.trim(),
-      mobile: form.mobile.value.trim(),
+      mobile,
       address: form.address.value.trim(),
       bssLogoUrl: form.bssLogoUrl.value.trim(),
       openingBalance: Number(form.openingBalance.value) || 0,
@@ -61,14 +71,14 @@ const AddSuplier = () => {
   }, [isError, error]);
 
   return (
-    <div className="max-w-5xl mx-auto">
+    <div className="mx-auto">
       <Toast ref={toast} />
 
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
-            <i className="pi pi-users text-blue-600 text-xl"></i>
+            <AppIcon className="users text-blue-600 text-xl" />
             সরবরাহকারী যোগ করুন (Add Supplier)
           </h1>
           <p className="text-sm text-gray-500 mt-1">
@@ -79,7 +89,7 @@ const AddSuplier = () => {
           to="/contact/supplier/view"
           className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg shadow-sm hover:bg-gray-50 hover:text-gray-900 transition-colors"
         >
-          <i className="pi pi-arrow-left text-xs"></i>
+          <AppIcon className="arrow-left text-xs" />
           সরবরাহকারী তালিকা দেখুন
         </Link>
       </div>
@@ -116,26 +126,11 @@ const AddSuplier = () => {
                 <label className="block text-xs font-semibold text-gray-700 mb-1.5">
                   ব্যবসার ধরণ
                 </label>
-                <select
-                  value={prodType?.name || ""}
-                  onChange={(e) => {
-                    const found = proTypeList?.find(
-                      (item) => item.name === e.target.value,
-                    );
-                    setProdType(
-                      found ||
-                        (e.target.value ? { name: e.target.value } : null),
-                    );
-                  }}
-                  className="w-full px-3.5 py-2 text-sm bg-gray-50/50 border border-gray-300 rounded-lg focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none"
-                >
-                  <option value="">ব্যবসার ধরণ নির্বাচন করুন</option>
-                  {(proTypeList || []).map((type) => (
-                    <option key={type.name || type.sku} value={type.name}>
-                      {type.name}
-                    </option>
-                  ))}
-                </select>
+                <ProdTypeMultiSelect
+                  options={proTypeList}
+                  value={prodTypes}
+                  onChange={setProdTypes}
+                />
               </div>
 
               <div>
@@ -216,14 +211,11 @@ const AddSuplier = () => {
               </div>
 
               <div className="md:col-span-2 lg:col-span-3">
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                  ঠিকানা
-                </label>
-                <textarea
+                <AddressPicker
                   name="address"
-                  rows={2}
-                  placeholder="ঠিকানা ও বিস্তারিত লোকেশন"
-                  className="w-full px-3.5 py-2 text-sm bg-gray-50/50 border border-gray-300 rounded-lg focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all outline-none resize-none"
+                  value={address}
+                  onChange={setAddress}
+                  label="ঠিকানা"
                 />
               </div>
             </div>
@@ -244,12 +236,12 @@ const AddSuplier = () => {
             >
               {isLoading ? (
                 <>
-                  <i className="pi pi-spin pi-spinner text-sm"></i>
+                  <AppIcon className="animate-spin spinner text-sm" />
                   সংরক্ষণ করা হচ্ছে...
                 </>
               ) : (
                 <>
-                  <i className="pi pi-check text-sm"></i>
+                  <AppIcon className="check text-sm" />
                   সরবরাহকারী সংরক্ষণ করুন
                 </>
               )}

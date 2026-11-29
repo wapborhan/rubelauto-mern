@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { Toast } from "primereact/toast";
+import Toast from "../../components/shared/Toast";
 import { useNavigate } from "react-router-dom";
-import { Dialog } from "primereact/dialog";
+import Dialog from "../../components/shared/Dialog";
 import { useSelector } from "react-redux";
 import { useSetUpdateDocumentMutation } from "../../redux/feature/api/customerApi";
+import AppIcon from "../../components/shared/AppIcon";
 
 export default function UpdateDocument({ data, refetch }) {
   const [visible, setVisible] = useState(false);
@@ -77,13 +78,13 @@ export default function UpdateDocument({ data, refetch }) {
         className="inline-flex items-center justify-center p-2 text-blue-600 hover:text-white hover:bg-blue-600 rounded-lg border border-blue-200 transition-colors"
         title="ডকুমেন্ট স্ট্যাটাস আপডেট"
       >
-        <i className="pi pi-file-edit text-sm"></i>
+        <AppIcon className="file-edit text-sm" />
       </button>
 
       <Dialog
         header={
           <div className="flex items-center gap-2 text-base font-bold text-gray-800">
-            <i className="pi pi-file-check text-blue-600"></i>
+            <AppIcon className="file-check text-blue-600" />
             ডকুমেন্ট স্ট্যাটাস পরিবর্তন
           </div>
         }
@@ -142,12 +143,12 @@ export default function UpdateDocument({ data, refetch }) {
             >
               {isLoading ? (
                 <>
-                  <i className="pi pi-spin pi-spinner text-xs"></i>
+                  <AppIcon className="animate-spin spinner text-xs" />
                   আপডেট হচ্ছে...
                 </>
               ) : (
                 <>
-                  <i className="pi pi-check text-xs"></i>
+                  <AppIcon className="check text-xs" />
                   সংরক্ষণ করুন
                 </>
               )}

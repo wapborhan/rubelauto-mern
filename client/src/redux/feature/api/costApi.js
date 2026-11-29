@@ -14,7 +14,13 @@ const costApi = createApi({
       }),
     }),
     getCost: builder.query({
-      query: (showRoom) => `/cost?showroom=${showRoom}`,
+      query: (arg) => {
+        const showRoom = typeof arg === "object" ? arg?.showRoom : arg;
+        const userType = typeof arg === "object" ? arg?.userType : undefined;
+        return `/cost?showroom=${showRoom || ""}${
+          userType ? `&userType=${userType}` : ""
+        }`;
+      },
     }),
   }),
 });

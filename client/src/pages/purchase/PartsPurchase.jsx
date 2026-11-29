@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { Toast } from "primereact/toast";
+import Toast from "../../components/shared/Toast";
 import { useGetSupplierQuery } from "../../redux/feature/api/supplierApi";
 import { useSetpartsPurchaseMutation } from "../../redux/feature/api/purchaseApi";
 import DatePick from "../../components/shared/DatePick";
+import { hasProdType, normalizeProdTypes } from "../suppliers/ProdTypeMultiSelect";
+import AppIcon from "../../components/shared/AppIcon";
 
 const PartsPurchase = () => {
   const toast = useRef(null);
@@ -17,10 +19,14 @@ const PartsPurchase = () => {
   const [receiveDate, setReceiveDate] = useState(new Date());
   const [supplier, setSupplier] = useState(null);
 
-  const partsSuppliers = (allSupplier?.data || []).filter(
-    (item) =>
-      item?.prodType === "Parts" || item?.prodType === "All" || !item?.prodType,
-  );
+  const partsSuppliers = (allSupplier?.data || []).filter((item) => {
+    const types = normalizeProdTypes(item?.prodType);
+    return (
+      types.length === 0 ||
+      hasProdType(types, "Parts") ||
+      hasProdType(types, "All")
+    );
+  });
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -91,14 +97,14 @@ const PartsPurchase = () => {
   }, [isError, error]);
 
   return (
-    <div className="max-w-5xl mx-auto">
+    <div className="mx-auto">
       <Toast ref={toast} />
 
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
-            <i className="pi pi-wrench text-blue-600 text-xl"></i>
+            <AppIcon className="wrench text-blue-600 text-xl" />
             পার্টস ক্রয় এন্ট্রি (Parts Purchase)
           </h1>
           <p className="text-sm text-gray-500 mt-1">
@@ -109,7 +115,7 @@ const PartsPurchase = () => {
           to="/purchase/parts/view"
           className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg shadow-sm hover:bg-gray-50 hover:text-gray-900 transition-colors"
         >
-          <i className="pi pi-arrow-left text-xs"></i>
+          <AppIcon className="arrow-left text-xs" />
           পার্টস ক্রয়ের তালিকা
         </Link>
       </div>
@@ -263,12 +269,12 @@ const PartsPurchase = () => {
             >
               {isLoading ? (
                 <>
-                  <i className="pi pi-spin pi-spinner text-sm"></i>
+                  <AppIcon className="animate-spin spinner text-sm" />
                   সংরক্ষণ করা হচ্ছে...
                 </>
               ) : (
                 <>
-                  <i className="pi pi-check text-sm"></i>
+                  <AppIcon className="check text-sm" />
                   ক্রয় সংরক্ষণ করুন
                 </>
               )}

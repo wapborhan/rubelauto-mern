@@ -17,15 +17,28 @@ const accountApi = createApi({
       },
       providesTags: ["Accounts"],
     }),
+    setAccount: builder.mutation({
+      query: (data) => ({
+        url: `/account`,
+        method: "POST",
+        body: data,
+      }),
+      invalidatesTags: ["Accounts"],
+    }),
     setTransfer: builder.mutation({
       query: (data) => ({
         url: `/account/transfer`,
         method: "POST",
         body: data,
       }),
+      invalidatesTags: ["Accounts"],
     }),
   }),
 });
-export const { useSetTransferMutation, useGetAccountQuery } = accountApi;
+export const {
+  useSetAccountMutation,
+  useSetTransferMutation,
+  useGetAccountQuery,
+} = accountApi;
 
 export default accountApi;

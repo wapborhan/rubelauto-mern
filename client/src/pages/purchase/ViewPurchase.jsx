@@ -6,6 +6,7 @@ import useProdType from "../../hooks/data/useProdType";
 import { useGetPurchaseQuery } from "../../redux/feature/api/purchaseApi";
 import TableHeader from "../../components/shared/table/TableHeader";
 import TablePagination from "../../components/shared/table/TablePagination";
+import AppIcon from "../../components/shared/AppIcon";
 
 const ViewPurchase = () => {
   const { data: stock, isLoading } = useGetPurchaseQuery();
@@ -74,7 +75,7 @@ const ViewPurchase = () => {
   }, [filteredData, currentPage, pageSize]);
 
   return (
-    <div className="w-full mx-auto p-4 md:p-6 space-y-0">
+    <div className="w-full mx-auto space-y-0">
       {/* Header */}
       <TableHeader
         title="গাড়ি ক্রয় ও স্টক তালিকা (Vehicle Stock)"
@@ -132,7 +133,7 @@ const ViewPurchase = () => {
               to="/purchase/add"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition-colors"
             >
-              <i className="pi pi-plus text-xs"></i>
+              <AppIcon className="plus text-xs" />
               নতুন ক্রয় এন্ট্রি
             </NavLink>
             <ExportButtons
@@ -148,7 +149,7 @@ const ViewPurchase = () => {
       <div className="bg-white border border-gray-200 border-t-0 rounded-b-xl shadow-sm overflow-hidden flex flex-col">
         {isLoading ? (
           <div className="p-12 text-center">
-            <i className="pi pi-spin pi-spinner text-3xl text-blue-600 mb-3 block"></i>
+            <AppIcon className="animate-spin spinner text-3xl text-blue-600 mb-3 block" />
             <p className="text-sm font-medium text-gray-500">
               স্টক ডাটা লোড হচ্ছে...
             </p>
@@ -177,7 +178,7 @@ const ViewPurchase = () => {
                       colSpan={10}
                       className="py-12 text-center text-gray-400"
                     >
-                      <i className="pi pi-inbox text-3xl mb-2 block"></i>
+                      <AppIcon className="inbox text-3xl mb-2 block" />
                       কোনো স্টক তথ্য পাওয়া যায়নি
                     </td>
                   </tr>
@@ -205,16 +206,19 @@ const ViewPurchase = () => {
                             : "—"}
                         </td>
                         <td className="py-3 px-3.5 text-gray-600 whitespace-nowrap">
-                          {categoryObj?.name || row.categories || "—"}
+                          {categoryObj?.bn_name || categoryObj?.name || row.categories || "—"}
                         </td>
                         <td className="py-3 px-3.5 font-bold text-gray-900 whitespace-nowrap">
                           {row.modelName || "—"}
                         </td>
                         <td className="py-3 px-3.5 font-mono text-xs text-blue-700 whitespace-nowrap">
-                          {row.engine || "—"}
+                          {row.engine || row.motorNumber || row.btyCode || "—"}
                         </td>
                         <td className="py-3 px-3.5 font-mono text-xs text-indigo-700 whitespace-nowrap">
-                          {row.chassis || "—"}
+                          {row.chassis ||
+                            (row.ampereAh || row.voltage
+                              ? `${row.ampereAh || ""} / ${row.voltage || ""}`
+                              : "—")}
                         </td>
                         <td className="py-3 px-3.5 text-gray-600 whitespace-nowrap">
                           {row.color || "—"}
@@ -225,7 +229,7 @@ const ViewPurchase = () => {
                           </span>
                         </td>
                         <td className="py-3 px-3.5 text-center font-bold text-gray-800">
-                          {row.stock ?? 1}
+                          {row.quantity ?? row.stock ?? 1}
                         </td>
                         <td className="py-3 px-3.5 text-center whitespace-nowrap">
                           <span

@@ -5,6 +5,7 @@ import { Menu, MenuItem, Sidebar, SubMenu } from "react-pro-sidebar";
 import Logo from "../assets/images/logo/logo-squire.png";
 import { useSelector } from "react-redux";
 import { useTheme } from "../provider/ThemeProvider";
+import AppIcon from "../components/shared/AppIcon";
 
 const MySidebar = ({ collapsed, setBroken, setToggled, toggled, broken }) => {
   const [openSubMenu, setOpenSubMenu] = useState(null);
@@ -175,7 +176,7 @@ const MySidebar = ({ collapsed, setBroken, setToggled, toggled, broken }) => {
                   <SubMenu
                     key={index}
                     label={item.label}
-                    icon={<i className={`pi ${item.icon}`}></i>}
+                    icon={<AppIcon className={`${item.icon}`} />}
                     open={openSubMenu === index}
                     active={isSubActive}
                     onClick={() => handleSubMenuClick(index)}
@@ -202,7 +203,7 @@ const MySidebar = ({ collapsed, setBroken, setToggled, toggled, broken }) => {
               return (
                 <MenuItem
                   key={index}
-                  icon={<i className={`pi ${item.icon}`}></i>}
+                  icon={<AppIcon className={`${item.icon}`} />}
                   component={<NavLink to={item.path} />}
                   active={isItemActive}
                 >
@@ -223,7 +224,7 @@ const MySidebar = ({ collapsed, setBroken, setToggled, toggled, broken }) => {
         >
           <div className="flex items-center gap-2.5 px-2 py-1">
             <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
-              <i className="pi pi-building text-xs"></i>
+              <AppIcon className="building text-xs" />
             </div>
             {!collapsed && (
               <div className="overflow-hidden min-w-0">

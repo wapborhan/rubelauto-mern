@@ -1,14 +1,15 @@
-const useProdType = () => {
-  const proTypeList = [
-    { name: "Motorcycle", sku: "MC" },
-    { name: "Easybike", sku: "EB" },
-    { name: "Battery", sku: "BT" },
-    { name: "LPG", sku: "LP" },
-    { name: "Parts", sku: "PR" },
-    { name: "Gas", sku: "GS" },
-  ];
+const PRO_TYPE_LIST = [
+  { name: "Motorcycle Petrol", bn_name: "মোটরসাইকেল পেট্রোল", sku: "MCP" },
+  { name: "Motorcycle Electric", bn_name: "মোটরসাইকেল ইলেকট্রিক", sku: "MCE" },
+  { name: "Easybike", bn_name: "ইজিবাইক", sku: "EBK" },
+  { name: "Easybike Body", bn_name: "ইজিবাইক বডি", sku: "EBB" },
+  { name: "Acid Battery", bn_name: "এসিড ব্যাটারি", sku: "ABT" },
+  { name: "Lithium Battery", bn_name: "লিথিয়াম ব্যাটারি", sku: "LBT" },
+  { name: "LPG", bn_name: "এলপিজি", sku: "LPG" },
+  { name: "Parts", bn_name: "পার্টস", sku: "PRT" },
+  { name: "Gas", bn_name: "গ্যাস", sku: "GAS" },
+];
 
-  return [proTypeList];
-};
+const useProdType = () => [PRO_TYPE_LIST];
 
 export default useProdType;

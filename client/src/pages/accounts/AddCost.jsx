@@ -1,4 +1,4 @@
-import { Toast } from "primereact/toast";
+import Toast from "../../components/shared/Toast";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import useCostList from "../../hooks/data/useCostList";
@@ -6,6 +6,7 @@ import { useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
 import { useSetCostMutation } from "../../redux/feature/api/costApi";
 import DatePick from "../../components/shared/DatePick";
+import AppIcon from "../../components/shared/AppIcon";
 
 const AddCost = () => {
   const {
@@ -85,7 +86,7 @@ const AddCost = () => {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
-            <i className="pi pi-minus-circle text-rose-600 text-xl"></i>
+            <AppIcon className="minus-circle text-rose-600 text-xl" />
             খরচের হিসাব এন্ট্রি (Add Cost)
           </h1>
           <p className="text-sm text-gray-500 mt-1">
@@ -96,7 +97,7 @@ const AddCost = () => {
           to="/account/cost/view"
           className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg shadow-sm hover:bg-gray-50 hover:text-gray-900 transition-colors"
         >
-          <i className="pi pi-arrow-left text-xs"></i>
+          <AppIcon className="arrow-left text-xs" />
           খরচের তালিকা দেখুন
         </Link>
       </div>
@@ -109,7 +110,7 @@ const AddCost = () => {
         >
           <div className="flex items-center gap-2 pb-3 mb-2 border-b border-gray-100">
             <span className="flex items-center justify-center w-7 h-7 rounded-full bg-rose-50 text-rose-600 font-bold text-xs">
-              <i className="pi pi-receipt text-xs"></i>
+              <AppIcon className="receipt text-xs" />
             </span>
             <h2 className="text-base font-semibold text-gray-800">
               খরচের বিবরণী (Expense Information)
@@ -153,7 +154,7 @@ const AddCost = () => {
                 <option value="">ক্যাটাগরি নির্বাচন করুন</option>
                 {(costCatList || []).map((cat) => (
                   <option key={cat.code || cat.name} value={cat.code}>
-                    {cat.name}
+                    {cat.bn_name || cat.name}
                   </option>
                 ))}
               </select>
@@ -235,12 +236,12 @@ const AddCost = () => {
             >
               {isLoading ? (
                 <>
-                  <i className="pi pi-spin pi-spinner text-sm"></i>
+                  <AppIcon className="animate-spin spinner text-sm" />
                   সংরক্ষণ করা হচ্ছে...
                 </>
               ) : (
                 <>
-                  <i className="pi pi-check text-sm"></i>
+                  <AppIcon className="check text-sm" />
                   খরচ সংরক্ষণ করুন
                 </>
               )}

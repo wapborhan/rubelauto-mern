@@ -1,24 +1,29 @@
-import { Toast } from "primereact/toast";
-import { useEffect, useRef } from "react";
+import Toast from "../../components/shared/Toast";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useSetShowroomMutation } from "../../redux/feature/api/showroomApi";
+import AddressPicker from "../../components/shared/AddressPicker";
+import AppIcon from "../../components/shared/AppIcon";
 
 const AddShowroom = () => {
   const toast = useRef(null);
   const [setShowroom, { isSuccess, isError, error, isLoading }] =
     useSetShowroomMutation();
   const navigate = useNavigate();
+  const [address, setAddress] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const form = e.target;
 
     const name = form.name.value.trim();
+    const bn_name = form.bn_name.value.trim();
     const code = form.code.value.trim();
     const address = form.address.value.trim();
 
     const inputData = {
       name,
+      bn_name,
       code,
       address,
       cashDue: 0,
@@ -68,21 +73,34 @@ const AddShowroom = () => {
             to="/showroom/list"
             className="text-blue-600 hover:text-blue-800 flex items-center gap-1 font-medium text-sm"
           >
-            <i className="pi pi-arrow-left"></i>
+            <AppIcon className="arrow-left" />
             <span>শোরুমের তালিকা দেখুন</span>
           </Link>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="form-control">
               <label className="block text-sm font-semibold text-gray-700 mb-1">
-                শোরুমের নাম (Showroom Name) <span className="text-red-500">*</span>
+                শোরুমের নাম (English) <span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
                 name="name"
                 placeholder="যেমন: Dhaka Showroom"
+                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
+                required
+              />
+            </div>
+
+            <div className="form-control">
+              <label className="block text-sm font-semibold text-gray-700 mb-1">
+                শোরুমের নাম (বাংলা) <span className="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                name="bn_name"
+                placeholder="যেমন: ঢাকা শোরুম"
                 className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
                 required
               />
@@ -103,16 +121,13 @@ const AddShowroom = () => {
           </div>
 
           <div className="form-control">
-            <label className="block text-sm font-semibold text-gray-700 mb-1">
-              ঠিকানা (Address) <span className="text-red-500">*</span>
-            </label>
-            <textarea
+            <AddressPicker
               name="address"
-              rows="3"
-              placeholder="শোরুমের বিস্তারিত ঠিকানা লিখুন"
-              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
-              required
-            ></textarea>
+              value={address}
+              onChange={setAddress}
+              required={true}
+              label="ঠিকানা (Address)"
+            />
           </div>
 
           <div className="flex justify-end gap-3 pt-4 border-t">
@@ -128,7 +143,7 @@ const AddShowroom = () => {
               disabled={isLoading}
               className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-md shadow flex items-center gap-2 transition duration-200 disabled:opacity-50"
             >
-              {isLoading && <i className="pi pi-spin pi-spinner"></i>}
+              {isLoading && <AppIcon className="animate-spin spinner" />}
               <span>সংরক্ষণ করুন (Save)</span>
             </button>
           </div>
