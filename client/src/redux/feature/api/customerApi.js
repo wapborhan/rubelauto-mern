@@ -43,6 +43,33 @@ const customerApi = createApi({
       invalidatesTags: ["Customer"],
     }),
 
+    setReturnCustomer: builder.mutation({
+      query: ({ cardNo, data }) => ({
+        url: `/customer/return/${cardNo}`,
+        method: "PATCH",
+        body: data,
+      }),
+      invalidatesTags: ["Customer"],
+    }),
+
+    updateCustomer: builder.mutation({
+      query: ({ cardNo, data }) => ({
+        url: `/customer/update/${cardNo}`,
+        method: "PATCH",
+        body: data,
+      }),
+      invalidatesTags: ["Customer"],
+    }),
+
+    approveDocuments: builder.mutation({
+      query: ({ cardNo, data }) => ({
+        url: `/customer/approve-documents/${cardNo}`,
+        method: "PATCH",
+        body: data,
+      }),
+      invalidatesTags: ["Customer"],
+    }),
+
     setSeizedBack: builder.mutation({
       query: ({ cardno, backData }) => ({
         url: `/customer/seized/${cardno}`,
@@ -62,15 +89,27 @@ const customerApi = createApi({
     }),
 
     getCustomer: builder.query({
-      query: ({ path, showRoom, userType }) =>
-        `/customer/all/${path}?showroom=${showRoom || ""}${
+      query: ({ path, showRoom, userType }) => {
+        const showRoomId = showRoom?._id || showRoom || "";
+        return `/customer/all/${path}?showroom=${showRoomId}${
           userType ? `&userType=${userType}` : ""
-        }`,
+        }`;
+      },
       providesTags: ["Customer"],
     }),
 
     getSingleCustomer: builder.query({
       query: (cardNo) => `/customer/${cardNo}`,
+      providesTags: ["Customer"],
+    }),
+
+    searchCustomerDue: builder.query({
+      query: ({ q, showRoom, userType }) => {
+        const showRoomId = showRoom?._id || showRoom || "";
+        return `/customer/search/due?q=${encodeURIComponent(q || "")}&showroom=${showRoomId}${
+          userType ? `&userType=${userType}` : ""
+        }`;
+      },
       providesTags: ["Customer"],
     }),
 
@@ -88,8 +127,13 @@ export const {
   useSetUpdateDocumentMutation,
   useSetSeizedBackMutation,
   useSetSeizedCustomerMutation,
+  useSetReturnCustomerMutation,
+  useUpdateCustomerMutation,
+  useApproveDocumentsMutation,
   useSetPaidCustomerMutation,
   useGetSingleCustomerQuery,
+  useLazyGetSingleCustomerQuery,
+  useLazySearchCustomerDueQuery,
   useGetSingleInstallmentQuery,
 } = customerApi;
 

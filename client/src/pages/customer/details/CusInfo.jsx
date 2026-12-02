@@ -215,7 +215,7 @@ const CusInfo = ({ singleCustomer, dues }) => {
           <div className="flex justify-between items-start pb-2 border-b border-gray-100 print:pb-1">
             <span className="text-gray-500 font-medium">বিক্রয়কারী শোরুম:</span>
             <span className="font-semibold text-gray-800 text-right">
-              {showRoom || "—"}
+              {showRoom?.bn_name || showRoom || "—"}
             </span>
           </div>
 

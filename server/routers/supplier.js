@@ -1,5 +1,6 @@
 const {
   createSupplier,
+  createBulkSuppliers,
   allSupplier,
   updateSupplier,
   singleSupplier,
@@ -12,6 +13,7 @@ const router = require("express").Router();
 router
   .get("/", allSupplier)
   .post("/", createSupplier)
+  .post("/bulk", createBulkSuppliers)
   .get("/:id", singleSupplier)
   .patch("/:id", updateSupplier)
   .post("/payment/:id", paymentSupplier)

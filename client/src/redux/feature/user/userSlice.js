@@ -16,7 +16,7 @@ const initialState = {
   email: "",
   joinDate: "",
   mobile: "",
-  showRoom: "",
+  showRoom: null,
   designation: "",
   bloodGroup: "",
   address: "",

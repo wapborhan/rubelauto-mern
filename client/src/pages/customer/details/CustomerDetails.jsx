@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { useSelector } from "react-redux";
 import { useNavigate, useParams, Link } from "react-router-dom";
 import moment from "moment";
 import CusInfo from "./CusInfo";
@@ -34,6 +35,7 @@ const getBanglaMonth = (date) => {
 const CustomerDetails = () => {
   const { cardNo } = useParams();
   const navigate = useNavigate();
+  const { userType } = useSelector((state) => state.userStore);
 
   const [viewMode, setViewMode] = useState("ledger"); // "ledger" (TemplateLab) or "details"
 
@@ -271,6 +273,17 @@ const CustomerDetails = () => {
         </div>
 
         <div className="flex items-center gap-2.5 w-full sm:w-auto">
+          {/* Edit Customer (only admin & running customers) */}
+          {userType === "admin" && customer.cardStatus?.type === "running" && (
+            <Link
+              to={`/customer/edit/${customer.cardno}`}
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 text-xs md:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition-colors"
+            >
+              <AppIcon className="pencil text-sm" />
+              <span>এডিট</span>
+            </Link>
+          )}
+
           {/* Collect Payment Shortcut */}
           <Link
             to={`/customer/payment/${customer.cardno}`}
@@ -308,12 +321,12 @@ const CustomerDetails = () => {
 
               <div className="text-xs text-gray-700 leading-relaxed space-y-0.5">
                 <p className="font-extrabold text-sm text-gray-900">
-                  {customer.showRoom
-                    ? `রুবেল অটোমোবাইলস — ${customer.showRoom} শোরুম`
+                  {customer.showRoom?.bn_name || customer.showRoom
+                    ? `রুবেল অটোমোবাইলস — ${customer.showRoom?.bn_name || customer.showRoom} শোরুম`
                     : "রুবেল অটোমোবাইলস"}
                 </p>
                 <p className="text-gray-600">
-                  {customer.showRoom || "প্রধান কার্যালয়"}, কুমিল্লা, বাংলাদেশ
+                  {customer.showRoom?.bn_name || customer.showRoom || "প্রধান কার্যালয়"}, কুমিল্লা, বাংলাদেশ
                 </p>
                 <p className="text-gray-600 font-mono">
                   মোবাইল: {customer.customerInfo?.number || "০১৭১১-XXXXXX"}
@@ -358,7 +371,7 @@ const CustomerDetails = () => {
                   শোরুম / শাখা:
                 </span>
                 <span className="text-gray-800">
-                  {customer.showRoom || "রুবেল অটো"}
+                  {customer.showRoom?.bn_name || customer.showRoom || "রুবেল অটো"}
                 </span>
               </div>
               <div className="flex items-baseline">

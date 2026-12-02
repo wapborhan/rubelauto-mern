@@ -187,7 +187,7 @@ const StaffDetails = () => {
 
           <div className="text-center sm:text-right">
             <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/20 backdrop-blur-xs border border-white/30 text-white">
-              {showRoom || "প্রধান কার্যালয়"}
+              {showRoom?.bn_name || showRoom || "প্রধান কার্যালয়"}
             </span>
             <p className="text-[11px] text-blue-200 mt-1">কর্মকর্তা পরিচিতি পত্র</p>
           </div>
@@ -312,7 +312,7 @@ const StaffDetails = () => {
               <div className="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-1">
                 <span className="text-gray-400 dark:text-gray-500 font-medium block">নিযুক্ত শোরুম শাখা:</span>
                 <span className="text-sm font-bold text-gray-900 dark:text-gray-100 block">
-                  {showRoom || "প্রধান কার্যালয়"}
+                  {showRoom?.bn_name || showRoom || "প্রধান কার্যালয়"}
                 </span>
                 <span className="text-[11px] text-gray-500 dark:text-gray-400 block">
                   শোরুমের দৈনন্দিন লেনদেন, বিক্রয় ও কাস্টমার সেবা দায়িত্বপ্রাপ্ত

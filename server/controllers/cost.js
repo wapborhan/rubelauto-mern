@@ -1,22 +1,40 @@
+const mongoose = require("mongoose");
 const Accounts = require("../models/accounts");
 const Cost = require("../models/Cost");
 const Showroom = require("../models/Showroom");
 
 exports.createCost = async (req, res, next) => {
   const costData = req.body;
-  const { amount, showroom } = req.body;
+  const { amount, showRoom, showroom } = req.body;
+  const targetShowroom = showRoom || showroom;
   try {
-    if (showroom === "Head Office") {
-      const filterAccounts = await Accounts.findOne({ name: showroom });
-      filterAccounts.remainingBalance -= parseInt(amount);
-      await filterAccounts.save();
-    } else {
-      const filterShowroom = await Showroom.findOne({ name: showroom });
-      filterShowroom.remainingBalance -= parseInt(amount);
-      await filterShowroom.save();
+    let resolvedShowroomId = null;
+    if (mongoose.Types.ObjectId.isValid(targetShowroom)) {
+      const filterShowroom = await Showroom.findById(targetShowroom);
+      if (filterShowroom) {
+        resolvedShowroomId = filterShowroom._id;
+        filterShowroom.remainingBalance -= parseInt(amount);
+        await filterShowroom.save();
+      }
+    } else if (targetShowroom === "Head Office") {
+      const filterAccounts = await Accounts.findOne({ name: targetShowroom });
+      if (filterAccounts) {
+        filterAccounts.remainingBalance -= parseInt(amount);
+        await filterAccounts.save();
+      }
+    } else if (targetShowroom) {
+      const filterShowroom = await Showroom.findOne({ name: targetShowroom });
+      if (filterShowroom) {
+        resolvedShowroomId = filterShowroom._id;
+        filterShowroom.remainingBalance -= parseInt(amount);
+        await filterShowroom.save();
+      }
     }
 
-    const newCost = new Cost(costData);
+    const newCost = new Cost({
+      ...costData,
+      showRoom: resolvedShowroomId,
+    });
     const data = await newCost.save();
 
     res.status(200).json({
@@ -40,9 +58,9 @@ exports.allCost = async (req, res, next) => {
 
   try {
     const data =
-      userType === "admin" || showroom === "Head Office"
-        ? await Cost.find()
-        : await Cost.find({ showroom });
+      userType === "admin" || !showroom || showroom === "Head Office"
+        ? await Cost.find().populate("showRoom", "bn_name")
+        : await Cost.find({ showRoom: showroom }).populate("showRoom", "bn_name");
 
     res.status(200).json({
       success: true,

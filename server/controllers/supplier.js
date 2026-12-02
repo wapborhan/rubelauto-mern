@@ -27,6 +27,74 @@ exports.createSupplier = async (req, res, next) => {
   }
 };
 
+exports.createBulkSuppliers = async (req, res, next) => {
+  try {
+    const { suppliers } = req.body;
+    if (!Array.isArray(suppliers) || suppliers.length === 0) {
+      return res.status(400).json({
+        success: false,
+        status: 400,
+        message: "অনুগ্রহ করে কমপক্ষে একটি সরবরাহকারীর তথ্য প্রদান করুন",
+      });
+    }
+
+    const docs = suppliers
+      .map((item) => {
+        const bssName = String(item?.bssName || "").trim();
+        if (!bssName) return null;
+
+        let prodType = [];
+        if (Array.isArray(item.prodType)) {
+          prodType = item.prodType.map((p) => String(p).trim()).filter(Boolean);
+        } else if (typeof item.prodType === "string") {
+          prodType = item.prodType
+            .split(/[|,]/)
+            .map((p) => p.trim())
+            .filter(Boolean);
+        }
+
+        if (prodType.length === 0) return null;
+
+        return {
+          bssName,
+          empName: String(item.empName || "").trim(),
+          prodType,
+          email: String(item.email || "").trim(),
+          mobile: String(item.mobile || "").trim(),
+          address: String(item.address || "").trim(),
+          bssLogoUrl: String(item.bssLogoUrl || "").trim(),
+          openingBalance: Number(item.openingBalance) || 0,
+          addedDate: item.addedDate ? new Date(item.addedDate) : new Date(),
+        };
+      })
+      .filter(Boolean);
+
+    if (docs.length === 0) {
+      return res.status(400).json({
+        success: false,
+        status: 400,
+        message: "সঠিক কোম্পানির নাম (bssName) ও ব্যবসার ধরণ (prodType) সহ কোনো তথ্য পাওয়া যায়নি",
+      });
+    }
+
+    const inserted = await Supliers.insertMany(docs);
+
+    res.status(200).json({
+      success: true,
+      status: 200,
+      message: `${inserted.length} জন সরবরাহকারী সফলভাবে যোগ করা হয়েছে`,
+      data: inserted,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      status: 500,
+      message: error.message,
+      data: {},
+    });
+  }
+};
+
 exports.allSupplier = async (req, res, next) => {
   try {
     const suppliers = await Supliers.find({});
@@ -83,7 +151,7 @@ exports.allSupplier = async (req, res, next) => {
     });
   }
 };
-
+
 exports.singleSupplier = async (req, res, next) => {
   try {
     const id = req.params.id;
@@ -143,7 +211,7 @@ exports.singleSupplier = async (req, res, next) => {
     });
   }
 };
-
+
 exports.updateSupplier = async (req, res, next) => {
   try {
     const suplierData = req.body;
@@ -193,7 +261,7 @@ exports.updateSupplier = async (req, res, next) => {
     });
   }
 };
-
+
 exports.paymentSupplier = async (req, res, next) => {
   try {
     const id = req.params.id;
@@ -228,7 +296,7 @@ exports.paymentSupplier = async (req, res, next) => {
     });
   }
 };
-
+
 exports.supplierStatement = async (req, res, next) => {
   try {
     const { id } = req.params;

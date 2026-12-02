@@ -6,7 +6,7 @@ const customerSchema = new Schema(
     saledate: { type: Date },
     productCond: { type: String },
     cardno: { type: String },
-    showRoom: { type: String },
+    showRoom: { type: Schema.Types.ObjectId, ref: "showrooms" },
     cardStatus: { type: Object },
     customerInfo: {
       name: { type: String },
@@ -45,7 +45,7 @@ const customerSchema = new Schema(
       agrefee: { type: Number },
     },
   },
-  { versionKey: false }
+  { versionKey: false },
 );
 
 const CustomerModel = model("customers", customerSchema);

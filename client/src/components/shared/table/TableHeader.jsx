@@ -21,11 +21,19 @@ const TableHeader = ({
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           {title && (
             <div>
-              <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">{title}</h2>
-              {subtitle && <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{subtitle}</p>}
+              <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">
+                {title}
+              </h2>
+              {subtitle && (
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                  {subtitle}
+                </p>
+              )}
             </div>
           )}
-          {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+          {actions && (
+            <div className="flex flex-wrap items-center gap-2">{actions}</div>
+          )}
         </div>
       )}
 
@@ -34,7 +42,7 @@ const TableHeader = ({
         {/* Search Input */}
         {setSearchTerm && (
           <div className="relative flex-1 max-w-md">
-            <AppIcon className="search absolute left-3.5 top-1/2 translate-y-1/2 text-gray-400 dark:text-gray-500 text-sm" />
+            <AppIcon className="search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 text-sm" />
             <input
               type="text"
               value={searchTerm}
@@ -74,7 +82,8 @@ const TableHeader = ({
           {/* Counts */}
           <div className="flex items-center gap-2 font-medium text-xs text-gray-600 dark:text-gray-300 ml-auto">
             <span>
-              মোট: <b className="text-gray-900 dark:text-gray-100">{totalCount}</b>
+              মোট:{" "}
+              <b className="text-gray-900 dark:text-gray-100">{totalCount}</b>
             </span>
             {hasActiveFilters && (
               <span className="bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded-full font-semibold border border-blue-200 dark:border-blue-800">

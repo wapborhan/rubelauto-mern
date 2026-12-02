@@ -273,7 +273,7 @@ const Permission = () => {
                     নিযুক্ত শোরুম
                   </span>
                   <span className="font-semibold text-gray-800 dark:text-gray-200">
-                    {showRoom || "এখনও নির্ধারিত হয়নি"}
+                    {showRoom?.bn_name || showRoom || "এখনও নির্ধারিত হয়নি"}
                   </span>
                 </div>
                 <div className="bg-gray-50 dark:bg-gray-800/60 p-3 rounded-xl border border-gray-100 dark:border-gray-800">

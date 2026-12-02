@@ -7,7 +7,7 @@ const usersSchema = new Schema(
     photo: { type: String },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     mobile: { type: String },
-    showRoom: { type: String },
+    showRoom: { type: Schema.Types.ObjectId, ref: "showrooms" },
     designation: { type: String },
     bloodGroup: { type: String },
     address: { type: String },

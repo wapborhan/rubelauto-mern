@@ -130,12 +130,12 @@ const routes = createBrowserRouter([
         path: "/sale",
         children: [
           {
-            path: ":status",
-            element: <All.AddSale />,
+            path: "return",
+            element: <All.SaleReturn />,
           },
           {
-            path: "return",
-            element: "Coming...",
+            path: ":status",
+            element: <All.AddSale />,
           },
         ],
       },
@@ -153,6 +153,10 @@ const routes = createBrowserRouter([
             element: <All.CustomerDetails />,
           },
           {
+            path: "edit/:cardNo",
+            element: <All.EditCustomer />,
+          },
+          {
             path: "payment/:cardNo",
             element: <All.Payment />,
           },
@@ -166,7 +170,7 @@ const routes = createBrowserRouter([
           },
           {
             path: "due/:cardno",
-            element: "Coming Soon",
+            element: <All.CustomerDueReport />,
           },
         ],
       },

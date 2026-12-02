@@ -32,7 +32,7 @@ const Paid = () => {
         life: 2000,
       });
       setTimeout(() => {
-        navigate(`/documents`);
+        navigate(`/customer/paid`);
       }, 1500);
     }
   }, [isSuccess, navigate, cardNo]);

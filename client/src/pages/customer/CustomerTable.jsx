@@ -1,4 +1,5 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef } from "react";
+import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import moment from "moment";
 import {
@@ -7,9 +8,37 @@ import {
 } from "./customerCalculations";
 import SeizedBack from "./seized/SeizedBack";
 import AppIcon from "../../components/shared/AppIcon";
+import Toast from "../../components/shared/Toast";
+import { useApproveDocumentsMutation } from "../../redux/feature/api/customerApi";
 
 const CustomerTable = ({ data = [], path = "running", isLoading = false }) => {
+  const { userType, name: staffName } = useSelector((state) => state.userStore);
+  const toast = useRef(null);
+  const [approveDocuments, { isLoading: isApproving }] =
+    useApproveDocumentsMutation();
   const [currentPage, setCurrentPage] = useState(1);
+
+  const handleApproveDoc = async (cardNo) => {
+    try {
+      await approveDocuments({
+        cardNo,
+        data: { userType, staff: staffName || "Admin" },
+      }).unwrap();
+      toast.current?.show({
+        severity: "success",
+        summary: "অনুমোদিত",
+        detail: `কার্ড #${cardNo} ডকুমেন্টসের জন্য অনুমোদিত হয়েছে`,
+        life: 2500,
+      });
+    } catch (err) {
+      toast.current?.show({
+        severity: "error",
+        summary: "ত্রুটি",
+        detail: err?.data?.message || "অনুমোদন করতে সমস্যা হয়েছে",
+        life: 3000,
+      });
+    }
+  };
   const [pageSize, setPageSize] = useState(10);
 
   // Summary Totals
@@ -48,6 +77,7 @@ const CustomerTable = ({ data = [], path = "running", isLoading = false }) => {
 
   return (
     <div className="bg-white border border-gray-200 border-t-0 rounded-b-xl shadow-sm overflow-hidden flex flex-col">
+      <Toast ref={toast} />
       {/* Table Container */}
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse text-xs md:text-sm">
@@ -198,7 +228,7 @@ const CustomerTable = ({ data = [], path = "running", isLoading = false }) => {
 
                     {/* Showroom */}
                     <td className="py-3 px-3.5 text-gray-600 text-xs whitespace-nowrap">
-                      {row.showRoom || "N/A"}
+                      {row.showRoom?.bn_name || row.showRoom || "N/A"}
                     </td>
 
                     {/* Actions */}
@@ -215,9 +245,20 @@ const CustomerTable = ({ data = [], path = "running", isLoading = false }) => {
                           </Link>
                         )}
 
-                        {/* Running Actions: Payment & Seize */}
-                        {path === "running" && (
+                        {/* Running Actions: Edit (Admin), Payment & Seize */}
+                        {path === "running" &&
+                          row.cardStatus?.type === "running" && (
                           <>
+                            {userType === "admin" && (
+                              <Link
+                                to={`/customer/edit/${row.cardno}`}
+                                className="p-1.5 text-indigo-600 hover:text-white hover:bg-indigo-600 rounded border border-indigo-200 transition-colors"
+                                title="তথ্য এডিট করুন"
+                              >
+                                <AppIcon className="pencil text-xs" />
+                              </Link>
+                            )}
+
                             <Link
                               to={`/customer/payment/${row.cardno}`}
                               className="p-1.5 text-emerald-600 hover:text-white hover:bg-emerald-600 rounded border border-emerald-200 transition-colors"
@@ -249,6 +290,30 @@ const CustomerTable = ({ data = [], path = "running", isLoading = false }) => {
 
                         {/* Seized Back */}
                         {path === "seized" && <SeizedBack data={row} />}
+
+                        {/* Paid -> Approve to Documents (Admin Only) */}
+                        {path === "paid" &&
+                          userType === "admin" &&
+                          (row.cardStatus?.docApproved ? (
+                            <span
+                              className="inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"
+                              title="ডকুমেন্টস অনুমোদিত"
+                            >
+                              <AppIcon className="check text-[10px]" />
+                              অনুমোদিত
+                            </span>
+                          ) : (
+                            <button
+                              type="button"
+                              disabled={isApproving}
+                              onClick={() => handleApproveDoc(row.cardno)}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-colors disabled:opacity-50 cursor-pointer"
+                              title="ডকুমেন্টসে পাঠাতে অনুমোদন করুন"
+                            >
+                              <AppIcon className="check-circle text-[10px]" />
+                              অনুমোদন
+                            </button>
+                          ))}
                       </div>
                     </td>
                   </tr>

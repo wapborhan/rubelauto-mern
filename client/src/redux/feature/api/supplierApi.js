@@ -15,6 +15,14 @@ const supplierApi = createApi({
       }),
       invalidatesTags: ["Supplier"],
     }),
+    setBulkSuppliers: builder.mutation({
+      query: (post) => ({
+        url: `/supplier/bulk`,
+        method: "POST",
+        body: post,
+      }),
+      invalidatesTags: ["Supplier"],
+    }),
     getSupplier: builder.query({
       query: () => `/supplier`,
       providesTags: ["Supplier"],
@@ -48,6 +56,7 @@ const supplierApi = createApi({
 
 export const {
   useSetSupplierMutation,
+  useSetBulkSuppliersMutation,
   useSetUpdateSupplierMutation,
   useGetSupplierQuery,
   useGetSingleSupplierQuery,

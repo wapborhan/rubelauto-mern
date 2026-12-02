@@ -2,10 +2,13 @@ import { useNavigate, useParams } from "react-router-dom";
 import SaleForm from "./SaleForm";
 import Toast from "../../components/shared/Toast";
 import { useEffect, useRef } from "react";
+import { useDispatch } from "react-redux";
 import { useSetCustomerMutation } from "../../redux/feature/api/customerApi";
+import leadApi from "../../redux/feature/api/leadApi";
 
 const AddSale = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const toast = useRef(null);
   const path = useParams();
   const [setCustomer, { isLoading, isSuccess, isError, error }] = useSetCustomerMutation();
@@ -16,6 +19,7 @@ const AddSale = () => {
 
   useEffect(() => {
     if (isSuccess) {
+      dispatch(leadApi.util.invalidateTags(["Leads"]));
       toast.current.show({
         severity: "success",
         summary: "সফল",
@@ -48,6 +52,7 @@ const AddSale = () => {
         status={path.status}
         postData={postData}
         isSubmitting={isLoading}
+        isSuccess={isSuccess}
       />
     </>
   );

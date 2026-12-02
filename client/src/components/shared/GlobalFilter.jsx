@@ -16,7 +16,7 @@ const GlobalFilter = ({ filters, setFilters }) => {
 
   return (
     <div className="relative flex w-full max-w-xs">
-      <AppIcon className="search absolute left-3 top-1/2 translate-y-1/2 text-gray-400 text-xs pointer-events-none" />
+      <AppIcon className="search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs pointer-events-none" />
       <input
         type="text"
         value={globalFilterValue}

@@ -126,7 +126,7 @@ const Header = ({ collapsed, setCollapsed, broken, setToggled, toggled }) => {
 
             {showRoom && (
               <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
-                {showRoom}
+                {showRoom?.bn_name || showRoom}
               </span>
             )}
           </div>
@@ -229,7 +229,7 @@ const Header = ({ collapsed, setCollapsed, broken, setToggled, toggled }) => {
                   {name || "User"}
                 </span>
                 <span className="text-[11px] text-gray-500 dark:text-gray-400 leading-none">
-                  {designation || showRoom || userType || "Staff"}
+                  {designation || showRoom?.bn_name || showRoom || userType || "Staff"}
                 </span>
               </div>
 
@@ -278,7 +278,7 @@ const Header = ({ collapsed, setCollapsed, broken, setToggled, toggled }) => {
                     <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{email}</p>
                     {showRoom && (
                       <span className="inline-block mt-0.5 text-[10px] font-medium text-blue-600 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.2 rounded">
-                        {showRoom}
+                        {showRoom?.bn_name || showRoom}
                       </span>
                     )}
                   </div>

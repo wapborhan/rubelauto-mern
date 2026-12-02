@@ -40,7 +40,7 @@ const AddCost = () => {
       date: date || new Date(),
       staffEmail: email || "",
       categories: costCat?.code || costCat?.name || "",
-      showroom: showRoom || "General",
+      showRoom: showRoom?._id || showRoom || null,
       description: data.description?.trim(),
       amount: Number(data.amount) || 0,
     };
@@ -185,7 +185,7 @@ const AddCost = () => {
               </label>
               <input
                 type="text"
-                value={showRoom || "সকল / প্রধান শোরুম"}
+                value={showRoom?.bn_name || showRoom || "সকল / প্রধান শোরুম"}
                 disabled
                 className="w-full px-3.5 py-2 text-sm bg-gray-100 border border-gray-200 rounded-lg text-gray-600 outline-none cursor-not-allowed"
               />

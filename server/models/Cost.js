@@ -5,7 +5,7 @@ const CostSchema = new Schema(
     date: { type: Date },
     staffEmail: { type: String },
     categories: { type: String },
-    showroom: { type: String },
+    showRoom: { type: Schema.Types.ObjectId, ref: "showrooms" },
     description: { type: String },
     amount: { type: Number },
   },

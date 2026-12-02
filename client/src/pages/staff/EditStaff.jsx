@@ -64,8 +64,12 @@ const EditStaff = () => {
         if (des) setDesignation(des);
       }
       if (showRooms?.length) {
+        const userShowroomId = user.showRoom?._id || user.showRoom;
         const sr = showRooms.find(
-          (s) => s.name === user.showRoom || s.code === user.showRoom,
+          (s) =>
+            s._id === userShowroomId ||
+            s.name === userShowroomId ||
+            s.code === userShowroomId,
         );
         if (sr) setShowRoom(sr);
       }
@@ -78,7 +82,7 @@ const EditStaff = () => {
       name: formData.name.trim(),
       photo: formData.photoURL?.trim() || user?.photo || "",
       mobile: formData.mobile.trim(),
-      showRoom: showRoom?.name || user?.showRoom || "",
+      showRoom: showRoom?._id || user?.showRoom?._id || user?.showRoom || null,
       designation:
         designation?.code || designation?.name || user?.designation || "",
       address: formData.address.trim(),
@@ -419,23 +423,20 @@ const EditStaff = () => {
                   নিযুক্ত শোরুম <span className="text-red-500">*</span>
                 </label>
                 <select
-                  value={showRoom?.name || user?.showRoom || ""}
+                  value={showRoom?._id || user?.showRoom?._id || ""}
                   onChange={(e) => {
                     const found = showRooms?.find(
-                      (s) => s.name === e.target.value,
+                      (s) => s._id === e.target.value,
                     );
-                    setShowRoom(
-                      found ||
-                        (e.target.value ? { name: e.target.value } : null),
-                    );
+                    setShowRoom(found || null);
                   }}
                   className="w-full px-3.5 py-2 text-xs sm:text-sm bg-gray-50/50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 rounded-lg focus:bg-white dark:focus:bg-gray-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all outline-none"
                   required
                 >
                   <option value="">শোরুম নির্বাচন করুন</option>
                   {(showRooms || []).map((sr) => (
-                    <option key={sr.name || sr.code} value={sr.name}>
-                      {sr.name}
+                    <option key={sr._id || sr.code} value={sr._id}>
+                      {sr.bn_name || sr.name}
                     </option>
                   ))}
                 </select>

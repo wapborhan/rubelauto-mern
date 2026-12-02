@@ -15,7 +15,8 @@ const MySidebar = ({ collapsed, setBroken, setToggled, toggled, broken }) => {
 
   // Filter menu items by permissions / showroom
   const filteredMenu = useMemo(() => {
-    if (showRoom === "Parts" && userType !== "admin") {
+    const srName = showRoom?.bn_name || showRoom;
+    if (srName === "Parts" && userType !== "admin") {
       return menuData.filter((item) =>
         ["পার্টস", "ড্যাশবোর্ড", "অ্যাপ সেটিংস"].includes(item.label),
       );
@@ -233,7 +234,7 @@ const MySidebar = ({ collapsed, setBroken, setToggled, toggled, broken }) => {
                     isDark ? "text-gray-200" : "text-gray-800"
                   }`}
                 >
-                  {showRoom || "প্রধান কার্যালয়"}
+                  {showRoom?.bn_name || showRoom || "প্রধান কার্যালয়"}
                 </p>
                 <p className="text-[10px] text-gray-400 capitalize truncate">
                   {userType ? `স্ট্যাটাস: ${userType}` : "স্টাফ"}

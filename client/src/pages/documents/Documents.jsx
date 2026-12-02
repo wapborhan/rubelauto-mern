@@ -16,7 +16,7 @@ const Documents = () => {
     refetch,
     isLoading,
   } = useGetCustomerQuery({
-    path: "paid",
+    path: "documents",
     showRoom,
     userType,
   });
@@ -45,7 +45,11 @@ const Documents = () => {
         const number = (item.customerInfo?.number || "").toLowerCase();
         const model = (item.productInfo?.models || "").toLowerCase();
         const engine = (item.productInfo?.engine || "").toLowerCase();
-        const sr = (item.showRoom || "").toLowerCase();
+        const sr = (
+          item.showRoom?.bn_name ||
+          item.showRoom ||
+          ""
+        ).toLowerCase();
 
         if (
           !cardno.includes(q) &&
@@ -206,7 +210,7 @@ const Documents = () => {
                           {row.productInfo?.engine || "—"}
                         </td>
                         <td className="py-3 px-3.5 text-gray-600 whitespace-nowrap">
-                          {row.showRoom || "—"}
+                          {row.showRoom?.bn_name || row.showRoom || "—"}
                         </td>
                         <td className="py-3 px-3.5 text-center whitespace-nowrap">
                           <span

@@ -15,9 +15,10 @@ const incomeApi = createApi({
     }),
     getIncome: builder.query({
       query: (arg) => {
-        const showRoom = typeof arg === "object" ? arg?.showRoom : arg;
+        const rawShowRoom = typeof arg === "object" ? arg?.showRoom : arg;
+        const showRoom = rawShowRoom?._id || rawShowRoom || "";
         const userType = typeof arg === "object" ? arg?.userType : undefined;
-        return `/income?showroom=${showRoom || ""}${
+        return `/income?showroom=${showRoom}${
           userType ? `&userType=${userType}` : ""
         }`;
       },

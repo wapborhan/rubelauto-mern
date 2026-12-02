@@ -3,7 +3,7 @@ const { model, Schema } = require("mongoose");
 const installmentSchema = new Schema(
   {
     cardNo: { type: String },
-    showroom: { type: String },
+    showRoom: { type: Schema.Types.ObjectId, ref: "showrooms" },
     date: { type: Date },
     amount: { type: Number },
     voucher: { type: String },

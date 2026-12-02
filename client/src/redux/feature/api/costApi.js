@@ -15,9 +15,10 @@ const costApi = createApi({
     }),
     getCost: builder.query({
       query: (arg) => {
-        const showRoom = typeof arg === "object" ? arg?.showRoom : arg;
+        const rawShowRoom = typeof arg === "object" ? arg?.showRoom : arg;
+        const showRoom = rawShowRoom?._id || rawShowRoom || "";
         const userType = typeof arg === "object" ? arg?.userType : undefined;
-        return `/cost?showroom=${showRoom || ""}${
+        return `/cost?showroom=${showRoom}${
           userType ? `&userType=${userType}` : ""
         }`;
       },

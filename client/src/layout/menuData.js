@@ -88,6 +88,10 @@ export const menuData = [
         path: "/customer/seized",
       },
       {
+        label: "পরিশোধিত",
+        path: "/customer/paid",
+      },
+      {
         label: "ডকুমেন্টস ",
         path: "/documents",
       },

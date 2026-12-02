@@ -43,12 +43,15 @@ const ViewStaff = () => {
   const rawList = staff?.data || [];
 
   const uniqueShowrooms = useMemo(() => {
-    return [...new Set(rawList.map((i) => i.showRoom))].filter(Boolean);
+    return [
+      ...new Set(rawList.map((i) => i.showRoom?.bn_name || i.showRoom)),
+    ].filter(Boolean);
   }, [rawList]);
 
   const filteredData = useMemo(() => {
     return rawList.filter((item) => {
-      if (showroomFilter && item.showRoom !== showroomFilter) return false;
+      const srName = item.showRoom?.bn_name || item.showRoom || "";
+      if (showroomFilter && srName !== showroomFilter) return false;
       if (roleFilter) {
         if (roleFilter === "pending" && item.userType && item.userType !== "user")
           return false;
@@ -61,7 +64,7 @@ const ViewStaff = () => {
         const email = (item.email || "").toLowerCase();
         const mobile = (item.mobile || "").toLowerCase();
         const desig = (item.designation || "").toLowerCase();
-        const sr = (item.showRoom || "").toLowerCase();
+        const sr = srName.toLowerCase();
 
         if (
           !name.includes(q) &&
@@ -97,7 +100,9 @@ const ViewStaff = () => {
   const openApproveModal = (user) => {
     setApproveModalUser(user);
     setModalRole("staff");
-    setModalShowroom(user?.showRoom || (showRooms?.[0]?.name || ""));
+    setModalShowroom(
+      user?.showRoom?._id || user?.showRoom || showRooms?.[0]?._id || "",
+    );
     setModalDesignation(user?.designation || (designationList?.[0]?.code || ""));
   };
 
@@ -108,6 +113,7 @@ const ViewStaff = () => {
         email: user.email,
         userInfo: {
           ...user,
+          showRoom: user?.showRoom?._id || user?.showRoom || null,
           userType: "staff",
           isUpdated: true,
         },
@@ -377,7 +383,7 @@ const ViewStaff = () => {
                         </td>
                         <td className="py-3 px-3.5 whitespace-nowrap">
                           <span className="bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-2.5 py-0.5 rounded text-xs font-semibold">
-                            {row.showRoom || "—"}
+                            {row.showRoom?.bn_name || row.showRoom || "—"}
                           </span>
                         </td>
                         <td className="py-3 px-3.5 text-gray-800 dark:text-gray-200 font-medium whitespace-nowrap">
@@ -600,8 +606,8 @@ const ViewStaff = () => {
                 >
                   <option value="">শোরুম নির্বাচন করুন (ঐচ্ছিক)</option>
                   {(showRooms || []).map((sr) => (
-                    <option key={sr.name || sr.code} value={sr.name}>
-                      {sr.name}
+                    <option key={sr._id || sr.code} value={sr._id}>
+                      {sr.bn_name || sr.name}
                     </option>
                   ))}
                 </select>

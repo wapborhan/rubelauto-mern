@@ -5,6 +5,8 @@ import CustomerDetails from "./customer/details/CustomerDetails";
 import Payment from "./customer/payment/Payment";
 import Seized from "./customer/seized/Seized";
 import Paid from "./customer/paid/Paid";
+import CustomerDueReport from "./customer/due/CustomerDueReport";
+import EditCustomer from "./customer/edit/EditCustomer";
 //
 import AddLead from "./lead/AddLead";
 import ViewLead from "./lead/ViewLead";
@@ -29,6 +31,7 @@ import ViewPurchase from "./purchase/ViewPurchase";
 import PartsViewPurchase from "./purchase/PartsViewPurchase";
 //
 import AddSale from "./sale/AddSale";
+import SaleReturn from "./sale/SaleReturn";
 //
 import AddIncome from "./accounts/AddIncome";
 import ViewIncome from "./accounts/ViewIncome";
@@ -58,6 +61,8 @@ export {
   Payment,
   Seized,
   Paid,
+  CustomerDueReport,
+  EditCustomer,
   Dashboard,
   AddLead,
   ViewLead,
@@ -87,6 +92,7 @@ export {
   ViewPurchase,
   PartsViewPurchase,
   AddSale,
+  SaleReturn,
   ViewStaff,
   EditStaff,
   StaffDetails,

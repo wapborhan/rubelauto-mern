@@ -15,6 +15,7 @@ export default function Customer() {
     refetch,
     isLoading,
   } = useGetCustomerQuery({ path, showRoom, userType });
+  console.log(customers);
 
   const [searchTerm, setSearchTerm] = useState("");
   const [fromDate, setFromDate] = useState(null);
@@ -30,7 +31,9 @@ export default function Customer() {
   const rawList = customers?.data || [];
 
   const uniqueShowRooms = useMemo(() => {
-    return [...new Set(rawList.map((c) => c.showRoom))].filter(Boolean);
+    return [
+      ...new Set(rawList.map((c) => c.showRoom?.bn_name || c.showRoom)),
+    ].filter(Boolean);
   }, [rawList]);
 
   const filteredData = useMemo(() => {
@@ -41,8 +44,16 @@ export default function Customer() {
         const name = (item.customerInfo?.name || "").toLowerCase();
         const cardno = String(item.cardno || "").toLowerCase();
         const phone = String(item.customerInfo?.number || "").toLowerCase();
-        const model = (item.productInfo?.models || item.productInfo?.type || "").toLowerCase();
-        const showroom = (item.showRoom || "").toLowerCase();
+        const model = (
+          item.productInfo?.models ||
+          item.productInfo?.type ||
+          ""
+        ).toLowerCase();
+        const showroom = (
+          item.showRoom?.bn_name ||
+          item.showRoom ||
+          ""
+        ).toLowerCase();
 
         if (
           !name.includes(q) &&
@@ -81,16 +92,30 @@ export default function Customer() {
       }
 
       // Showroom Filter
-      if (showRoomFilter && item.showRoom !== showRoomFilter) {
+      const itemShowroom = item.showRoom?.bn_name || item.showRoom;
+      if (showRoomFilter && itemShowroom !== showRoomFilter) {
         return false;
       }
 
       return true;
     });
-  }, [rawList, searchTerm, fromDate, toDate, instFromDay, instToDay, showRoomFilter]);
+  }, [
+    rawList,
+    searchTerm,
+    fromDate,
+    toDate,
+    instFromDay,
+    instToDay,
+    showRoomFilter,
+  ]);
 
   const hasActiveFilters = Boolean(
-    searchTerm || showRoomFilter || fromDate || toDate || instFromDay || instToDay
+    searchTerm ||
+    showRoomFilter ||
+    fromDate ||
+    toDate ||
+    instFromDay ||
+    instToDay,
   );
 
   const handleResetFilters = () => {
@@ -123,11 +148,7 @@ export default function Customer() {
         filteredData={filteredData}
         totalCount={rawList.length}
       />
-      <CustomerTable
-        data={filteredData}
-        path={path}
-        isLoading={isLoading}
-      />
+      <CustomerTable data={filteredData} path={path} isLoading={isLoading} />
     </div>
   );
 }

@@ -11,18 +11,20 @@ const Dashboard = () => {
     (state) => state.userStore,
   );
 
+  const srName = showRoom?.bn_name || showRoom;
+
   // If user belongs to Parts showroom, default to parts tab; otherwise showroom
   const [activeTab, setActiveTab] = useState(
-    showRoom === "Parts" ? "parts" : "showroom",
+    srName === "Parts" ? "parts" : "showroom",
   );
 
   useEffect(() => {
-    if (showRoom === "Parts") {
+    if (srName === "Parts") {
       setActiveTab("parts");
     } else {
       setActiveTab("showroom");
     }
-  }, [showRoom]);
+  }, [srName]);
 
   return (
     <div className="w-full mx-auto space-y-6">
@@ -37,7 +39,7 @@ const Dashboard = () => {
             <div className="flex items-center gap-2 mb-2 flex-wrap">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-200 border border-blue-400/30">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                শোরুম: {showRoom || "প্রধান কার্যালয়"}
+                শোরুম: {srName || "প্রধান কার্যালয়"}
               </span>
               {designation && (
                 <span className="inline-block px-2.5 py-1 rounded-full text-xs font-medium bg-white/10 text-slate-200 border border-white/10">

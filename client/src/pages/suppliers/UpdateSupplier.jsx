@@ -122,9 +122,9 @@ const UpdateSuplier = () => {
               <span className="flex items-center justify-center w-7 h-7 rounded-full bg-blue-50 text-blue-600 font-bold text-xs">
                 ১
               </span>
-              <h2 className="text-base font-semibold text-gray-800">
+              <h3 className="text-base font-semibold text-gray-800">
                 প্রতিষ্ঠানের বিবরণ (Business Information)
-              </h2>
+              </h3>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -187,9 +187,9 @@ const UpdateSuplier = () => {
               <span className="flex items-center justify-center w-7 h-7 rounded-full bg-blue-50 text-blue-600 font-bold text-xs">
                 ২
               </span>
-              <h2 className="text-base font-semibold text-gray-800">
+              <h3 className="text-base font-semibold text-gray-800">
                 প্রতিনিধি ও যোগাযোগ (Representative & Contact)
-              </h2>
+              </h3>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">

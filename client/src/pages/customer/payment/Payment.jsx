@@ -91,7 +91,7 @@ const Payment = () => {
 
     const installmentData = {
       cardNo,
-      showroom: customer?.showRoom || "",
+      showRoom: customer?.showRoom?._id || customer?.showRoom || null,
       date,
       amount,
       voucher,

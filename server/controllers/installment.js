@@ -1,3 +1,4 @@
+const mongoose = require("mongoose");
 const Accounts = require("../models/accounts");
 const Installment = require("../models/Installment");
 const Showroom = require("../models/Showroom");
@@ -5,9 +6,12 @@ const Showroom = require("../models/Showroom");
 exports.createInstallment = async (req, res, next) => {
   try {
     const installment = req.body;
-    const { showroom, amount, type } = req.body;
+    const { showRoom, showroom, amount, type } = req.body;
+    const targetShowroom = showRoom || showroom;
 
-    const filterShowroom = await Showroom.findOne({ name: showroom });
+    const filterShowroom = mongoose.Types.ObjectId.isValid(targetShowroom)
+      ? await Showroom.findById(targetShowroom)
+      : await Showroom.findOne({ name: targetShowroom });
 
     if (!filterShowroom) {
       return res.status(404).json({
@@ -80,7 +84,10 @@ exports.createInstallment = async (req, res, next) => {
     }
 
     // Save the new installment record
-    const newInstallment = new Installment(installment);
+    const newInstallment = new Installment({
+      ...installment,
+      showRoom: filterShowroom._id,
+    });
     const data = await newInstallment.save();
 
     // const data = "";
@@ -106,7 +113,7 @@ exports.showInstallment = async (req, res, next) => {
     const cardno = req.params.id;
 
     const query = { cardNo: cardno };
-    const data = await Installment.find(query);
+    const data = await Installment.find(query).populate("showRoom", "bn_name");
 
     res.status(200).json({
       success: true,

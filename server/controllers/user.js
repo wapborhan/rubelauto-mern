@@ -31,6 +31,7 @@ exports.createUser = async (req, res, next) => {
 
     const newUser = new Users({
       ...user,
+      showRoom: user.showRoom || null,
       email: user.email.trim().toLowerCase(),
       userType: user.userType || "user",
       isUpdated: user.isUpdated ?? false,
@@ -55,7 +56,7 @@ exports.createUser = async (req, res, next) => {
 
 exports.allUser = async (req, res, next) => {
   try {
-    const data = await Users.find({});
+    const data = await Users.find({}).populate("showRoom", "bn_name");
 
     res.status(200).json({
       success: true,
@@ -80,7 +81,7 @@ exports.singleUser = async (req, res, next) => {
       ? { email: { $regex: new RegExp(`^${email.trim()}$`, "i") } }
       : {};
 
-    const data = await Users.findOne(filter);
+    const data = await Users.findOne(filter).populate("showRoom", "bn_name");
 
     res.status(200).json({
       success: true,
@@ -122,7 +123,7 @@ exports.updateUser = async (req, res, next) => {
       name: name,
       photo: photo,
       mobile: mobile,
-      showRoom: showRoom,
+      showRoom: showRoom || null,
       designation: designation,
       address: address,
       bloodGroup: bloodGroup,
@@ -137,7 +138,7 @@ exports.updateUser = async (req, res, next) => {
       filter,
       { $set: updateFields },
       { new: true }
-    );
+    ).populate("showRoom", "bn_name");
 
     console.log(data);
 

@@ -34,7 +34,11 @@ const ViewIncome = () => {
         const desc = (item.description || "").toLowerCase();
         const email = (item.staffEmail || "").toLowerCase();
         const amt = String(item.amount || "");
-        const sr = (item.showRoom || "").toLowerCase();
+        const sr = (
+          item.showRoom?.bn_name ||
+          item.showRoom ||
+          ""
+        ).toLowerCase();
 
         if (
           !catName.includes(q) &&
